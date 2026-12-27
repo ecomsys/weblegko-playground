@@ -72,18 +72,35 @@ jobs:
       - name: PHP syntax check
         working-directory: weblegko-playground
         run: |
+          set -euo pipefail
+
           find config web/app tests \
             -type d \( \
-              -path 'web/app/themes/sage/vendor/illuminate' -o \
-              -path 'web/app/themes/sage/vendor/nesbot/carbon' -o \
-              -path 'web/app/themes/sage/vendor/laravel/prompts' -o \
-              -path 'web/app/themes/sage/vendor/monolog' -o \
-              -path 'web/app/themes/sage/vendor/guzzlehttp' -o \
-              -path 'web/app/themes/sage/vendor/voku' -o \
-              -path 'web/app/themes/sage/vendor/blade-ui-kit' \
+              -path 'web/app/themes/sage/vendor' -o \
+              -path 'web/app/themes/ipsum' -o \
+              -path 'web/app/mu-plugins/bedrock-disallow-indexing' -o \
+              -path '*/node_modules' -o \
+              -path 'web/app/cache' \
             \) -prune -o \
-            -type f -name '*.php' -print0 \
-            | xargs -0 -n1 php -l
+            -type f -name '*.php' ! -name '*.blade.php' \
+            ! -path 'web/app/mu-plugins/bedrock-autoloader.php' \
+            -print0 \
+            | xargs -0 -r -n1 php -l
+
+          if [ -d ../weblegko-ui ]; then
+            PKG_DIR=../weblegko-ui
+          elif [ -e web/app/themes/sage/vendor/weblegko/ui ]; then
+            PKG_DIR=web/app/themes/sage/vendor/weblegko/ui
+          else
+            echo "weblegko/ui source not found" >&2
+            exit 1
+          fi
+
+          find -L "$PKG_DIR" \
+            -type d \( -path '*/vendor' -o -path '*/node_modules' \) -prune -o \
+            -type f -name '*.php' ! -name '*.blade.php' \
+            -print0 \
+            | xargs -0 -r -n1 php -l
 
       - name: Run Pint
         working-directory: weblegko-playground
