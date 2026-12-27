@@ -229,3 +229,34 @@ jobs:
           else
             echo "Confirmed exclusions: .env, web/app/uploads and web/app/plugins are not in the transfer list."
           fi
+
+      - name: Deploy release (CHANGES)
+        env:
+          SSH_HOST: ${{ secrets.BEGET_SSH_HOST }}
+          SSH_USER: ${{ secrets.BEGET_SSH_USER }}
+        run: |
+          set -euo pipefail
+
+          rsync \
+            -rltv \
+            --itemize-changes \
+            --exclude='.env' \
+            --exclude='web/app/uploads/***' \
+            --exclude='web/app/plugins/***' \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes" \
+            weblegko-playground/release/ \
+            "$SSH_USER@$SSH_HOST:~/weblegko-playground/"
+
+      - name: Verify deployed change
+        env:
+          SSH_HOST: ${{ secrets.BEGET_SSH_HOST }}
+          SSH_USER: ${{ secrets.BEGET_SSH_USER }}
+        run: |
+          set -euo pipefail
+
+          ssh \
+            -i ~/.ssh/deploy_key \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            "$SSH_USER@$SSH_HOST" \
+            'test -f "$HOME/weblegko-playground/web/app/themes/sage/resources/views/sections/header.blade.php" && grep -Fq "WEB DEPLOY TEST" "$HOME/weblegko-playground/web/app/themes/sage/resources/views/sections/header.blade.php" && echo "Deployed change verified: WEB DEPLOY TEST is present."'
