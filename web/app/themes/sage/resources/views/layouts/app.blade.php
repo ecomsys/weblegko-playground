@@ -1,0 +1,132 @@
+<?php
+  $playgroundGroups = require get_theme_file_path('resources/views/playground/manifest.php');
+  $playgroundPost = get_post();
+  $playgroundSlug = $playgroundPost ? $playgroundPost->post_name : '';
+  $playgroundParent = $playgroundPost && $playgroundPost->post_parent ? get_post_field('post_name', $playgroundPost->post_parent) : '';
+?>
+<!doctype html>
+<html @php(language_attributes())>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      (function () {
+        /* === Настройки масштабирования (одно место) === */
+        var CONFIG = {
+          ENABLE_VIEWPORT_SCALE: true,
+          BREAKPOINT: 1440,
+          DESIGN_WIDTH: 1440,
+          BASE_FONT: 16
+        };
+        if (!CONFIG.ENABLE_VIEWPORT_SCALE) return;
+
+        var BREAKPOINT = CONFIG.BREAKPOINT;
+        var DESIGN_WIDTH = CONFIG.DESIGN_WIDTH;
+        var BASE_FONT = CONFIG.BASE_FONT;
+
+        var meta = document.querySelector('meta[name="viewport"]');
+        var html = document.documentElement;
+
+        function applyViewportAndRem() {
+          var screenWidth = window.screen.width;
+          var dpr = window.devicePixelRatio || 1;
+          var realWidth = screenWidth / dpr;
+
+          var scale;
+          if (realWidth < BREAKPOINT) {
+            if (meta) meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
+            scale = 1;
+          } else {
+            scale = realWidth / DESIGN_WIDTH;
+            if (meta) meta.setAttribute('content', 'width=' + DESIGN_WIDTH + ', initial-scale=' + scale + ', maximum-scale=' + scale + ', user-scalable=no');
+          }
+
+          window.__viewportScale = scale;
+
+          var w = window.innerWidth;
+          if (w >= BREAKPOINT) {
+            html.style.fontSize = (BASE_FONT * (w / BREAKPOINT)) + 'px';
+          } else {
+            html.style.fontSize = BASE_FONT + 'px';
+          }
+        }
+
+        applyViewportAndRem();
+
+        var rAF;
+        window.addEventListener('resize', function () {
+          if (rAF) return;
+          rAF = requestAnimationFrame(function () {
+            rAF = null;
+            applyViewportAndRem();
+            window.dispatchEvent(new CustomEvent('viewport-scale-changed'));
+          });
+        }, { passive: true });
+      })();
+    </script>
+    @php(do_action('get_header'))
+    @php(wp_head())
+    <script>if (localStorage.getItem('playground-theme') === 'dark') document.documentElement.classList.add('dark');</script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+  </head>
+  <body style="display: block" @php(body_class('min-h-screen bg-background text-foreground antialiased'))>
+    @php(wp_body_open())
+    <x-ui::sidebar-provider>
+      <x-ui::sidebar collapsible="icon">
+        <x-ui::sidebar-header>
+          <x-ui::sidebar-menu>
+            <x-ui::sidebar-menu-item>
+              <x-ui::sidebar-menu-button href="{{ \App\Support\PlaygroundUrls::home() }}" :active="is_front_page() || is_page('playground')" tooltip="Weblegko UI">
+                <x-ui::icon name="box" />
+                <span class="truncate font-semibold">Weblegko UI</span>
+              </x-ui::sidebar-menu-button>
+            </x-ui::sidebar-menu-item>
+          </x-ui::sidebar-menu>
+        </x-ui::sidebar-header>
+        <x-ui::sidebar-content>
+          @foreach ($playgroundGroups as $group => $components)
+            <x-ui::sidebar-group>
+              <x-ui::sidebar-group-label>{{ $group }}</x-ui::sidebar-group-label>
+              <x-ui::sidebar-group-content>
+                <x-ui::sidebar-menu>
+                  @foreach ($components as $componentSlug => $componentMeta)
+                    @php($componentLabel = is_array($componentMeta) ? ($componentMeta['label'] ?? $componentSlug) : $componentMeta)
+                    @php($componentIcon = is_array($componentMeta) ? ($componentMeta['icon'] ?? 'box') : 'box')
+                    @php($componentUrl = is_array($componentMeta) && isset($componentMeta['url']) ? $componentMeta['url'] : \App\Support\PlaygroundUrls::path('component', ['slug' => $componentSlug]))
+                    @php($componentActive = is_array($componentMeta) && isset($componentMeta['url'])
+                        ? ($playgroundSlug === $componentSlug && $playgroundParent !== 'components')
+                        : ($playgroundParent === 'components' && $playgroundSlug === $componentSlug))
+                    <x-ui::sidebar-menu-item>
+                      <x-ui::sidebar-menu-button href="{{ \App\Support\PlaygroundUrls::base() . $componentUrl }}" :active="$componentActive" :tooltip="$componentLabel">
+                        <x-ui::icon name="{{ $componentIcon }}" class="size-4" />
+                        <span>{{ $componentLabel }}</span>
+                      </x-ui::sidebar-menu-button>
+                    </x-ui::sidebar-menu-item>
+                  @endforeach
+                </x-ui::sidebar-menu>
+              </x-ui::sidebar-group-content>
+            </x-ui::sidebar-group>
+          @endforeach
+        </x-ui::sidebar-content>
+        <x-ui::sidebar-rail />
+      </x-ui::sidebar>
+      <x-ui::sidebar-inset>
+        <header class="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border bg-background/95 px-4 backdrop-blur">
+          <div class="flex items-center gap-2">
+            <x-ui::sidebar-trigger />
+            <span class="text-sm text-muted-foreground">Weblegko UI Playground</span>
+          </div>
+          <button type="button" id="playground-theme-toggle" class="inline-flex size-8 items-center justify-center rounded-lg border border-border hover:bg-muted" aria-label="Toggle dark mode">
+            <x-ui::icon name="sun" class="size-4 dark:hidden" />
+            <x-ui::icon name="moon" class="hidden size-4 dark:block" />
+          </button>
+        </header>
+        <main id="main" class="mx-auto w-full max-w-5xl min-w-0 flex-1 p-4 md:p-6">
+          @yield('content')
+        </main>
+      </x-ui::sidebar-inset>
+    </x-ui::sidebar-provider>
+    @php(do_action('get_footer'))
+    @php(wp_footer())
+  </body>
+</html>
