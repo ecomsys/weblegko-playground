@@ -50,6 +50,25 @@ jobs:
         working-directory: weblegko-playground/web/app/themes/sage
         run: composer install --prefer-dist --no-interaction --no-progress
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: weblegko-playground/web/app/themes/sage/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: weblegko-playground/web/app/themes/sage
+        run: npm ci
+
+      - name: Build frontend assets
+        working-directory: weblegko-playground/web/app/themes/sage
+        run: npm run build
+
+      - name: Verify Vite build
+        working-directory: weblegko-playground/web/app/themes/sage
+        run: test -s public/build/manifest.json
+
       - name: PHP syntax check
         working-directory: weblegko-playground
         run: |
