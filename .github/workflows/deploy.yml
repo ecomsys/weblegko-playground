@@ -1,4 +1,4 @@
-name: Playground Deploy (Dry Run)
+name: Playground Deploy
 
 on:
   workflow_dispatch:
@@ -7,8 +7,8 @@ permissions:
   contents: read
 
 jobs:
-  deploy-dry-run:
-    name: Build and preview deployment
+  deploy:
+    name: Build and deploy release
     runs-on: ubuntu-latest
 
     steps:
@@ -178,7 +178,7 @@ jobs:
             "$SSH_USER@$SSH_HOST" \
             'test -d "$HOME/weblegko-playground" && test -w "$HOME/weblegko-playground" && echo "Beget connection OK"'
 
-      - name: Preview file transfer (NO CHANGES)
+      - name: Preview file transfer (dry run)
         env:
           SSH_HOST: ${{ secrets.BEGET_SSH_HOST }}
           SSH_USER: ${{ secrets.BEGET_SSH_USER }}
@@ -230,7 +230,7 @@ jobs:
             echo "Confirmed exclusions: .env, web/app/uploads and web/app/plugins are not in the transfer list."
           fi
 
-      - name: Deploy release (CHANGES)
+      - name: Deploy release
         env:
           SSH_HOST: ${{ secrets.BEGET_SSH_HOST }}
           SSH_USER: ${{ secrets.BEGET_SSH_USER }}
@@ -247,23 +247,46 @@ jobs:
             weblegko-playground/release/ \
             "$SSH_USER@$SSH_HOST:~/weblegko-playground/"
 
-      - name: Verify deployed change
+      - name: Verify deployment result
         env:
           SSH_HOST: ${{ secrets.BEGET_SSH_HOST }}
           SSH_USER: ${{ secrets.BEGET_SSH_USER }}
         run: |
           set -euo pipefail
 
+          LOCAL_MANIFEST="weblegko-playground/release/web/app/themes/sage/public/build/manifest.json"
+          if [ ! -s "$LOCAL_MANIFEST" ]; then
+            echo "ERROR: release manifest was not found: $LOCAL_MANIFEST" >&2
+            exit 1
+          fi
+
+          EXPECTED_SHA="$(sha256sum "$LOCAL_MANIFEST" | awk '{print $1}')"
+          echo "Expected production manifest SHA-256: $EXPECTED_SHA"
+
           ssh \
             -i ~/.ssh/deploy_key \
             -o IdentitiesOnly=yes \
             -o BatchMode=yes \
             "$SSH_USER@$SSH_HOST" \
-            'set -euo pipefail
-            FILE="$HOME/weblegko-playground/web/app/themes/sage/resources/views/layouts/app.blade.php"
-            if test -f "$FILE" && grep -Fq "WEB DEPLOY TEST" "$FILE"; then
-              echo "Deployed change verified: WEB DEPLOY TEST is present in layouts/app.blade.php."
-            else
-              echo "ERROR: deployed change was not found in $FILE" >&2
-              exit 1
-            fi'
+            "bash -s -- '$EXPECTED_SHA'" <<'REMOTE'
+          set -euo pipefail
+
+          EXPECTED_SHA="$1"
+          MANIFEST="$HOME/weblegko-playground/web/app/themes/sage/public/build/manifest.json"
+
+          if [ ! -f "$MANIFEST" ]; then
+            echo "ERROR: production manifest was not found: $MANIFEST" >&2
+            exit 1
+          fi
+
+          ACTUAL_SHA="$(sha256sum "$MANIFEST" | awk '{print $1}')"
+
+          if [ "$ACTUAL_SHA" = "$EXPECTED_SHA" ]; then
+            echo "Deployment verified: production manifest SHA-256 matches release ($ACTUAL_SHA)."
+          else
+            echo "ERROR: production manifest SHA-256 does not match the release." >&2
+            echo "Expected: $EXPECTED_SHA" >&2
+            echo "Actual:   $ACTUAL_SHA" >&2
+            exit 1
+          fi
+          REMOTE

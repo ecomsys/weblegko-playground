@@ -1,417 +1,197 @@
-# Развёртывание Weblegko UI Playground на Beget Shared Hosting
+# Развёртывание Playground на Beget
 
-Документ описывает воспроизводимый сценарий переноса `weblegko-playground/` на поддомен
-`https://ui.weblegko.ru` без Docker и DDEV. Локальная разработка при этом не меняется:
-DDEV и локальный `.env` остаются как есть.
+Документ описывает production-развёртывание `weblegko-playground` на поддомене
+`https://ui.weblegko.ru` (Beget shared hosting) и автоматический CI/CD через GitHub Actions.
 
-## 0. Что остаётся локальным
+Локальная разработка не меняется: DDEV и локальный `.env` остаются как есть.
 
-- `reference-shadcn/` не публикуется.
-- `weblegko-ui/` публикуется отдельно и подключается как Composer-пакет `weblegko/ui`.
-- Playground не содержит секретов в Git: реальные значения `.env` не коммитятся.
+## 1. Что публикуется
 
-## 1. Создание проекта на Beget
+- `weblegko-playground/` — production-сайт Playground.
+- `weblegko-ui/` — подключается как Composer-пакет `weblegko/ui` (в release попадает в `vendor/weblegko/ui`).
+- `reference-shadcn/` — не публикуется.
 
-1. Создайте каталог проекта в домашней директории аккаунта Beget, например:
+Production-сайт: `https://ui.weblegko.ru`.
 
-   ```bash
-   mkdir -p ~/weblegko-playground
-   ```
+Публичный каталог Bedrock — `~/weblegko-playground/web/`. Корень проекта (`composer.json`,
+`.env`, `config/`, `vendor/`) находится выше `web/` и не доступен из интернета.
 
-2. Загрузите содержимое локального `weblegko-playground/` в `~/weblegko-playground`,
-   кроме каталогов, которые создаются автоматически:
+## 2. Локальная разработка
 
-   - `.ddev/`
-   - `vendor/` (корневой и темы)
-   - `web/wp/`
-   - `web/app/cache/`
-   - `web/app/uploads/` (только если не нужна история загрузок)
-   - `node_modules/`
-   - `.env`
+```bash
+cd weblegko-playground
+ddev start
+# сайт: https://weblegko-playground.ddev.site
+# админка: https://weblegko-playground.ddev.site/wp/wp-admin
+```
 
-3. Убедитесь, что публичным каталогом сайта является `~/weblegko-playground/web`.
-   В панели Beget задайте корневой каталог сайта/поддомена `weblegko-playground/web`.
-   Если панель не позволяет выбрать каталог, сделайте резервную копию `~/public_html`,
-   затем замените его символической ссылкой:
+Сборка ассетов темы:
 
-   ```bash
-   mv ~/public_html ~/public_html.backup.$(date +%Y%m%d)
-   ln -sfn ~/weblegko-playground/web ~/public_html
-   ```
+```bash
+cd web/app/themes/sage
+npm install
+npm run build     # production-сборка Vite
+npm run dev       # dev-сервер Vite
+```
 
-   Не размещайте `.env`, `composer.json`, исходники темы и кэши внутри публичного
-   каталога без защиты. В Bedrock `.env` уже лежит на один уровень выше `web/`.
+Правки Blade/PHP в `weblegko-ui/` видны в Playground сразу (symlink и монтирование
+каталога библиотеки в web-контейнер DDEV). После правок JS библиотеки нужна
+пересборка темы: `npm run build`. После изменения провайдера или Blade-кеша очистите кеш:
 
-## 2. Настройка PHP 8.4
+```bash
+rm -f web/app/cache/acorn/framework/cache/packages.php web/app/cache/acorn/framework/cache/services.php
+rm -f web/app/cache/acorn/framework/views/*.php
+```
 
-1. В панели Beget выберите PHP 8.4 для сайта `ui.weblegko.ru`.
-2. Проверьте через SSH:
+## 3. GitHub Actions: назначение workflow
 
-   ```bash
-   php -v
-   ```
+### `weblegko-playground/.github/workflows/ci.yml` — Playground CI
 
-   Ожидается PHP 8.4.x.
+Запускается на `push` и `pull_request` в `main`. Проверяет изменения без публикации:
 
-3. Если Composer на аккаунте отсутствует, установите локальную копию:
+1. Checkout `weblegko-playground` и `weblegko-ui` (`ecomsys/weblegko-ui`, ветка `main`).
+2. PHP 8.4 и Composer 2.
+3. `composer validate` и `composer install` в корне Playground и в теме `sage`.
+4. Node.js 24, `npm ci` и `npm run build` в теме.
+5. Проверка `public/build/manifest.json`.
+6. PHP syntax check (`php -l`) для Playground и пакета `weblegko-ui`.
+7. Pint (`composer lint`).
+8. Pest (`composer test`).
 
-   ```bash
-   mkdir -p ~/bin
-   cd ~
-   php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
-   php composer-setup.php --install-dir=$HOME/bin --filename=composer
-   php -r "unlink('composer-setup.php');"
-   export PATH=$HOME/bin:$PATH
-   composer --version
-   ```
+### `weblegko-playground/.github/workflows/deploy.yml` — Playground Deploy
 
-   Добавьте `export PATH=$HOME/bin:$PATH` в `~/.bashrc`, чтобы команда работала в новых сессиях.
+Запускается вручную через `workflow_dispatch` из ветки `main`. Выполняет проверки,
+сборку production-релиза и реальную передачу файлов на Beget. В workflow есть:
 
-## 3. Создание базы данных
+- `Verify deployment branch` — запрет запуска не из `main`;
+- `Preview file transfer (dry run)` — dry-run rsync, сервер не изменяется;
+- `Deploy release` — реальная передача файлов через rsync;
+- `Verify deployment result` — проверка результата на сервере по SSH.
 
-1. Создайте базу данных MySQL/MariaDB и пользователя в панели Beget.
-2. Сохраните значения:
-   - имя базы;
-   - имя пользователя;
-   - пароль;
-   - хост (обычно `localhost`).
-3. Не публикуйте эти значения в Git и отчётах.
+### `weblegko-ui/.github/workflows/tests.yml` — Tests пакета
 
-## 4. Подключение домена и SSL
+Запускается на `push` и `pull_request`. Проверяет `composer validate --strict`,
+`composer update`, PHP lint (`src`, `config`, `tests`) и Pest на PHP 8.4.
 
-1. Поддомен `ui.weblegko.ru` уже создан. DNS и SSL не меняйте вручную.
-2. Дождитесь выпуска SSL-сертификата.
-3. После выпуска используйте `https://ui.weblegko.ru` в `.env`.
-4. Если панель Beget предлагает принудительное HTTPS, включайте его только после
-   успешной проверки сайта по HTTPS.
+## 4. Процесс production-деплоя
 
-## 5. Установка Composer-зависимостей
+1. Разработка ведётся локально в VS Code и DDEV.
+2. Изменения коммитятся и отправляются в GitHub (`git push`).
+3. `ci.yml` проверяет каждый push и pull request.
+4. Для публикации оператор запускает `Playground Deploy` вручную
+   (GitHub → Actions → Playground Deploy → Run workflow, ветка `main`).
+5. Workflow подготавливает окружение: PHP 8.4, Composer, Node.js 24.
+6. Устанавливаются зависимости и запускаются проверки (`composer lint`, `composer test`).
+7. Выполняется `npm ci` и `npm run build` в теме Playground. Frontend собирается
+   на runner GitHub Actions, а не на сервере.
+8. Устанавливаются production-зависимости без dev-пакетов:
+   `composer install --no-dev` в корне и в теме.
+9. Шаг `Verify production package` проверяет, что `vendor/weblegko/ui` — реальный
+   каталог без symlink и с PHP-файлами.
+10. Шаг `Prepare release directory` собирает каталог `release/`:
+    копирует `composer.json`, `composer.lock`, `config/`, `vendor/`, `web/index.php`,
+    `web/wp-config.php`, `web/wp/`, `web/app/mu-plugins/bedrock-autoloader.php` и тему
+    `sage`, удаляет `node_modules`, проверяет manifest и отсутствие `.env` и uploads.
+11. Каталог `release/` сохраняется как artifact `playground-release`.
+12. `Configure SSH` создаёт ключ и `known_hosts` из GitHub Secrets.
+13. `Verify Beget connection` проверяет доступ к `~/weblegko-playground/`.
+14. `Preview file transfer (dry run)` запускает `rsync -rltvn ...`:
+    сервер не меняется, вывод сохраняется в `rsync-dry-run.log`, показывается сводка
+    (total/new/changed/deletions) и проверяется, что исключённые пути не попали в список.
+15. `Deploy release` запускает `rsync -rltv ...` без `-n` и передаёт
+    файлы в `~/weblegko-playground/`.
+16. `Verify deployment result` вычисляет SHA-256 локального файла
+    `release/web/app/themes/sage/public/build/manifest.json`, передаёт ожидаемый хеш
+    в SSH-команду, вычисляет на Beget SHA-256 production manifest
+    `~/weblegko-playground/web/app/themes/sage/public/build/manifest.json` и сравнивает
+    хеши. При совпадении деплой считается подтверждённым. При несовпадении выводятся
+    ожидаемый и фактический хеши, шаг завершается с кодом 1.
 
-1. Установите WP-CLI, если он недоступен:
+## 5. Параметры деплоя
 
-   ```bash
-   cd ~/weblegko-playground
-   curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
-   php wp-cli.phar --info
-   chmod +x wp-cli.phar
-   mv wp-cli.phar ~/bin/wp
-   wp --info
-   ```
+- GitHub Secrets (значения не хранятся в репозитории):
+  - `BEGET_SSH_PRIVATE_KEY`
+  - `BEGET_SSH_KNOWN_HOSTS`
+  - `BEGET_SSH_HOST`
+  - `BEGET_SSH_USER`
+- Пользователь Beget для автоматического деплоя: `webleg_ui` (из secret `BEGET_SSH_USER`).
+- Целевой каталог на сервере: `~/weblegko-playground/` (домашняя директория пользователя).
+- Публичный каталог сайта: `~/weblegko-playground/web/` (через `public_html`/настройки поддомена).
+- Исключения rsync: `.env`, `web/app/uploads/***`, `web/app/plugins/***`.
+- В `release/` также не попадают `node_modules`, `.env`, uploads и исходные `.ddev`/тесты.
 
-2. Установите корневые зависимости Bedrock:
+Защита данных:
 
-   ```bash
-   cd ~/weblegko-playground
-   composer install --no-dev --optimize-autoloader
-   ```
+- `.env` никогда не передаётся и не попадает в artifact.
+- `web/app/uploads/***` и `web/app/plugins/***` не перезаписываются.
+- Секреты и ключи WordPress не коммитятся и не публикуются в документации.
 
-   Команда создаёт `web/wp/`, `vendor/` и устанавливает WordPress core.
+## 6. Проверка деплоя и логи
 
-3. Перед установкой зависимостей темы переключите `weblegko/ui` с локального
-   path-репозитория на производственный вариант.
+- Логи: GitHub → Actions → выбрать workflow run → job → step. Там же виден вывод
+  `Preview file transfer (dry run)` и сообщения `Verify deployment result`.
+- Ожидаемое сообщение об успехе:
+  `Deployment verified: production manifest SHA-256 matches release (...)`
+  (в скобках выводится фактический SHA-256 production manifest).
+- При несовпадении хешей шаг выводит сообщение
+  `ERROR: production manifest SHA-256 does not match the release.`, затем строки
+  `Expected: ...` и `Actual: ...` с ожидаемым и фактическим хешами, и завершается с кодом 1.
+- Если локальный release manifest или production manifest не найден, шаг выводит ошибку
+  `ERROR: release manifest was not found...` или
+  `ERROR: production manifest was not found...` и завершается с кодом 1.
+- Разница dry-run и реального деплоя: dry-run (`Preview file transfer (dry run)`) использует
+  `rsync -n` и не меняет сервер; `Deploy release` использует `rsync` без `-n`
+  и передаёт файлы.
+- Реальный production-деплой подтверждён: после выполнения workflow файлы release
+  переданы на сервер и доступны на сайте `https://ui.weblegko.ru`.
 
-   Локальный вариант в `web/app/themes/sage/composer.json`:
+## 7. Первичная настройка сервера (справка)
 
-   ```json
-   "repositories": [
-     {
-       "type": "path",
-       "url": "../../../../../weblegko-ui",
-       "options": { "symlink": true }
-     }
-   ],
-   "require": {
-     "weblegko/ui": "@dev"
-   }
-   ```
+Эти шаги выполняются один раз при создании площадки. Для обычных обновлений
+достаточно GitHub Actions.
 
-   Вариант A — после публикации `v0.1.0` и регистрации на Packagist:
-
-   ```json
-   "require": {
-     "weblegko/ui": "^0.1.0"
-   }
-   ```
-
-   Репозиторий `repositories` можно удалить.
-
-   Вариант B — до регистрации на Packagist, через GitHub VCS:
-
-   ```json
-   "repositories": [
-     {
-       "type": "vcs",
-       "url": "https://github.com/ecomsys/weblegko-ui.git"
-     }
-   ],
-   "require": {
-     "weblegko/ui": "dev-main"
-   },
-   "minimum-stability": "dev",
-   "prefer-stable": true
-   ```
-
-4. Установите зависимости темы:
-
-   ```bash
-   cd ~/weblegko-playground/web/app/themes/sage
-   composer install --no-dev --optimize-autoloader
-   ```
-
-   Если Composer не хватает памяти:
-
-   ```bash
-   php -d memory_limit=512M ~/bin/composer install --no-dev --optimize-autoloader
-   ```
-
-5. Проверьте обнаружение пакетов Acorn:
+1. PHP 8.4 выбирается в панели Beget для сайта.
+2. Composer 2 при необходимости устанавливается в `~/bin` аккаунта.
+3. Создаются база данных и пользователь MySQL (имя базы Playground — `webleg_ui`).
+4. Создаётся `~/weblegko-playground/.env` на основе `.env.example` с production-адресами
+   `WP_HOME='https://ui.weblegko.ru'`, `WP_SITEURL='https://ui.weblegko.ru/wp'`.
+   Соли и ключи генерируются заново; в значениях не должно быть `{{`.
+5. Поддомен привязывается к публичному каталогу `~/weblegko-playground/web`.
+6. Права: `.env` — `600`, записываемые каталоги `web/app/cache` и `web/app/uploads` — `775`.
+7. При необходимости WP-CLI и Acorn:
 
    ```bash
    cd ~/weblegko-playground
    wp acorn package:discover
-   ```
-
-## 6. Установка Weblegko UI
-
-1. Пакет `weblegko/ui` устанавливается вместе с зависимостями темы.
-2. Провайдер `Weblegko\UI\WeblegkoServiceProvider` обнаруживается Acorn автоматически
-   через `extra.acorn.providers` в `composer.json` пакета.
-3. Конфигурация пакета объединяется автоматически. Публикация конфига не обязательна:
-
-   ```bash
-   wp acorn vendor:publish --tag=weblegko-ui-config
-   ```
-
-4. Blade namespace `ui` и компоненты регистрируются автоматически.
-5. Установите и закэшируйте иконки:
-
-   ```bash
-   cd ~/weblegko-playground
+   wp acorn optimize
    wp acorn icons:cache
    ```
 
-## 7. Настройка Sage и Acorn
-
-1. Активируйте тему:
-
-   ```bash
-   cd ~/weblegko-playground
-   wp theme activate sage
-   ```
-
-2. Оптимизируйте Acorn:
-
-   ```bash
-   wp acorn optimize
-   ```
-
-3. Проверьте состояние:
-
-   ```bash
-   wp acorn about
-   ```
-
-   В production должны быть `Environment: production` и `Debug Mode: OFF`.
-
-4. Сбросьте кэши при необходимости:
+8. Очистка кешей после обновлений:
 
    ```bash
    wp acorn optimize:clear
    wp acorn view:clear
    wp acorn config:clear
    wp acorn icons:clear
+   wp acorn optimize
+   wp acorn icons:cache
    ```
 
-## 8. Сборка и загрузка Vite assets
+Импорт production-дампа базы описан отдельно:
+[`deployment/database/IMPORT-BEGET.md`](deployment/database/IMPORT-BEGET.md).
 
-1. Node.js на сервере не требуется.
-2. Соберите assets локально или в CI:
+## 8. Резервное копирование и откат
 
-   ```bash
-   cd web/app/themes/sage
-   npm ci
-   npm run build
-   ```
+1. Перед обновлением сделайте резервную копию базы данных.
+2. Сохраните `.env` и каталог `public/build/`.
+3. При откате восстановите базу и файлы, очистите кеши Acorn и проверьте сайт.
+4. SQL-дампы и резервные копии храните вне Git и вне публичного каталога.
 
-   Vite запишет результат в `public/build/`.
-
-3. Загрузите каталог `web/app/themes/sage/public/build/` на сервер по тому же пути.
-   Нужны файлы:
-
-   - `public/build/manifest.json`
-   - `public/build/assets/*`
-
-4. Проверьте, что layout использует директиву `@vite`:
-
-   ```blade
-   @vite(['resources/css/app.css', 'resources/js/app.js'])
-   ```
-
-5. В production Playground не обращается к Vite dev server. Убедитесь, что на сервере
-   не запущен `npm run dev`.
-
-6. Порядок сборки: сначала Composer, затем Vite. CSS и JS импортируют файлы из
-   `vendor/weblegko/ui/`, поэтому пакет должен быть установлен до сборки.
-
-## 9. Настройка `.env`
-
-1. Создайте `~/weblegko-playground/.env` на основе `.env.example`.
-2. Заполните значения:
-
-   ```env
-   DB_NAME='имя_базы'
-   DB_USER='пользователь'
-   DB_PASSWORD='пароль'
-   DB_HOST='localhost'
-
-   WP_ENV='production'
-   WP_HOME='https://ui.weblegko.ru'
-   WP_SITEURL='https://ui.weblegko.ru/wp'
-
-   AUTH_KEY='...'
-   SECURE_AUTH_KEY='...'
-   ...
-   ```
-
-3. Сгенерируйте уникальные ключи и соли (например, через https://roots.io/salts.html).
-   В значениях не используйте последовательность `{{`.
-4. `WP_DEBUG` в production не должен быть включён. Файл `config/environments/production.php`
-   принудительно задаёт `WP_DEBUG=false`. Дополнительно можно добавить `WP_DEBUG=false` в `.env`.
-5. `PLAYGROUND_DOCS_URL` обычно не нужен: при пустом значении используются
-   относительные пути через `home_url()`.
-6. Ограничьте права:
-
-   ```bash
-   chmod 600 ~/weblegko-playground/.env
-   ```
-
-## 10. Права на директории
-
-```bash
-cd ~/weblegko-playground
-chmod 755 web web/app web/app/themes web/app/themes/sage
-find web/app/cache -type d -exec chmod 775 {} \;
-chmod 775 web/app/uploads
-find web/app/uploads -type d -exec chmod 775 {} \;
-rm -f web/app/debug.log
-```
-
-Убедитесь, что PHP может писать в `web/app/cache/acorn/` и `web/app/uploads/`.
-
-## 11. Проверка главной страницы
-
-```bash
-curl -s -o /dev/null -w "%{http_code}\n" https://ui.weblegko.ru/
-```
-
-Ожидается `200`. Откройте страницу в браузере и проверьте:
-
-- загрузка CSS и JS без 404;
-- отсутствие ошибок в консоли;
-- работа переключателя светлой/тёмной темы;
-- отсутствие горизонтальной прокрутки на мобильной ширине.
-
-## 12. Проверка всех страниц компонентов
-
-Проверьте ключевые страницы:
-
-```bash
-for p in / /components/ /components/button/ /components/dialog/ /components/data-table/ /docs/production/; do
-  printf "%s " "$p"
-  curl -s -o /dev/null -w "%{http_code}\n" "https://ui.weblegko.ru$p"
-done
-```
-
-Все ответы должны быть `200`. При необходимости проверьте остальные страницы
-из `resources/views/playground/manifest.php`.
-
-## 13. Очистка кэшей
-
-После изменения конфигурации, пакета или шаблонов:
-
-```bash
-cd ~/weblegko-playground
-wp acorn optimize:clear
-wp acorn view:clear
-wp acorn config:clear
-wp acorn icons:clear
-wp acorn optimize
-wp acorn icons:cache
-```
-
-Скомпилированные представления лежат в `web/app/cache/acorn/framework/views/`,
-кэш фреймворка — в `web/app/cache/acorn/framework/cache/`.
-
-## 14. Обновление пакета в будущем
-
-1. Обновите источник пакета:
-   - через Packagist: `composer update weblegko/ui`;
-   - через VCS: измените версию в `composer.json`, затем `composer update weblegko/ui`.
-2. Пересоберите assets локально или в CI:
-
-   ```bash
-   cd web/app/themes/sage
-   npm ci
-   npm run build
-   ```
-
-3. Загрузите новый `public/build/`.
-4. Очистите кэши:
-
-   ```bash
-   wp acorn optimize:clear
-   wp acorn view:clear
-   wp acorn package:discover
-   ```
-
-5. Проверьте главную страницу и несколько страниц компонентов.
-
-## 15. Резервное копирование и откат
-
-1. Перед обновлением сделайте резервную копию базы данных (панель Beget или `mysqldump`).
-2. Сохраните копию каталога `public/build/` и `.env`.
-3. При откате:
-   - восстановите базу данных;
-   - восстановите файлы проекта и `public/build/`;
-   - выполните очистку кэшей из раздела 13;
-   - проверьте главную страницу.
-
-## Безопасность
+## 9. Безопасность
 
 - `.env` лежит выше `web/` и не доступен из интернета.
-- Отключите листинг каталогов и доступ к скрытым файлам в `web/.htaccess`:
-
-  ```apache
-  Options -Indexes
-  <FilesMatch "^\.">
-    Require all denied
-  </FilesMatch>
-  ```
-
-- Удалите `web/app/debug.log`, если он остался от разработки.
-- `DISALLOW_FILE_EDIT` и `DISALLOW_FILE_MODS` включены в базовой конфигурации Bedrock.
-- Используйте HTTPS после выпуска сертификата.
-- Не храните пароли и токены в Git.
-- Проверяйте права файлов: `.env` — `600`, каталоги — `755/775`, записываемые каталоги — `775`.
-
-## Опционально: cron
-
-Если `DISABLE_WP_CRON=true`, добавьте системное задание в панели Beget:
-
-```bash
-*/5 * * * * cd ~/weblegko-playground && php ~/bin/wp cron event run --due-now >/dev/null 2>&1
-```
-
-Если `DISABLE_WP_CRON` не включён, WordPress будет вызывать cron при посещениях сайта.
-
-## Ограничения Shared Hosting
-
-- На сервере не требуются root, Docker, VPS и глобальный Node.js.
-- Composer 2 устанавливается в аккаунт пользователя.
-- PHP 8.4 выбирается в панели Beget.
-- Команды `wp acorn ...` выполняются через WP-CLI.
-- Если какая-либо команда недоступна в панели Beget, используйте локальную сборку
-  и загрузку готовых файлов.
-- Реальный deployment на Beget должен быть проверен отдельно после выполнения
-  всех шагов. Этот документ и локальная симуляция не подтверждают работу на
-  реальном хостинге.
+- Не храните пароли, ключи и токены в Git и в документации.
+- Используйте HTTPS.
+- Не публикуйте production-дампы и резервные копии.
+- Для SSH-доступа используйте отдельный deploy-ключ из GitHub Secrets.

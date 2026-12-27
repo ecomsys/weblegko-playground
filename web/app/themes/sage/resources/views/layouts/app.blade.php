@@ -83,7 +83,7 @@
             </x-ui::sidebar-menu-item>
           </x-ui::sidebar-menu>
         </x-ui::sidebar-header>
-        <x-ui::sidebar-content>
+        <x-ui::sidebar-content class="pb-8">
           @foreach ($playgroundGroups as $group => $components)
             <x-ui::sidebar-group>
               <x-ui::sidebar-group-label>{{ $group }}</x-ui::sidebar-group-label>
@@ -110,6 +110,32 @@
         </x-ui::sidebar-content>
         <x-ui::sidebar-rail />
       </x-ui::sidebar>
+      <script>
+        (function () {
+          var key = 'weblegko-playground:sidebar-scroll';
+          var el = document.querySelector('[data-slot="sidebar-content"]');
+          if (!el) return;
+          try {
+            var saved = sessionStorage.getItem(key);
+            if (saved !== null) {
+              var y = parseInt(saved, 10);
+              if (!isNaN(y)) el.scrollTop = y;
+            }
+          } catch (e) {}
+          var raf = 0;
+          var save = function () {
+            try { sessionStorage.setItem(key, String(el.scrollTop)); } catch (e) {}
+          };
+          el.addEventListener('scroll', function () {
+            if (raf) return;
+            raf = requestAnimationFrame(function () { raf = 0; save(); });
+          }, { passive: true });
+          window.addEventListener('pagehide', save);
+          document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'hidden') save();
+          });
+        })();
+      </script>
       <x-ui::sidebar-inset>
         <header class="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border bg-background/95 px-4 backdrop-blur">
           <div class="flex items-center gap-2">
@@ -125,10 +151,42 @@
           @yield('content')
         </main>
         <footer class="border-t border-border px-4 py-3 md:px-6">
-          <span class="inline-flex items-center rounded-md bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">WEB DEPLOY TEST — LIVE UPDATE OK</span>
         </footer>
       </x-ui::sidebar-inset>
     </x-ui::sidebar-provider>
+    <button type="button" id="playground-scroll-to-top" aria-label="Наверх"
+      class="group fixed bottom-[calc(1.75rem+env(safe-area-inset-bottom))] right-[calc(1.75rem+env(safe-area-inset-right))] z-50 inline-flex max-md:hidden size-10 cursor-pointer items-center justify-center rounded-full border border-border/60 bg-background/90 text-foreground shadow-sm backdrop-blur transition-all duration-200 hover:scale-105 hover:bg-accent hover:text-accent-foreground hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-95 motion-reduce:transition-none motion-reduce:transform-none opacity-0 pointer-events-none translate-y-2"
+      aria-hidden="true">
+      <x-ui::icon name="arrow-up" class="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transform-none" />
+    </button>
+    <script>
+      (function () {
+        var btn = document.getElementById('playground-scroll-to-top');
+        if (!btn) return;
+        var threshold = 300;
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var toggle = function () {
+          if (window.scrollY > threshold) {
+            btn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+            btn.classList.add('opacity-100', 'translate-y-0');
+            btn.removeAttribute('aria-hidden');
+          } else {
+            btn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+            btn.classList.remove('opacity-100', 'translate-y-0');
+            btn.setAttribute('aria-hidden', 'true');
+          }
+        };
+        var raf = 0;
+        window.addEventListener('scroll', function () {
+          if (raf) return;
+          raf = requestAnimationFrame(function () { raf = 0; toggle(); });
+        }, { passive: true });
+        btn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+        });
+        toggle();
+      })();
+    </script>
     @php(do_action('get_footer'))
     @php(wp_footer())
   </body>
