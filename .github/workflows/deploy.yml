@@ -88,15 +88,34 @@ jobs:
 
           PACKAGE="web/app/themes/sage/vendor/weblegko/ui"
 
-          test -d "$PACKAGE"
-          test ! -L "$PACKAGE"
-
-          if find "$PACKAGE" -type l | grep -q .; then
-            echo "Unexpected symlink found inside Weblegko UI package."
+          if [ ! -e "$PACKAGE" ]; then
+            echo "ERROR: production package does not exist: $PACKAGE" >&2
             exit 1
           fi
 
-          echo "Production package verified."
+          if [ -L "$PACKAGE" ]; then
+            echo "ERROR: production package is a symlink: $(readlink -f "$PACKAGE")" >&2
+            exit 1
+          fi
+
+          if [ ! -d "$PACKAGE" ]; then
+            echo "ERROR: production package path is not a directory: $PACKAGE" >&2
+            exit 1
+          fi
+
+          SYMLINKS="$(find "$PACKAGE" -type l -print)"
+          if [ -n "$SYMLINKS" ]; then
+            echo "ERROR: unexpected symlinks inside Weblegko UI package:" >&2
+            printf '%s\n' "$SYMLINKS" >&2
+            exit 1
+          fi
+
+          if [ -z "$(find "$PACKAGE" -type f -name '*.php' -print -quit)" ]; then
+            echo "ERROR: production package contains no PHP files: $PACKAGE" >&2
+            exit 1
+          fi
+
+          echo "Production package verified: real directory, no symlinks, PHP files present."
 
       - name: Prepare release directory
         working-directory: weblegko-playground

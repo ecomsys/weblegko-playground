@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9d6fa7acaf75e48d11c6aaa254f41a08",
+    "content-hash": "cfac7676075f741f44da160411980e83",
     "packages": [
         {
             "name": "blade-ui-kit/blade-icons",
@@ -7134,7 +7134,6 @@
                 "wordpress"
             ],
             "transport-options": {
-                "symlink": true,
                 "relative": true
             }
         }
