@@ -1,0 +1,65 @@
+name: Playground CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: PHP 8.4 · Composer · Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Playground
+        uses: actions/checkout@v4
+        with:
+          path: weblegko-playground
+
+      - name: Checkout Weblegko UI package
+        uses: actions/checkout@v4
+        with:
+          repository: ecomsys/weblegko-ui
+          ref: main
+          path: weblegko-ui
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+
+      - name: Validate root Composer
+        working-directory: weblegko-playground
+        run: composer validate --no-check-publish
+
+      - name: Install root dependencies
+        working-directory: weblegko-playground
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Validate theme Composer
+        working-directory: weblegko-playground/web/app/themes/sage
+        run: composer validate --no-check-publish
+
+      - name: Install theme dependencies
+        working-directory: weblegko-playground/web/app/themes/sage
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: PHP syntax check
+        working-directory: weblegko-playground
+        run: |
+          find config web/app tests -type f -name '*.php' -print0 \
+            | xargs -0 -n1 php -l
+
+      - name: Run Pint
+        working-directory: weblegko-playground
+        run: composer lint
+
+      - name: Run Pest
+        working-directory: weblegko-playground
+        run: composer test
