@@ -181,7 +181,10 @@ jobs:
         run: |
           set -euo pipefail
 
-          rsync \
+          LOG="rsync-dry-run.log"
+          : > "$LOG"
+
+          if ! rsync \
             -rltvn \
             --itemize-changes \
             --exclude='.env' \
@@ -189,6 +192,36 @@ jobs:
             --exclude='web/app/plugins/***' \
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes" \
             weblegko-playground/release/ \
-            "$SSH_USER@$SSH_HOST:~/weblegko-playground/"
+            "$SSH_USER@$SSH_HOST:~/weblegko-playground/" \
+            > "$LOG" 2>&1; then
+            echo "ERROR: rsync dry run failed. Full output: $LOG" >&2
+            tail -n 30 "$LOG" >&2
+            exit 1
+          fi
 
-          echo "Dry run completed. No server files were changed."
+          CHANGES="$(grep -E '^(>|c|\*deleting)' "$LOG" || true)"
+
+          TOTAL="$(printf '%s\n' "$CHANGES" | grep -c . || true)"
+          NEW="$(printf '%s\n' "$CHANGES" | grep -c '+++++++++' || true)"
+          CHANGED="$(printf '%s\n' "$CHANGES" | grep -E '^>' | grep -vc '+++++++++' || true)"
+          DELETED="$(printf '%s\n' "$CHANGES" | grep -c '^\*deleting' || true)"
+
+          echo "rsync dry run completed. No server files were changed."
+          echo "Full output saved to: $LOG"
+          echo ""
+          echo "Transfer summary:"
+          echo "  Total objects to transfer: $TOTAL"
+          echo "  New objects: $NEW"
+          echo "  Changed objects: $CHANGED"
+          echo "  Deletions: $DELETED"
+          echo ""
+          echo "First 15 changed objects:"
+          printf '%s\n' "$CHANGES" | head -n 15
+          echo ""
+          if grep -Eq '(^|/)\.env($| )|web/app/uploads|web/app/plugins' "$LOG"; then
+            echo "ERROR: an excluded path appears in the transfer list." >&2
+            grep -En '(^|/)\.env($| )|web/app/uploads|web/app/plugins' "$LOG" >&2 || true
+            exit 1
+          else
+            echo "Confirmed exclusions: .env, web/app/uploads and web/app/plugins are not in the transfer list."
+          fi
