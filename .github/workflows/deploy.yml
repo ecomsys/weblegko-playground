@@ -1,0 +1,175 @@
+name: Playground Deploy (Dry Run)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-dry-run:
+    name: Build and preview deployment
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Playground
+        uses: actions/checkout@v4
+        with:
+          path: weblegko-playground
+
+      - name: Checkout Weblegko UI package
+        uses: actions/checkout@v4
+        with:
+          repository: ecomsys/weblegko-ui
+          ref: main
+          path: weblegko-ui
+
+      - name: Verify deployment branch
+        run: |
+          test "${GITHUB_REF}" = "refs/heads/main" || {
+            echo "Deployment is allowed only from main."
+            exit 1
+          }
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+
+      - name: Install root dependencies
+        working-directory: weblegko-playground
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Install theme dependencies for tests
+        working-directory: weblegko-playground/web/app/themes/sage
+        env:
+          COMPOSER_MIRROR_PATH_REPOS: '1'
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Run PHP tests
+        working-directory: weblegko-playground
+        run: |
+          composer lint
+          composer test
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: weblegko-playground/web/app/themes/sage/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: weblegko-playground/web/app/themes/sage
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: weblegko-playground/web/app/themes/sage
+        run: npm run build
+
+      - name: Install production root dependencies
+        working-directory: weblegko-playground
+        run: composer install --no-dev --prefer-dist --no-interaction --no-progress
+
+      - name: Install production theme dependencies
+        working-directory: weblegko-playground/web/app/themes/sage
+        env:
+          COMPOSER_MIRROR_PATH_REPOS: '1'
+        run: composer install --no-dev --prefer-dist --no-interaction --no-progress
+
+      - name: Verify production package
+        working-directory: weblegko-playground
+        run: |
+          set -euo pipefail
+
+          test -s web/app/themes/sage/public/build/manifest.json
+
+          PACKAGE="web/app/themes/sage/vendor/weblegko/ui"
+
+          test -d "$PACKAGE"
+          test ! -L "$PACKAGE"
+
+          if find "$PACKAGE" -type l | grep -q .; then
+            echo "Unexpected symlink found inside Weblegko UI package."
+            exit 1
+          fi
+
+          echo "Production package verified."
+
+      - name: Prepare release directory
+        working-directory: weblegko-playground
+        run: |
+          set -euo pipefail
+
+          mkdir -p release/web/app/mu-plugins
+          mkdir -p release/web/app/themes
+
+          cp composer.json composer.lock wp-cli.yml release/
+          cp -a config release/
+          cp -a vendor release/
+          cp web/index.php web/wp-config.php release/web/
+          cp -a web/wp release/web/
+          cp web/app/mu-plugins/bedrock-autoloader.php release/web/app/mu-plugins/
+          cp -a web/app/themes/sage release/web/app/themes/
+
+          test ! -e release/.env
+          test ! -e release/web/app/uploads
+
+          echo "Release prepared."
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: playground-release
+          path: weblegko-playground/release/
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.BEGET_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.BEGET_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Verify Beget connection
+        env:
+          SSH_HOST: ${{ secrets.BEGET_SSH_HOST }}
+          SSH_USER: ${{ secrets.BEGET_SSH_USER }}
+        run: |
+          ssh \
+            -i ~/.ssh/deploy_key \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            "$SSH_USER@$SSH_HOST" \
+            'test -d "$HOME/weblegko-playground" && test -w "$HOME/weblegko-playground" && echo "Beget connection OK"'
+
+      - name: Preview file transfer (NO CHANGES)
+        env:
+          SSH_HOST: ${{ secrets.BEGET_SSH_HOST }}
+          SSH_USER: ${{ secrets.BEGET_SSH_USER }}
+        run: |
+          set -euo pipefail
+
+          rsync \
+            -rltvn \
+            --itemize-changes \
+            --exclude='.env' \
+            --exclude='web/app/uploads/***' \
+            --exclude='web/app/plugins/***' \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes" \
+            weblegko-playground/release/ \
+            "$SSH_USER@$SSH_HOST:~/weblegko-playground/"
+
+          echo "Dry run completed. No server files were changed."
