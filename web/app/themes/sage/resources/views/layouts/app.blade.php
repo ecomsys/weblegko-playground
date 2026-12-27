@@ -124,6 +124,9 @@
         <main id="main" class="mx-auto w-full max-w-5xl min-w-0 flex-1 p-4 md:p-6">
           @yield('content')
         </main>
+        <footer class="border-t border-border px-4 py-3 md:px-6">
+          <span class="inline-flex items-center rounded-md bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">WEB DEPLOY TEST — LIVE UPDATE OK</span>
+        </footer>
       </x-ui::sidebar-inset>
     </x-ui::sidebar-provider>
     @php(do_action('get_footer'))
