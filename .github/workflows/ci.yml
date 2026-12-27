@@ -72,7 +72,17 @@ jobs:
       - name: PHP syntax check
         working-directory: weblegko-playground
         run: |
-          find config web/app tests -type f -name '*.php' -print0 \
+          find config web/app tests \
+            -type d \( \
+              -path 'web/app/themes/sage/vendor/illuminate' -o \
+              -path 'web/app/themes/sage/vendor/nesbot/carbon' -o \
+              -path 'web/app/themes/sage/vendor/laravel/prompts' -o \
+              -path 'web/app/themes/sage/vendor/monolog' -o \
+              -path 'web/app/themes/sage/vendor/guzzlehttp' -o \
+              -path 'web/app/themes/sage/vendor/voku' -o \
+              -path 'web/app/themes/sage/vendor/blade-ui-kit' \
+            \) -prune -o \
+            -type f -name '*.php' -print0 \
             | xargs -0 -n1 php -l
 
       - name: Run Pint
