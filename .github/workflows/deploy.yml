@@ -259,4 +259,11 @@ jobs:
             -o IdentitiesOnly=yes \
             -o BatchMode=yes \
             "$SSH_USER@$SSH_HOST" \
-            'test -f "$HOME/weblegko-playground/web/app/themes/sage/resources/views/sections/header.blade.php" && grep -Fq "WEB DEPLOY TEST" "$HOME/weblegko-playground/web/app/themes/sage/resources/views/sections/header.blade.php" && echo "Deployed change verified: WEB DEPLOY TEST is present."'
+            'set -euo pipefail
+            FILE="$HOME/weblegko-playground/web/app/themes/sage/resources/views/layouts/app.blade.php"
+            if test -f "$FILE" && grep -Fq "WEB DEPLOY TEST" "$FILE"; then
+              echo "Deployed change verified: WEB DEPLOY TEST is present in layouts/app.blade.php."
+            else
+              echo "ERROR: deployed change was not found in $FILE" >&2
+              exit 1
+            fi'
