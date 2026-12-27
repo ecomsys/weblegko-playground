@@ -1,7 +1,7 @@
 <?php
 
-require_once dirname(__DIR__, 2).'/web/app/themes/sage/vendor/autoload.php';
-require_once __DIR__.'/../Support/BladeTestApp.php';
+require_once dirname(__DIR__, 2) . '/web/app/themes/sage/vendor/autoload.php';
+require_once __DIR__ . '/../Support/BladeTestApp.php';
 
 use Tests\Support\BladeTestApp;
 
@@ -68,10 +68,10 @@ test('Progress renders clamped values, ARIA and fill', function (string $templat
 
     expect($html)->toContain('role="progressbar"')
         ->toContain('aria-valuemin="0"')
-        ->toContain('aria-valuemax="'.$expect['max'].'"')
-        ->toContain('aria-valuenow="'.$expect['now'].'"')
-        ->toContain('data-value="'.$expect['now'].'"')
-        ->toContain('data-max="'.$expect['max'].'"')
+        ->toContain('aria-valuemax="' . $expect['max'] . '"')
+        ->toContain('aria-valuenow="' . $expect['now'] . '"')
+        ->toContain('data-value="' . $expect['now'] . '"')
+        ->toContain('data-max="' . $expect['max'] . '"')
         ->toContain('x-data="uiProgress(')
         ->and(progressIndicatorStyle($html))->toBe($expect['fill']);
 })->with('progress values');

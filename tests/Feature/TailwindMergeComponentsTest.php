@@ -1,7 +1,7 @@
 <?php
 
-require_once dirname(__DIR__, 2).'/web/app/themes/sage/vendor/autoload.php';
-require_once __DIR__.'/../Support/BladeTestApp.php';
+require_once dirname(__DIR__, 2) . '/web/app/themes/sage/vendor/autoload.php';
+require_once __DIR__ . '/../Support/BladeTestApp.php';
 
 use Tests\Support\BladeTestApp;
 
@@ -11,7 +11,7 @@ if (! function_exists('componentClassTokens')) {
      */
     function componentClassTokens(string $html, string $slot): array
     {
-        if (! preg_match('/<[^>]*data-slot="'.preg_quote($slot, '/').'"[^>]*>/', $html, $tag)) {
+        if (! preg_match('/<[^>]*data-slot="' . preg_quote($slot, '/') . '"[^>]*>/', $html, $tag)) {
             test()->fail("Tag data-slot=\"{$slot}\" not found in rendered HTML.");
         }
 

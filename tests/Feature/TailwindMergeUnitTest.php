@@ -1,6 +1,6 @@
 <?php
 
-require_once dirname(__DIR__, 2).'/web/app/themes/sage/vendor/autoload.php';
+require_once dirname(__DIR__, 2) . '/web/app/themes/sage/vendor/autoload.php';
 
 use Weblegko\UI\Support\ClassNames;
 
