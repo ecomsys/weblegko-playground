@@ -133,6 +133,10 @@ jobs:
           cp web/app/mu-plugins/bedrock-autoloader.php release/web/app/mu-plugins/
           cp -a web/app/themes/sage release/web/app/themes/
 
+          rm -rf release/web/app/themes/sage/node_modules
+          test ! -e release/web/app/themes/sage/node_modules
+          test -s release/web/app/themes/sage/public/build/manifest.json
+
           test ! -e release/.env
           test ! -e release/web/app/uploads
 
