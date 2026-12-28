@@ -2,6 +2,9 @@
 
 namespace App\Support;
 
+use App\I18n\LanguageManager;
+use App\Routing\PlaygroundRouter;
+
 /**
  * Единый источник построения URL документации и каталога компонентов Playground.
  *
@@ -14,7 +17,19 @@ class PlaygroundUrls
     {
         $base = config('playground.docs_base_url');
 
-        return $base ? rtrim($base, '/') : rtrim(home_url('/'), '/');
+        if ($base) {
+            return rtrim($base, '/');
+        }
+
+        $home = home_url('/');
+
+        if (function_exists('app') && app()->bound(PlaygroundRouter::class) && app()->bound(LanguageManager::class)) {
+            $localized = app(LanguageManager::class)->url('/', app(PlaygroundRouter::class)->currentLanguage(), $home);
+
+            return rtrim($localized, '/');
+        }
+
+        return rtrim($home, '/');
     }
 
     public static function path(string $key, array $params = []): string

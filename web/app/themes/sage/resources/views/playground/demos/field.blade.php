@@ -1,12 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('field')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Field is a layout wrapper for one form control: label, control, description and error message. It supports vertical, horizontal and responsive orientation, an invalid state, and a full set of subcomponents for groups, fieldsets and radio groups.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Basic field"
-    description="Put a Field Label, a control and a Field Description inside Field. The label and description get even vertical gaps and stay readable on any width."
-    >
+  id="basic-field"
+  :title="$c['examples']['basic-field']['title']"
+  :description="$c['examples']['basic-field']['description'] ?? null"
+  :note="$c['examples']['basic-field']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::field class="max-w-sm">
         <x-ui::field-label for="demo-field-email">Email</x-ui::field-label>
@@ -26,9 +29,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Validation errors"
-    description="Set invalid on Field, aria-invalid=&quot;true&quot; on the control, and pass messages to Field Error. One message renders as text; several messages render as a list."
-    note="<code>Field Error</code> can also take a string array from validation, for example <code>:errors=&quot;$errors-&gt;get('username')&quot;</code>. The container has <code>role=&quot;alert&quot;</code>, so screen readers announce new errors.">
+  id="validation-errors"
+  :title="$c['examples']['validation-errors']['title']"
+  :description="$c['examples']['validation-errors']['description'] ?? null"
+  :note="$c['examples']['validation-errors']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::field-group class="max-w-sm">
         <x-ui::field invalid>
@@ -74,9 +79,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Field Group"
-    description="Field Group stacks several fields with a larger gap. It is also a container query context, which the responsive orientation uses."
-    >
+  id="field-group"
+  :title="$c['examples']['field-group']['title']"
+  :description="$c['examples']['field-group']['description'] ?? null"
+  :note="$c['examples']['field-group']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::field-group class="max-w-sm">
         <x-ui::field>
@@ -108,9 +115,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Horizontal with checkbox"
-    description="Use orientation=&quot;horizontal&quot; to place a checkbox or switch next to text. Field Content holds Field Title and Field Description; the control aligns to the top line."
-    >
+  id="horizontal-with-checkbox"
+  :title="$c['examples']['horizontal-with-checkbox']['title']"
+  :description="$c['examples']['horizontal-with-checkbox']['description'] ?? null"
+  :note="$c['examples']['horizontal-with-checkbox']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::field-group class="max-w-md">
         <x-ui::field orientation="horizontal">
@@ -152,9 +161,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Responsive orientation"
-    description="orientation=&quot;responsive&quot; places the label and the control in one row when the Field Group is wide enough, and stacks them on narrow screens. Resize the window to see it change."
-    note="The breakpoint is a container query (<code>@md/field-group</code>), not a viewport query. The Field Group must be the parent (or an ancestor) to provide the container.">
+  id="responsive-orientation"
+  :title="$c['examples']['responsive-orientation']['title']"
+  :description="$c['examples']['responsive-orientation']['description'] ?? null"
+  :note="$c['examples']['responsive-orientation']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::field-group class="max-w-2xl">
         <x-ui::field orientation="responsive">
@@ -186,9 +197,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Field Set, Legend and Separator"
-    description="Field Set groups related fields into a fieldset. Field Legend renders the section title; variant=&quot;label&quot; makes it smaller like a label. Field Separator splits groups with an optional text marker."
-    >
+  id="field-set-legend-and-separator"
+  :title="$c['examples']['field-set-legend-and-separator']['title']"
+  :description="$c['examples']['field-set-legend-and-separator']['description'] ?? null"
+  :note="$c['examples']['field-set-legend-and-separator']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::field-set class="max-w-md">
         <x-ui::field-legend>Profile</x-ui::field-legend>
@@ -248,9 +261,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Radio group in Field Set"
-    description="Compose Radio Group with Field Set and Field Legend. Each option uses a horizontal Field with a description, so the helper text and the label move together."
-    >
+  id="radio-group-in-field-set"
+  :title="$c['examples']['radio-group-in-field-set']['title']"
+  :description="$c['examples']['radio-group-in-field-set']['description'] ?? null"
+  :note="$c['examples']['radio-group-in-field-set']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::field-set class="max-w-md">
         <x-ui::field-legend variant="label">Plan</x-ui::field-legend>
@@ -302,9 +317,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Disabled field"
-    description="Add data-disabled=&quot;true&quot; to Field to dim the label. Disable the control itself with the native disabled attribute."
-    >
+  id="disabled-field"
+  :title="$c['examples']['disabled-field']['title']"
+  :description="$c['examples']['disabled-field']['description'] ?? null"
+  :note="$c['examples']['disabled-field']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::field data-disabled="true" class="max-w-sm">
         <x-ui::field-label for="demo-field-disabled">Workspace URL</x-ui::field-label>
@@ -324,27 +341,15 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::field',
-    'description' => 'renders a role="group" layout wrapper for one form control.',
-    'props' => [
-      ['orientation', 'string', 'vertical', 'Layout: vertical, horizontal or responsive (one row on wide Field Group containers).'],
-      ['invalid', 'bool', 'false', 'Marks the field as invalid: sets data-invalid and the destructive text color.'],
-      ['data-disabled', 'bool', '—', 'Pass data-disabled="true" to dim labels and labels of nested fields.'],
-    ],
-    'slots' => [
-      ['default', 'Field Label, a control and Field Description / Field Error.'],
-    ],
-    'notes' => '<p class="font-medium text-foreground">Subcomponents</p>
-      <ul class="mt-2 list-disc space-y-1 pl-5">
-        <li><code>x-ui::field-label</code> — native label with field spacing; props: <code>for</code>.</li>
-        <li><code>x-ui::field-description</code> — muted helper text.</li>
-        <li><code>x-ui::field-error</code> — error message with <code>role=&quot;alert&quot;</code>; prop: <code>errors</code> (array of strings or objects with a <code>message</code> key); or use the default slot.</li>
-        <li><code>x-ui::field-content</code> — flex column for Field Title + Field Description in horizontal fields.</li>
-        <li><code>x-ui::field-title</code> — label-like title for checkbox, switch and radio options.</li>
-        <li><code>x-ui::field-group</code> — vertical stack with a larger gap; container query context for responsive fields.</li>
-        <li><code>x-ui::field-set</code> — native fieldset; <code>x-ui::field-legend</code> — legend with prop <code>variant</code> (<code>legend</code> or <code>label</code>).</li>
-        <li><code>x-ui::field-separator</code> — separator with optional text in the default slot.</li>
-      </ul>
-      <p class="mt-2">All subcomponents forward attributes and have no JavaScript and no events.</p>',
-  ])
+  'demo' => 'field',
+  'title' => 'x-ui::field',
+  'props' => [
+    ['orientation', 'string', 'vertical'],
+    ['invalid', 'bool', 'false'],
+    ['data-disabled', 'bool', '—'],
+  ],
+  'slots' => [
+    ['default'],
+  ],
+])
 </div>

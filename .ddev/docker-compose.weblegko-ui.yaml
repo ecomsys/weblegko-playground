@@ -1,0 +1,4 @@
+services:
+  web:
+    volumes:
+      - "/home/webpolka/weblegko-ui/weblegko-ui:/home/webpolka/weblegko-ui/weblegko-ui:cached"

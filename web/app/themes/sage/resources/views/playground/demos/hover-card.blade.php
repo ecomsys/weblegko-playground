@@ -1,12 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('hover-card')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Hover Card shows rich details about a link or a term without a click. It is a non-modal floating panel that opens on hover or focus. The open and close delays prevent flicker when the pointer passes over the trigger.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Basic hover card"
-    description="Put Hover Card Trigger and Hover Card Content inside Hover Card. Hover the trigger or focus it with Tab to show the card. The trigger renders an anchor when href is set (or when as=&quot;a&quot; is passed), and a button otherwise. An invisible bridge covers the gap, so the pointer can move into the card and use its links without closing it."
-    note="The content has role=&quot;dialog&quot;, data-side, data-align and data-state open/closed. Default align is center; this example sets align=&quot;start&quot; so the card stays inside the preview area on small screens.">
+  id="basic-hover-card"
+  :title="$c['examples']['basic-hover-card']['title']"
+  :description="$c['examples']['basic-hover-card']['description'] ?? null"
+  :note="$c['examples']['basic-hover-card']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::hover-card>
         <x-ui::hover-card-trigger href="#example" class="text-sm font-medium underline underline-offset-4">@weblegko</x-ui::hover-card-trigger>
@@ -54,9 +57,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Alignment"
-    description="Set align to start, center (default) or end on Hover Card Content to choose which edge of the trigger the card follows. For the left and right sides, align controls the vertical position instead: start, center or end."
-    >
+  id="alignment"
+  :title="$c['examples']['alignment']['title']"
+  :description="$c['examples']['alignment']['description'] ?? null"
+  :note="$c['examples']['alignment']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid gap-3">
         <div class="flex justify-start">
@@ -124,9 +129,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Opens above the trigger"
-    description="Set side to top to place the card above the trigger. The side prop also accepts bottom (default), left and right; for left and right, align controls the vertical position. Give the preview container enough space above the trigger so the card is not clipped."
-    >
+  id="opens-above-the-trigger"
+  :title="$c['examples']['opens-above-the-trigger']['title']"
+  :description="$c['examples']['opens-above-the-trigger']['description'] ?? null"
+  :note="$c['examples']['opens-above-the-trigger']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="pt-28">
         <x-ui::hover-card>
@@ -154,9 +161,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Open and close delays"
-    description="Set open-delay and close-delay in milliseconds on Hover Card. The defaults are 700 ms before opening and 300 ms before closing. Focus always opens the card immediately, and Escape closes it immediately."
-    >
+  id="open-and-close-delays"
+  :title="$c['examples']['open-and-close-delays']['title']"
+  :description="$c['examples']['open-and-close-delays']['description'] ?? null"
+  :note="$c['examples']['open-and-close-delays']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid gap-3">
         <x-ui::hover-card>
@@ -198,22 +207,17 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::hover-card',
-    'description' => 'renders a rich preview panel that opens on hover or focus.',
-    'props' => [
-      ['open', 'bool', 'false', 'Initial open state.'],
-      ['openDelay', 'int', '700', 'Delay in milliseconds before the card opens on hover.'],
-      ['closeDelay', 'int', '300', 'Delay in milliseconds before the card closes after the pointer leaves.'],
-    ],
-    'events' => [],
-    'slots' => [
-      ['default', 'Hover Card Trigger and Hover Card Content.'],
-    ],
-    'notes' => '<p class="font-medium text-foreground">Subcomponents</p>
-      <ul class="mt-2 list-disc list-inside space-y-1">
-        <li><code>x-ui::hover-card-trigger</code> — opens the card on hover or focus; props <code>href</code> and <code>as</code>. Renders an <code>&lt;a&gt;</code> when <code>href</code> is set or <code>as=&quot;a&quot;</code>, and <code>&lt;button type=&quot;button&quot;&gt;</code> otherwise.</li>
-        <li><code>x-ui::hover-card-content</code> — floating panel; props <code>side</code> (<code>bottom</code> default, <code>top</code>, <code>left</code>, <code>right</code>) and <code>align</code> (<code>center</code> default, <code>start</code>, <code>end</code>).</li>
-      </ul>
-      <p class="mt-2">Behavior: pointer enter opens the card after <code>openDelay</code>; pointer leave closes it after <code>closeDelay</code>. Focus opens the card immediately, focus leaving the trigger and content closes it immediately, and Escape closes it immediately. The content has <code>role=&quot;dialog&quot;</code>, <code>data-side</code>, <code>data-align</code> and <code>data-state</code> (<code>open</code> or <code>closed</code>). It is not teleported: it is absolutely positioned inside a <code>relative inline-block</code> wrapper, so a parent with <code>overflow: hidden</code> can clip it. Use <code>show()</code>, <code>hide()</code>, <code>showNow()</code> or <code>hideNow()</code> in Alpine expressions to control it. Multiple cards on one page keep separate state.</p>',
-  ])
+  'demo' => 'hover-card',
+  'title' => 'x-ui::hover-card',
+  'props' => [
+    ['open', 'bool', 'false'],
+    ['openDelay', 'int', '700'],
+    ['closeDelay', 'int', '300'],
+  ],
+  'events' => [
+  ],
+  'slots' => [
+    ['default'],
+  ],
+])
 </div>

@@ -1,12 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('input-otp')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Input OTP collects a one-time code in separate character slots. A single hidden input receives typing, pasting and keyboard navigation, so screen readers and password managers treat it as one field.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Basic one-time code"
-    description="Set maxLength to the code length and add one Input OTP Slot per character inside an Input OTP Group. The hidden input has a label and autocomplete=&quot;one-time-code&quot; for mobile code autofill."
-    note="The event <code>ui-input-otp-change</code> contains the current <code>value</code>. Empty slots show a caret in the active slot while the field is focused. Typing, pasting a full code (which replaces the value) and Backspace work.">
+  id="basic-one-time-code"
+  :title="$c['examples']['basic-one-time-code']['title']"
+  :description="$c['examples']['basic-one-time-code']['description'] ?? null"
+  :note="$c['examples']['basic-one-time-code']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-3" x-data="{ code: '' }" x-on:ui-input-otp-change="code = $event.detail.value">
         <x-ui::label for="demo-otp">One-time code</x-ui::label>
@@ -44,9 +47,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="With separator"
-    description="Split a six-digit code into two groups of three with Input OTP Separator. This makes long codes easier to read on narrow screens."
-    >
+  id="with-separator"
+  :title="$c['examples']['with-separator']['title']"
+  :description="$c['examples']['with-separator']['description'] ?? null"
+  :note="$c['examples']['with-separator']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="max-w-sm">
         <x-ui::input-otp name="otp-split" value="123456" :max-length="6" pattern="[0-9]*" label="Six-digit verification code">
@@ -84,9 +89,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Pattern and length"
-    description="maxLength sets the number of accepted characters. pattern is a regular expression tested on each character; numeric mode is the default, and this example accepts letters and digits for a 4-character code."
-    note="Use a simple character pattern such as <code>[0-9]*</code> or <code>[a-zA-Z0-9]</code>. Invalid characters are removed on input and paste.">
+  id="pattern-and-length"
+  :title="$c['examples']['pattern-and-length']['title']"
+  :description="$c['examples']['pattern-and-length']['description'] ?? null"
+  :note="$c['examples']['pattern-and-length']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="max-w-sm">
         <x-ui::input-otp name="otp-4" :max-length="4" value="ab12" pattern="[a-zA-Z0-9]" input-mode="text" label="Four-character promo code">
@@ -114,9 +121,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Disabled and invalid"
-    description="A disabled code is dimmed and ignores clicks. An invalid code shows the destructive border on every slot and the ring on the active slot. Wrap it in Field with an error message for validation."
-    >
+  id="disabled-and-invalid"
+  :title="$c['examples']['disabled-and-invalid']['title']"
+  :description="$c['examples']['disabled-and-invalid']['description'] ?? null"
+  :note="$c['examples']['disabled-and-invalid']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-5">
         <x-ui::field data-disabled="true">
@@ -184,9 +193,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Custom slot size"
-    description="Slots are 2.25rem squares by default. Add classes to Input OTP Slot to make them larger for touch input or smaller for dense layouts."
-    >
+  id="custom-slot-size"
+  :title="$c['examples']['custom-slot-size']['title']"
+  :description="$c['examples']['custom-slot-size']['description'] ?? null"
+  :note="$c['examples']['custom-slot-size']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap items-center gap-6">
         <x-ui::input-otp name="otp-large" value="12" :max-length="4" pattern="[0-9]*" label="Large code">
@@ -231,9 +242,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="In a form"
-    description="The component renders a hidden input with the name and a bound value, so the code submits with a form. This example shows the value read from FormData."
-    >
+  id="in-a-form"
+  :title="$c['examples']['in-a-form']['title']"
+  :description="$c['examples']['in-a-form']['description'] ?? null"
+  :note="$c['examples']['in-a-form']['note'] ?? null"
+>
     <x-slot:preview>
       <form class="grid max-w-sm gap-4" x-data="{ result: 'Not submitted yet.' }" x-on:submit.prevent="result = [...new FormData($event.target).entries()].map(([k, v]) => k + '=' + v).join(', ')">
         <x-ui::field>
@@ -279,32 +292,25 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::input-otp',
-    'description' => 'renders one hidden input and visible slots for a one-time code.',
-    'props' => [
-      ['maxLength', 'int', '6', 'Number of characters and slots.'],
-      ['value', 'string|null', 'null', 'Initial code value.'],
-      ['name', 'string|null', 'null', 'Form field name for the hidden input.'],
-      ['id', 'string|null', 'null', 'Id of the hidden input; connect a label with for.'],
-      ['pattern', 'string|null', 'null', 'Regular expression for one allowed character (for example [0-9]*). Invalid characters are removed.'],
-      ['inputMode', 'string', 'numeric', 'Native inputmode for the hidden input.'],
-      ['autocomplete', 'string', 'one-time-code', 'Native autocomplete token for code autofill.'],
-      ['label', 'string', 'One-time code', 'aria-label for the hidden input.'],
-      ['disabled', 'bool', 'false', 'Blocks input and focus.'],
-      ['invalid', 'bool', 'false', 'Sets data-invalid and the destructive styling.'],
-    ],
-    'events' => [
-      ['ui-input-otp-change', '{ value: string }', 'Dispatched when the value changes. Bubbles.'],
-    ],
-    'slots' => [
-      ['default', 'Input OTP Group elements with Input OTP Slot components and optional Input OTP Separator.'],
-    ],
-    'notes' => '<p class="font-medium text-foreground">Subcomponents</p>
-      <ul class="mt-2 list-disc list-inside space-y-1">
-        <li><code>x-ui::input-otp-group</code> — flex row of slots.</li>
-        <li><code>x-ui::input-otp-slot</code> — visible character cell; prop <code>index</code> (0-based). Set size classes here (default <code>size-9</code>).</li>
-        <li><code>x-ui::input-otp-separator</code> — separator between groups.</li>
-      </ul>
-      <p class="mt-2">The hidden input covers the slots (<code>opacity-0</code>) and handles typing, paste, Arrow keys, Home, End and Backspace. Clicking anywhere in the component focuses it. The hidden input has <code>aria-label</code> and <code>aria-invalid</code>. There is no <code>required</code> validation on the hidden input: validate the code in your form logic.</p>',
-  ])
+  'demo' => 'input-otp',
+  'title' => 'x-ui::input-otp',
+  'props' => [
+    ['maxLength', 'int', '6'],
+    ['value', 'string|null', 'null'],
+    ['name', 'string|null', 'null'],
+    ['id', 'string|null', 'null'],
+    ['pattern', 'string|null', 'null'],
+    ['inputMode', 'string', 'numeric'],
+    ['autocomplete', 'string', 'one-time-code'],
+    ['label', 'string', 'One-time code'],
+    ['disabled', 'bool', 'false'],
+    ['invalid', 'bool', 'false'],
+  ],
+  'events' => [
+    ['ui-input-otp-change', '{ value: string }'],
+  ],
+  'slots' => [
+    ['default'],
+  ],
+])
 </div>

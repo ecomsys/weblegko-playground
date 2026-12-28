@@ -1,4 +1,6 @@
 <?php
+  $playgroundContent = app(\App\Content\ContentRepository::class);
+  $playgroundNavigation = $playgroundContent->navigation();
   $playgroundGroups = require get_theme_file_path('resources/views/playground/manifest.php');
   $playgroundPost = get_post();
   $playgroundSlug = $playgroundPost ? $playgroundPost->post_name : '';
@@ -86,13 +88,16 @@
         <x-ui::sidebar-content class="pb-8">
           @foreach ($playgroundGroups as $group => $components)
             <x-ui::sidebar-group>
-              <x-ui::sidebar-group-label>{{ $group }}</x-ui::sidebar-group-label>
+              <x-ui::sidebar-group-label>{{ $playgroundNavigation['groups'][$group] ?? $group }}</x-ui::sidebar-group-label>
               <x-ui::sidebar-group-content>
                 <x-ui::sidebar-menu>
                   @foreach ($components as $componentSlug => $componentMeta)
-                    @php($componentLabel = is_array($componentMeta) ? ($componentMeta['label'] ?? $componentSlug) : $componentMeta)
+                    @php($isNavigationEntry = is_array($componentMeta) && isset($componentMeta['url']))
+                    @php($componentLabel = $isNavigationEntry
+                        ? ($playgroundNavigation['docs'][$componentSlug] ?? ($componentMeta['label'] ?? $componentSlug))
+                        : (is_array($componentMeta) ? ($componentMeta['label'] ?? $componentSlug) : $componentMeta))
                     @php($componentIcon = is_array($componentMeta) ? ($componentMeta['icon'] ?? 'box') : 'box')
-                    @php($componentUrl = is_array($componentMeta) && isset($componentMeta['url']) ? $componentMeta['url'] : \App\Support\PlaygroundUrls::path('component', ['slug' => $componentSlug]))
+                    @php($componentUrl = $isNavigationEntry ? $componentMeta['url'] : \App\Support\PlaygroundUrls::path('component', ['slug' => $componentSlug]))
                     @php($componentActive = is_array($componentMeta) && isset($componentMeta['url'])
                         ? ($playgroundSlug === $componentSlug && $playgroundParent !== 'components')
                         : ($playgroundParent === 'components' && $playgroundSlug === $componentSlug))
@@ -138,14 +143,17 @@
       </script>
       <x-ui::sidebar-inset>
         <header class="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border bg-background/95 px-4 backdrop-blur">
-          <div class="flex items-center gap-2">
+          <div class="flex min-w-0 items-center gap-2">
             <x-ui::sidebar-trigger />
-            <span class="text-sm text-muted-foreground">Weblegko UI Playground</span>
+            <span class="truncate text-sm text-muted-foreground">{{ __('Weblegko UI Playground', 'sage') }}</span>
           </div>
-          <button type="button" id="playground-theme-toggle" class="inline-flex size-8 items-center justify-center rounded-lg border border-border hover:bg-muted" aria-label="Toggle dark mode">
-            <x-ui::icon name="sun" class="size-4 dark:hidden" />
-            <x-ui::icon name="moon" class="hidden size-4 dark:block" />
-          </button>
+          <div class="flex shrink-0 items-center gap-2">
+            <x-playground.language-switcher />
+            <button type="button" id="playground-theme-toggle" class="inline-flex size-8 items-center justify-center rounded-lg border border-border hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label="{{ __('Toggle dark mode', 'sage') }}">
+              <x-ui::icon name="sun" class="size-4 dark:hidden" />
+              <x-ui::icon name="moon" class="hidden size-4 dark:block" />
+            </button>
+          </div>
         </header>
         <main id="main" class="mx-auto w-full max-w-5xl min-w-0 flex-1 p-4 md:p-6">
           @yield('content')
@@ -154,7 +162,7 @@
         </footer>
       </x-ui::sidebar-inset>
     </x-ui::sidebar-provider>
-    <button type="button" id="playground-scroll-to-top" aria-label="Наверх"
+    <button type="button" id="playground-scroll-to-top" aria-label="{{ __('Back to top', 'sage') }}"
       class="group fixed bottom-[calc(1.75rem+env(safe-area-inset-bottom))] right-[calc(1.75rem+env(safe-area-inset-right))] z-50 inline-flex max-md:hidden size-10 cursor-pointer items-center justify-center rounded-full border border-border/60 bg-background/90 text-foreground shadow-sm backdrop-blur transition-all duration-200 hover:scale-105 hover:bg-accent hover:text-accent-foreground hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-95 motion-reduce:transition-none motion-reduce:transform-none opacity-0 pointer-events-none translate-y-2"
       aria-hidden="true">
       <x-ui::icon name="arrow-up" class="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transform-none" />

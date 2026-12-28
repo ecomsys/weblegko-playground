@@ -1,12 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('checkbox')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Checkbox is a native checkbox with a styled box. It supports checked, unchecked and indeterminate states, disabled state, groups, native form submission and Alpine binding. State changes dispatch <code>ui-checkbox-change</code>.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="States"
-    description="Unchecked, checked, indeterminate and disabled (unchecked, checked and indeterminate). The indeterminate state shows a minus icon and is used when only some items in a group are selected. Checked and indeterminate boxes use the primary color in light and dark themes; focus-visible shows the ring."
-    note="Pass <code>:indeterminate=&quot;true&quot;</code> for the initial mixed state. Clicking an indeterminate checkbox clears the mixed state and checks it.">
+  id="states"
+  :title="$c['examples']['states']['title']"
+  :description="$c['examples']['states']['description'] ?? null"
+  :note="$c['examples']['states']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid gap-3">
         <div class="flex items-center gap-2">
@@ -59,9 +62,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Checkbox group with select all"
-    description="A live group of notification channels. The first checkbox selects or clears all channels, and shows the indeterminate state while only some channels are selected."
-    note="The group state lives in one Alpine scope: <code>x-bind:checked</code> drives each checkbox, and <code>x-effect</code> sets the native <code>indeterminate</code> property on the Select all checkbox. No custom JavaScript is needed.">
+  id="checkbox-group-with-select-all"
+  :title="$c['examples']['checkbox-group-with-select-all']['title']"
+  :description="$c['examples']['checkbox-group-with-select-all']['description'] ?? null"
+  :note="$c['examples']['checkbox-group-with-select-all']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-3" x-data="{ selected: ['email'], options: ['email', 'sms', 'push'], labels: { email: 'Email', sms: 'SMS', push: 'Push notifications' } }">
         <div class="flex items-center gap-2">
@@ -111,9 +116,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Reaction on change"
-    description="Listen to ui-checkbox-change to update your own state, enable a button or send a request. The event detail contains checked and indeterminate booleans."
-    >
+  id="reaction-on-change"
+  :title="$c['examples']['reaction-on-change']['title']"
+  :description="$c['examples']['reaction-on-change']['description'] ?? null"
+  :note="$c['examples']['reaction-on-change']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid gap-3" x-data="{ enabled: true, changes: 0 }" x-on:ui-checkbox-change="enabled = $event.detail.checked; changes++">
         <div class="flex items-center gap-2">
@@ -143,9 +150,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="With Field, Label and description"
-    description="Use Field with horizontal orientation for checkboxes that need a title and a longer description. Field Title and Field Description stay aligned with the box."
-    >
+  id="with-field-label-and-description"
+  :title="$c['examples']['with-field-label-and-description']['title']"
+  :description="$c['examples']['with-field-label-and-description']['description'] ?? null"
+  :note="$c['examples']['with-field-label-and-description']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::field-group class="max-w-md">
         <x-ui::field orientation="horizontal">
@@ -203,9 +212,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Form value and custom class"
-    description="Checkbox submits its value with a normal form when checked. Pass classes to change the box style; the class is applied to the visual box, not the native input."
-    >
+  id="form-value-and-custom-class"
+  :title="$c['examples']['form-value-and-custom-class']['title']"
+  :description="$c['examples']['form-value-and-custom-class']['description'] ?? null"
+  :note="$c['examples']['form-value-and-custom-class']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-md gap-4">
         <form class="flex flex-wrap items-center gap-3" x-data="{ result: 'Not submitted yet.' }" x-on:submit.prevent="result = new FormData($event.target).get('remember') ? 'remember: on' : 'remember: off'">
@@ -240,19 +251,18 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::checkbox',
-    'description' => 'renders a hidden native checkbox with a styled box and an icon indicator.',
-    'props' => [
-      ['id', 'string|null', 'null', 'Id of the native input; connect a label with for.'],
-      ['name', 'string|null', 'null', 'Form field name.'],
-      ['value', 'string', 'on', 'Value submitted when the checkbox is checked.'],
-      ['checked', 'bool', 'false', 'Initial checked state.'],
-      ['indeterminate', 'bool', 'false', 'Initial mixed state. Shows a minus icon.'],
-      ['disabled', 'bool', 'false', 'Disables the checkbox.'],
-    ],
-    'events' => [
-      ['ui-checkbox-change', '{ checked: boolean, indeterminate: boolean }', 'Dispatched on user change. Bubbles.'],
-    ],
-    'notes' => 'Other attributes are passed to the native input (<code>required</code>, <code>aria-label</code>, <code>x-model</code>, <code>x-on:change</code>, <code>x-bind:checked</code>, <code>x-effect</code>), except <code>class</code>, which is applied to the visual box. Native <code>change</code> events bubble. <code>data-state</code> on the visual box is <code>checked</code>, <code>unchecked</code> or <code>indeterminate</code>. Use <code>x-effect=&quot;$el.indeterminate = ...&quot;</code> to control the mixed state from a group. The visual box is 1rem; there are no size variants.',
-  ])
+  'demo' => 'checkbox',
+  'title' => 'x-ui::checkbox',
+  'props' => [
+    ['id', 'string|null', 'null'],
+    ['name', 'string|null', 'null'],
+    ['value', 'string', 'on'],
+    ['checked', 'bool', 'false'],
+    ['indeterminate', 'bool', 'false'],
+    ['disabled', 'bool', 'false'],
+  ],
+  'events' => [
+    ['ui-checkbox-change', '{ checked: boolean, indeterminate: boolean }'],
+  ],
+])
 </div>

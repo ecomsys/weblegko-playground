@@ -1,7 +1,8 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('icon')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Icon renders any Lucide SVG on the server through <code>x-ui::icon</code>. Pass the Lucide name in kebab-case; the component prefixes it with <code>lucide-</code> automatically. The full catalog is provided by <code>mallardduck/blade-lucide-icons</code>; only the requested SVG is read from disk and emitted as inline SVG.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   @php
     $iconDir = base_path('vendor/mallardduck/blade-lucide-icons/resources/svg/icons');
@@ -29,9 +30,11 @@
   @endphp
 
   <x-playground.example
-    title="Search the Lucide catalog"
-    description="Type part of an icon name and submit the form. The page renders up to 96 matching icons; the full catalog is not pushed to the browser as one block of SVGs. Click an icon name to open it in the preview panel."
-    note="Catalog size is derived from the SVG files installed by Composer, not from a hand-written list.">
+  id="search-the-lucide-catalog"
+  :title="$c['examples']['search-the-lucide-catalog']['title']"
+  :description="$c['examples']['search-the-lucide-catalog']['description'] ?? null"
+  :note="$c['examples']['search-the-lucide-catalog']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="space-y-4">
         <form method="GET" action="{{ home_url('/components/icon/') }}" class="flex flex-col gap-3 sm:flex-row">
@@ -72,9 +75,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Preview and copy"
-    description="The selected icon is rendered once at a larger size. Use the buttons to copy its name or the Blade call. The preview updates through the preview query parameter."
-    note="Copying uses the browser clipboard API; if it is unavailable, select the text manually.">
+  id="preview-and-copy"
+  :title="$c['examples']['preview-and-copy']['title']"
+  :description="$c['examples']['preview-and-copy']['description'] ?? null"
+  :note="$c['examples']['preview-and-copy']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
         <div class="flex size-20 items-center justify-center rounded-xl border border-border bg-card">
@@ -113,9 +118,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Sizes"
-    description="Size comes from Tailwind size utilities. The SVG viewBox stays 24 by 24, so the icon remains sharp at every size."
-    note="Prefer size-* over width and height classes for consistent square icons.">
+  id="sizes"
+  :title="$c['examples']['sizes']['title']"
+  :description="$c['examples']['sizes']['description'] ?? null"
+  :note="$c['examples']['sizes']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex items-end gap-4">
         <x-ui::icon name="activity" class="size-3" />
@@ -139,9 +146,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Stroke width and colour"
-    description="stroke-width is passed as an SVG attribute. Colour comes from currentColor, so text-* utilities change the icon colour."
-    note="stroke-width accepts the usual Lucide values such as 1, 1.5, 2 and 2.5.">
+  id="stroke-width-and-colour"
+  :title="$c['examples']['stroke-width-and-colour']['title']"
+  :description="$c['examples']['stroke-width-and-colour']['description'] ?? null"
+  :note="$c['examples']['stroke-width-and-colour']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap items-center gap-6">
         <x-ui::icon name="activity" class="size-6" stroke-width="1" />
@@ -165,9 +174,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Accessibility"
-    description="Decorative icons receive aria-hidden=&quot;true&quot; by default. Add aria-label for meaningful icons, and title for an accessible name element."
-    note="When aria-label is present, aria-hidden becomes false.">
+  id="accessibility"
+  :title="$c['examples']['accessibility']['title']"
+  :description="$c['examples']['accessibility']['description'] ?? null"
+  :note="$c['examples']['accessibility']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex items-center gap-4">
         <x-ui::icon name="info" class="size-5 text-muted-foreground" />
@@ -187,9 +198,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Unknown icon"
-    description="An unknown name does not throw a fatal error. In debug mode a small HTML comment is emitted; in production nothing is rendered."
-    note="Do not substitute an unknown icon with a random one.">
+  id="unknown-icon"
+  :title="$c['examples']['unknown-icon']['title']"
+  :description="$c['examples']['unknown-icon']['description'] ?? null"
+  :note="$c['examples']['unknown-icon']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex items-center gap-3">
         <span class="text-sm text-muted-foreground">Result:</span>
@@ -205,22 +218,21 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::icon',
-    'description' => 'server-rendered inline SVG from the Lucide catalog.',
-    'props' => [
-      ['name', 'string', 'required', 'Lucide icon name in kebab-case, with or without the lucide- prefix.'],
-      ['class', 'string', 'size-4', 'Merged with the root classes.'],
-      ['size', 'string|null', 'null', 'Appends size-{value} to the class list.'],
-      ['stroke-width', 'string|null', 'null', 'Passed to the SVG stroke-width attribute.'],
-      ['aria-label', 'string|null', 'null', 'Makes the icon available to assistive technology.'],
-      ['aria-hidden', 'string|null', 'auto', 'Defaults to true unless aria-label or title is present.'],
-      ['title', 'string|null', 'null', 'Creates a title element and accessible name.'],
-      ['any attributes', 'attributes', '—', 'Passed to the SVG element, including data-*.'],
-    ],
-    'events' => [],
-    'slots' => [],
-    'notes' => '<p>Icon renders an inline <code>&lt;svg&gt;</code> with <code>xmlns</code>, <code>viewBox=&quot;0 0 24 24&quot;</code>, <code>fill=&quot;none&quot;</code>, <code>stroke=&quot;currentColor&quot;</code>, <code>stroke-width=&quot;2&quot;</code>, <code>stroke-linecap=&quot;round&quot;</code> and <code>stroke-linejoin=&quot;round&quot;</code>. The root SVG does not add <code>data-slot</code>; components that need a slot, such as Spinner, set it themselves.</p>
-      <p class="mt-2">Catalog: the icon names come from the SVG files installed by <code>mallardduck/blade-lucide-icons</code>. Run <code>wp acorn icons:cache</code> in production to build the manifest and avoid directory scanning. The catalog is not shipped in the JavaScript bundle.</p>
-      <p class="mt-2">Errors: unknown names do not throw. In debug mode a short HTML comment is emitted; in production the output is empty. No random fallback icon is used.</p>',
-  ])
+  'demo' => 'icon',
+  'title' => 'x-ui::icon',
+  'props' => [
+    ['name', 'string', 'required'],
+    ['class', 'string', 'size-4'],
+    ['size', 'string|null', 'null'],
+    ['stroke-width', 'string|null', 'null'],
+    ['aria-label', 'string|null', 'null'],
+    ['aria-hidden', 'string|null', 'auto'],
+    ['title', 'string|null', 'null'],
+    ['any attributes', 'attributes', '—'],
+  ],
+  'events' => [
+  ],
+  'slots' => [
+  ],
+])
 </div>

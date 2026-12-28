@@ -1,12 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('message-scroller')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Message Scroller manages a scrollable chat viewport with jump buttons, auto-follow and programmatic scrolling. Use it for transcripts and live streams. It is a set of components driven by Alpine uiMessageScroller state.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Full showcase"
-    description="The original demonstration with a long conversation, start/end buttons and programmatic jumps."
-    note="Preserved without changes.">
+  id="full-showcase"
+  :title="$c['examples']['full-showcase']['title']"
+  :description="$c['examples']['full-showcase']['description'] ?? null"
+  :note="$c['examples']['full-showcase']['note'] ?? null"
+>
     <x-slot:preview>
 @php
   $conversation = [
@@ -118,9 +121,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Compact variant"
-    description="A short transcript with a single jump button."
-    note="Props and slots are identical.">
+  id="compact-variant"
+  :title="$c['examples']['compact-variant']['title']"
+  :description="$c['examples']['compact-variant']['description'] ?? null"
+  :note="$c['examples']['compact-variant']['note'] ?? null"
+>
     <x-slot:preview>
 <div class="grid max-w-xl gap-4">
   <x-ui::message-scroller-provider class="contents">
@@ -160,30 +165,19 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::message-scroller',
-    'description' => 'scrollable transcript viewport with jump controls and auto-follow.',
-    'props' => [
-      ['autoScroll', 'bool', "true", 'Passed to Message Scroller Provider options; follows new content while at the live edge.'],
-      ['defaultScrollPosition', 'string', "end", 'start, end or last-anchor.'],
-      ['class', 'string', '—', 'Merged with the root classes.'],
-    ],
-    'events' => [
-      ['ui-message-scroller-scroll', 'Message Scroller', 'Fired on scroll with start and end booleans.'],
-      ['ui-message-scroller-jump', 'Message Scroller', 'Fired by scrollToMessage with messageId.'],
-    ],
-    'slots' => [
-      ['default', 'Viewport, content, items and buttons.'],
-    ],
-    'notes' => '<p class="font-medium text-foreground">Subcomponents</p>
-      <ul class="mt-2 list-disc list-inside space-y-1">
-        <li><code>x-ui::message-scroller-provider</code> — wrapper that provides Alpine <code>uiMessageScroller</code> state; accepts <code>class</code>.</li>
-        <li><code>x-ui::message-scroller</code> — root with <code>data-slot="message-scroller"</code> and overflow hidden.</li>
-        <li><code>x-ui::message-scroller-viewport</code> — scroll container; <code>x-ref="viewport"</code> and <code>x-on:scroll</code>.</li>
-        <li><code>x-ui::message-scroller-content</code> and <code>x-ui::message-scroller-item</code> — props <code>message-id</code> and <code>scroll-anchor</code>.</li>
-        <li><code>x-ui::message-scroller-button</code> — prop <code>direction</code> start or end; calls scrollToStart/scrollToEnd.</li>
-      </ul>
-      <p class="mt-2">Methods: scrollToStart, scrollToEnd, scrollToMessage(id). State: canScrollStart, canScrollEnd, following.</p>
-      <p class="mt-2">A11y: the viewport is a scroll container; jump buttons are real buttons. Auto-follow only scrolls when the user is at the live edge, so manual reading is not interrupted. There is no live region for new messages; add one if needed.</p>
-      <p class="mt-2">Limitations: client-side only; MutationObserver follows DOM changes. Scroll positions are not persisted. Very large transcripts can make MutationObserver expensive. The component is inline, not portaled.</p>',
-  ])
+  'demo' => 'message-scroller',
+  'title' => 'x-ui::message-scroller',
+  'props' => [
+    ['autoScroll', 'bool', 'true'],
+    ['defaultScrollPosition', 'string', 'end'],
+    ['class', 'string', '—'],
+  ],
+  'events' => [
+    ['ui-message-scroller-scroll', 'Message Scroller'],
+    ['ui-message-scroller-jump', 'Message Scroller'],
+  ],
+  'slots' => [
+    ['default'],
+  ],
+])
 </div>

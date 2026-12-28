@@ -1,12 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('textarea')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Textarea is a native multi-line field. It grows with its content thanks to <code>field-sizing-content</code>, starts at a minimum height and accepts all native attributes and Alpine directives.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Basic textarea"
-    description="Set rows for the initial height, placeholder for a hint, and put the initial value inside the component slot."
-    >
+  id="basic-textarea"
+  :title="$c['examples']['basic-textarea']['title']"
+  :description="$c['examples']['basic-textarea']['description'] ?? null"
+  :note="$c['examples']['basic-textarea']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-md gap-3">
         <x-ui::textarea placeholder="Type your message here." rows="4" aria-label="Message"></x-ui::textarea>
@@ -22,9 +25,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="States: disabled, readonly, invalid"
-    description="Disabled dims the field and blocks editing. readOnly keeps the text readable and selectable. aria-invalid=&quot;true&quot; shows the destructive border and ring."
-    >
+  id="states-disabled-readonly-invalid"
+  :title="$c['examples']['states-disabled-readonly-invalid']['title']"
+  :description="$c['examples']['states-disabled-readonly-invalid']['description'] ?? null"
+  :note="$c['examples']['states-disabled-readonly-invalid']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-md gap-3">
         <x-ui::textarea disabled placeholder="Disabled textarea" aria-label="Disabled textarea"></x-ui::textarea>
@@ -42,9 +47,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="With Field and error"
-    description="Compose Textarea with Field to add a label, description and validation message. The error text is announced with role=&quot;alert&quot;."
-    >
+  id="with-field-and-error"
+  :title="$c['examples']['with-field-and-error']['title']"
+  :description="$c['examples']['with-field-and-error']['description'] ?? null"
+  :note="$c['examples']['with-field-and-error']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-md gap-5">
         <x-ui::field>
@@ -78,9 +85,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Auto-growing textarea"
-    description="The base class field-sizing-content lets the textarea grow as the text wraps. Add the text in the example to see it resize without scrollbars."
-    note="<code>field-sizing-content</code> is supported in Chromium browsers. In other browsers the textarea falls back to a normal scrollable box with the <code>rows</code> height.">
+  id="auto-growing-textarea"
+  :title="$c['examples']['auto-growing-textarea']['title']"
+  :description="$c['examples']['auto-growing-textarea']['description'] ?? null"
+  :note="$c['examples']['auto-growing-textarea']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="max-w-md">
         <x-ui::textarea placeholder="Start typing a long message..." aria-label="Auto-growing message"></x-ui::textarea>
@@ -94,9 +103,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Live character counter"
-    description="Bind the textarea with x-model and maxlength to show the live length. Use the same pattern to show a preview or to enable a submit button only when text exists."
-    >
+  id="live-character-counter"
+  :title="$c['examples']['live-character-counter']['title']"
+  :description="$c['examples']['live-character-counter']['description'] ?? null"
+  :note="$c['examples']['live-character-counter']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-md gap-2" x-data="{ text: '' }">
         <x-ui::label for="demo-textarea-counter">Description</x-ui::label>
@@ -116,9 +127,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Custom height and resize"
-    description="Override the minimum height with a min-h-* class. The textarea uses the browser resize handle by default; add resize-none or resize-y to change that."
-    >
+  id="custom-height-and-resize"
+  :title="$c['examples']['custom-height-and-resize']['title']"
+  :description="$c['examples']['custom-height-and-resize']['description'] ?? null"
+  :note="$c['examples']['custom-height-and-resize']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-md gap-3">
         <x-ui::textarea class="min-h-32" placeholder="Tall textarea (min-h-32)" aria-label="Tall textarea"></x-ui::textarea>
@@ -134,18 +147,17 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::textarea',
-    'description' => 'renders a native textarea with base field styles.',
-    'props' => [
-      ['class', 'string', '—', 'Merged with the base classes (height, resize, width).'],
-      ['other attributes', 'attributes', '—', 'All native textarea attributes: id, name, rows, placeholder, maxlength, required, disabled, readonly, aria-*, x-model, x-on:*.'],
-    ],
-    'slots' => [
-      ['default', 'Initial text content of the textarea.'],
-    ],
-    'events' => [
-      ['input / change', 'native Event', 'Native textarea events. Use x-on:input or x-model.'],
-    ],
-    'notes' => 'Textarea has no JavaScript of its own. It uses <code>field-sizing-content</code> and <code>min-h-16</code>, so it grows with content. Validation errors use <code>aria-invalid=&quot;true&quot;</code>. For add-ons and buttons use <code>x-ui::input-group-textarea</code>.',
-  ])
+  'demo' => 'textarea',
+  'title' => 'x-ui::textarea',
+  'props' => [
+    ['class', 'string', '—'],
+    ['other attributes', 'attributes', '—'],
+  ],
+  'events' => [
+    ['input / change', 'native Event'],
+  ],
+  'slots' => [
+    ['default'],
+  ],
+])
 </div>

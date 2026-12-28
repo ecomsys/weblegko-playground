@@ -1,12 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('sheet')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Sheet is a modal panel attached to the edge of the screen. It shares the dialog behavior: teleported content, overlay, scroll lock, focus trap, Escape and backdrop close. Choose the edge with the side prop.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Basic sheet"
-    description="Put Sheet Trigger and Sheet Content inside Sheet. The default side is right. On open, focus moves into the panel; Escape, overlay click or the close button closes it; focus returns to the trigger."
-    note="The trigger has aria-haspopup=&quot;dialog&quot; and aria-expanded; the panel has role=&quot;dialog&quot;, aria-modal=&quot;true&quot;, data-side and data-state. Overlay and panel are teleported to body.">
+  id="basic-sheet"
+  :title="$c['examples']['basic-sheet']['title']"
+  :description="$c['examples']['basic-sheet']['description'] ?? null"
+  :note="$c['examples']['basic-sheet']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::sheet>
         <x-ui::sheet-trigger>Open sheet</x-ui::sheet-trigger>
@@ -56,9 +59,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="All four sides"
-    description="Set side to right (default), left, top or bottom. Left and right sheets fill the height; top and bottom sheets fill the width. Each sheet has its own state and can be opened independently."
-    >
+  id="all-four-sides"
+  :title="$c['examples']['all-four-sides']['title']"
+  :description="$c['examples']['all-four-sides']['description'] ?? null"
+  :note="$c['examples']['all-four-sides']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap gap-2">
         @foreach ([['right', 'Right'], ['left', 'Left'], ['top', 'Top'], ['bottom', 'Bottom']] as [$side, $label])
@@ -100,9 +105,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Sheet without corner close button"
-    description="Set show-close to false on Sheet Content to hide the corner X button. The footer still has your own close controls."
-    >
+  id="sheet-without-corner-close-button"
+  :title="$c['examples']['sheet-without-corner-close-button']['title']"
+  :description="$c['examples']['sheet-without-corner-close-button']['description'] ?? null"
+  :note="$c['examples']['sheet-without-corner-close-button']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::sheet>
         <x-ui::sheet-trigger>Open form sheet</x-ui::sheet-trigger>
@@ -164,22 +171,15 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::sheet',
-    'description' => 'renders a side panel modal with teleported overlay and focus management.',
-    'props' => [
-      ['open', 'bool', 'false', 'Initial open state.'],
-    ],
-    'events' => [],
-    'slots' => [
-      ['default', 'Sheet Trigger and Sheet Content.'],
-    ],
-    'notes' => '<p class="font-medium text-foreground">Subcomponents</p>
-      <ul class="mt-2 list-disc list-inside space-y-1">
-        <li><code>x-ui::sheet-trigger</code> — opens the sheet; prop <code>disabled</code>.</li>
-        <li><code>x-ui::sheet-content</code> — teleported panel; props <code>side</code> (<code>right</code> default, <code>left</code>, <code>top</code>, <code>bottom</code>) and <code>showClose</code> (default true).</li>
-        <li><code>x-ui::sheet-header</code>, <code>x-ui::sheet-title</code>, <code>x-ui::sheet-description</code>, <code>x-ui::sheet-footer</code> — layout parts.</li>
-        <li><code>x-ui::sheet-close</code> — button that closes the sheet.</li>
-      </ul>
-      <p class="mt-2">Behavior matches Dialog: body scroll lock, focus move to the first focusable element, Tab trap, Escape and backdrop close, focus restore to the trigger. Closed with <code>hide()</code>; opened with the trigger or <code>show($event)</code>. Left and right sheets are <code>w-3/4</code> up to <code>sm:max-w-sm</code>; top and bottom sheets fill the width.</p>',
-  ])
+  'demo' => 'sheet',
+  'title' => 'x-ui::sheet',
+  'props' => [
+    ['open', 'bool', 'false'],
+  ],
+  'events' => [
+  ],
+  'slots' => [
+    ['default'],
+  ],
+])
 </div>

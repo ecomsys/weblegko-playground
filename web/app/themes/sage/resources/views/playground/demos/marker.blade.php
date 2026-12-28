@@ -1,12 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('marker')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Marker is a compact inline annotation: an icon plus one or more lines of content. These examples show location labels, status labels, process steps, richer compositions and the built-in variants. The public API is unchanged: <code>x-ui::marker</code>, <code>x-ui::marker-icon</code> and <code>x-ui::marker-content</code>.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Location markers"
-    description="Markers for places and delivery points. Each marker keeps the icon and text aligned while the content wraps on narrow screens."
-    note="Icons use muted accent colors so the list stays readable in both themes.">
+  id="location-markers"
+  :title="$c['examples']['location-markers']['title']"
+  :description="$c['examples']['location-markers']['description'] ?? null"
+  :note="$c['examples']['location-markers']['note'] ?? null"
+>
     <x-slot:preview>
 <div class="grid gap-3 sm:grid-cols-2">
   <x-ui::marker class="items-start">
@@ -98,9 +101,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Status markers"
-    description="Markers can express a state without becoming a large badge. The icon carries the meaning and the text stays concise."
-    note="Status colors are paired with dark-mode variants.">
+  id="status-markers"
+  :title="$c['examples']['status-markers']['title']"
+  :description="$c['examples']['status-markers']['description'] ?? null"
+  :note="$c['examples']['status-markers']['note'] ?? null"
+>
     <x-slot:preview>
 <div class="grid gap-3">
   <x-ui::marker class="items-start">
@@ -192,9 +197,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Process steps"
-    description="A sequence of stages can be shown as a vertical list of markers. Each marker remains small, but the order and icons make the flow clear."
-    note="Variant classes are not required here; spacing and icon choice create the sequence.">
+  id="process-steps"
+  :title="$c['examples']['process-steps']['title']"
+  :description="$c['examples']['process-steps']['description'] ?? null"
+  :note="$c['examples']['process-steps']['note'] ?? null"
+>
     <x-slot:preview>
 <div class="grid gap-2">
   <x-ui::marker class="items-start">
@@ -306,9 +313,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Rich markers"
-    description="Marker content is not limited to one short label. It can contain a title, description and small metadata rows."
-    note="Links inside Marker Content keep the component's underline styles.">
+  id="rich-markers"
+  :title="$c['examples']['rich-markers']['title']"
+  :description="$c['examples']['rich-markers']['description'] ?? null"
+  :note="$c['examples']['rich-markers']['note'] ?? null"
+>
     <x-slot:preview>
 <div class="grid gap-4">
   <x-ui::marker class="items-start">
@@ -372,9 +381,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Variants"
-    description="The component also provides separator and border variants for timelines, lists and grouped annotations."
-    note="The separator variant needs text content to balance its side rules.">
+  id="variants"
+  :title="$c['examples']['variants']['title']"
+  :description="$c['examples']['variants']['description'] ?? null"
+  :note="$c['examples']['variants']['note'] ?? null"
+>
     <x-slot:preview>
 <div class="grid max-w-xl gap-4">
   <x-ui::marker>
@@ -434,22 +445,17 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::marker',
-    'description' => 'inline separator or status marker for conversations and annotations.',
-    'props' => [
-      ['variant', 'string', "default", "default, separator (rules on both sides) or border (bottom border)."],
-      ['class', 'string', '—', 'Merged with the root classes.'],
-      ['any attributes', 'attributes', '—', 'Passed to the root element.'],
-    ],
-    'events' => [],
-    'slots' => [
-      ['default', 'Marker Icon and Marker Content.'],
-    ],
-    'notes' => '<p class="font-medium text-foreground">Subcomponents</p>
-      <ul class="mt-2 list-disc list-inside space-y-1">
-        <li><code>x-ui::marker-icon</code> and <code>x-ui::marker-content</code> — simple wrappers; icons are sized to size-4.</li>
-      </ul>
-      <p class="mt-2">A11y: Marker is presentational. If it separates sections, consider an <code>hr</code> or heading instead. Links inside Marker Content are underlined. The component has no keyboard behavior.</p>
-      <p class="mt-2">Limitations: separator variant uses ::before/::after flex rules and needs text content to balance. Marker is inline layout and is not portaled.</p>',
-  ])
+  'demo' => 'marker',
+  'title' => 'x-ui::marker',
+  'props' => [
+    ['variant', 'string', 'default'],
+    ['class', 'string', '—'],
+    ['any attributes', 'attributes', '—'],
+  ],
+  'events' => [
+  ],
+  'slots' => [
+    ['default'],
+  ],
+])
 </div>

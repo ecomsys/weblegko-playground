@@ -247,6 +247,49 @@ jobs:
             weblegko-playground/release/ \
             "$SSH_USER@$SSH_HOST:~/weblegko-playground/"
 
+      - name: Update Acorn caches
+        env:
+          SSH_HOST: ${{ secrets.BEGET_SSH_HOST }}
+          SSH_USER: ${{ secrets.BEGET_SSH_USER }}
+        run: |
+          set -euo pipefail
+
+          ssh \
+            -i ~/.ssh/deploy_key \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            "$SSH_USER@$SSH_HOST" \
+            'bash -s' <<'REMOTE'
+          set -euo pipefail
+
+          cd "$HOME/weblegko-playground"
+
+          if [ ! -f wp-cli.yml ]; then
+            echo "ERROR: wp-cli.yml not found in $PWD" >&2
+            exit 1
+          fi
+
+          if ! command -v wp >/dev/null 2>&1; then
+            echo "ERROR: wp CLI is not available on the server." >&2
+            exit 1
+          fi
+
+          echo "Clearing Blade views and config cache..."
+          wp acorn view:clear
+          wp acorn config:clear
+
+          echo "Discovering packages..."
+          wp acorn package:discover
+
+          echo "Optimizing application..."
+          wp acorn optimize
+
+          echo "Caching icons..."
+          wp acorn icons:cache
+
+          echo "Acorn caches updated successfully."
+          REMOTE
+
       - name: Verify deployment result
         env:
           SSH_HOST: ${{ secrets.BEGET_SSH_HOST }}

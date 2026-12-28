@@ -1,11 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('badge')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Badge is a compact label for status, counts, categories and tags. It renders a <code>span</code> by default, or an <code>a</code> when you pass <code>href</code>, so a badge can also be a small link.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Variants"
-    description="Six variants: default, secondary, destructive, outline, ghost and link. Use destructive for errors and warnings, secondary for neutral labels, and outline for filters.">
+  id="variants"
+  :title="$c['examples']['variants']['title']"
+  :description="$c['examples']['variants']['description'] ?? null"
+  :note="$c['examples']['variants']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap items-center gap-2">
         <x-ui::badge>Default</x-ui::badge>
@@ -29,9 +33,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="With icons and status dots"
-    description="Add an icon before or after the text, or a small colored dot for a live status. Use data-icon to get compact padding on that side."
-    note="Badge sets every direct SVG child to <code>0.75rem</code>. Add a class such as <code>size-2</code> to a dot span to keep it small.">
+  id="with-icons-and-status-dots"
+  :title="$c['examples']['with-icons-and-status-dots']['title']"
+  :description="$c['examples']['with-icons-and-status-dots']['description'] ?? null"
+  :note="$c['examples']['with-icons-and-status-dots']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap items-center gap-2">
         <x-ui::badge><x-ui::icon name="check" data-icon="inline-start" /> Verified</x-ui::badge>
@@ -53,9 +59,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Badges as links"
-    description="Pass href (or as=&quot;a&quot;) to render an anchor with badge styles. Hover styles then underline the link or change its background."
-    note="Weblegko UI has no <code>asChild</code>. Use <code>href</code> or <code>as=&quot;a&quot;</code> for a link badge. Add <code>target=&quot;_blank&quot;</code> and <code>rel=&quot;noopener noreferrer&quot;</code> for external links.">
+  id="badges-as-links"
+  :title="$c['examples']['badges-as-links']['title']"
+  :description="$c['examples']['badges-as-links']['description'] ?? null"
+  :note="$c['examples']['badges-as-links']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap items-center gap-2">
         <x-ui::badge href="#example" variant="outline">Frontend</x-ui::badge>
@@ -75,9 +83,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="In cards and headings"
-    description="Badges work well next to a heading, in a list of items or as counters on buttons. They do not stretch: the badge keeps its content width."
-    >
+  id="in-cards-and-headings"
+  :title="$c['examples']['in-cards-and-headings']['title']"
+  :description="$c['examples']['in-cards-and-headings']['description'] ?? null"
+  :note="$c['examples']['in-cards-and-headings']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-md gap-3">
         <x-ui::card>
@@ -139,9 +149,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Custom size and style"
-    description="The default badge is small and compact. Override height, padding and text size with Tailwind classes when a badge is the main status of a block."
-    >
+  id="custom-size-and-style"
+  :title="$c['examples']['custom-size-and-style']['title']"
+  :description="$c['examples']['custom-size-and-style']['description'] ?? null"
+  :note="$c['examples']['custom-size-and-style']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap items-center gap-2">
         <x-ui::badge class="h-6 px-2.5 text-sm">Larger badge</x-ui::badge>
@@ -159,16 +171,15 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::badge',
-    'description' => 'renders a span, or an anchor when href is set.',
-    'props' => [
-      ['variant', 'string', 'default', 'Visual variant: default, secondary, destructive, outline, ghost, link.'],
-      ['href', 'string|null', 'null', 'Link target. Renders an anchor element.'],
-      ['as', 'string|null', 'null', 'Force the root element: a renders an anchor.'],
-    ],
-    'slots' => [
-      ['default', 'Badge text, icon or a status dot.'],
-    ],
-    'notes' => 'Other attributes (<code>class</code>, <code>target</code>, <code>rel</code>, <code>aria-*</code>, <code>data-*</code>) are passed to the root element. Badge has no JavaScript and no events. There is no <code>asChild</code>: use <code>href</code> or <code>as=&quot;a&quot;</code> for links.',
-  ])
+  'demo' => 'badge',
+  'title' => 'x-ui::badge',
+  'props' => [
+    ['variant', 'string', 'default'],
+    ['href', 'string|null', 'null'],
+    ['as', 'string|null', 'null'],
+  ],
+  'slots' => [
+    ['default'],
+  ],
+])
 </div>

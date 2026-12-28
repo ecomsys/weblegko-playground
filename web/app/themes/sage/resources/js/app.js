@@ -1,6 +1,8 @@
 import Alpine from 'alpinejs';
+import collapse from '@alpinejs/collapse';
 import { install } from '../../vendor/weblegko/ui/resources/js/ui.js';
 
+Alpine.plugin(collapse);
 window.Alpine = Alpine;
 install(Alpine);
 Alpine.start();

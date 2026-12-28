@@ -8,12 +8,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "translate": "npm run translate:pot && npm run translate:update",
-    "translate:pot": "wp i18n make-pot . ./resources/lang/sage.pot --include=\"theme.json,patterns,app,resources\"",
-    "translate:update": "for file in ./resources/lang/*.po; do wp i18n update-po ./resources/lang/sage.pot $file; done",
-    "translate:compile": "npm run translate:mo && npm run translate:js",
-    "translate:js": "wp i18n make-json ./resources/lang --pretty-print",
-    "translate:mo": "wp i18n make-mo ./resources/lang ./resources/lang"
+    "translate": "npm run translate:pot && npm run translate:update && npm run translate:mo",
+    "translate:pot": "cd ../../../.. && ddev wp i18n make-pot web/app/themes/sage web/app/themes/sage/languages/sage.pot --domain=sage --include=\"app,resources/views,functions.php\"",
+    "translate:update": "cd ../../../.. && for file in web/app/themes/sage/languages/*.po; do [ -e \"$file\" ] || continue; ddev wp i18n update-po web/app/themes/sage/languages/sage.pot \"$file\"; done",
+    "translate:mo": "cd ../../../.. && ddev wp i18n make-mo web/app/themes/sage/languages web/app/themes/sage/languages"
   },
   "devDependencies": {
     "@roots/vite-plugin": "^2.3.0",
@@ -23,6 +21,7 @@
     "vite": "^8.0.0"
   },
   "dependencies": {
+    "@alpinejs/collapse": "^3.17.6",
     "alpinejs": "^3.17.6"
   }
 }

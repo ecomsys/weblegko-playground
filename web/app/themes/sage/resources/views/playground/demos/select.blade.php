@@ -1,12 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('select')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Select is a custom listbox with a trigger, a menu, groups and keyboard support. It keeps the selected value and label in Alpine, sends <code>ui-select-change</code> and adds a hidden input for forms.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Basic select"
-    description="Put Select Trigger and Select Content inside Select. The trigger shows the placeholder until the user picks an item. Arrow keys, Enter, Space, Home, End, Escape and letter type-ahead work inside the menu."
-    >
+  id="basic-select"
+  :title="$c['examples']['basic-select']['title']"
+  :description="$c['examples']['basic-select']['description'] ?? null"
+  :note="$c['examples']['basic-select']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::select name="fruit" placeholder="Select a fruit">
         <x-ui::select-trigger class="w-56"></x-ui::select-trigger>
@@ -36,9 +39,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Groups, labels and separators"
-    description="Wrap options in Select Group with a Select Label. Use Select Separator between groups or sections. Set disabled on an option to keep it visible but not selectable."
-    note="The trigger content in this example is the built-in value span that the component renders. With a value and no label prop, the label is taken from the matching option after Alpine starts.">
+  id="groups-labels-and-separators"
+  :title="$c['examples']['groups-labels-and-separators']['title']"
+  :description="$c['examples']['groups-labels-and-separators']['description'] ?? null"
+  :note="$c['examples']['groups-labels-and-separators']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::select name="timezone" value="est" placeholder="Select timezone">
         <x-ui::select-trigger class="w-64"></x-ui::select-trigger>
@@ -84,9 +89,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Sizes and widths"
-    description="Select Trigger has two sizes: default (h-8) and sm (h-7). Set the width with a Tailwind class on the trigger or on the Select root."
-    >
+  id="sizes-and-widths"
+  :title="$c['examples']['sizes-and-widths']['title']"
+  :description="$c['examples']['sizes-and-widths']['description'] ?? null"
+  :note="$c['examples']['sizes-and-widths']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap items-start gap-4">
         <x-ui::select name="size-default" value="apple" placeholder="Default size">
@@ -134,9 +141,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Disabled, invalid and Field"
-    description="Set disabled on Select to block the trigger. Wrap the select in Field with invalid to show a label, a description and an error; set aria-invalid=&quot;true&quot; on the trigger to get the destructive border and ring."
-    >
+  id="disabled-invalid-and-field"
+  :title="$c['examples']['disabled-invalid-and-field']['title']"
+  :description="$c['examples']['disabled-invalid-and-field']['description'] ?? null"
+  :note="$c['examples']['disabled-invalid-and-field']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-5">
         <x-ui::field>
@@ -210,9 +219,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Reaction on change and programmatic change"
-    description="Listen to ui-select-change to update your own state. The buttons set the value with setValue, which updates the trigger and the hidden input without opening the menu."
-    note="To change the value from code, find the Select root and call <code>Alpine.$data(root).setValue('archived')</code>, or dispatch a <code>ui-select-set</code> event with <code>detail.value</code> on the root.">
+  id="reaction-on-change-and-programmatic-change"
+  :title="$c['examples']['reaction-on-change-and-programmatic-change']['title']"
+  :description="$c['examples']['reaction-on-change-and-programmatic-change']['description'] ?? null"
+  :note="$c['examples']['reaction-on-change-and-programmatic-change']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-3" x-data="{ status: 'active', changes: 0 }" x-on:ui-select-change="status = $event.detail.value; changes++">
         <div x-ref="statusWrap">
@@ -256,9 +267,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Long list"
-    description="The menu has a maximum height of 16rem and scrolls when the list is long. Keep long lists grouped so users can scan them faster."
-    >
+  id="long-list"
+  :title="$c['examples']['long-list']['title']"
+  :description="$c['examples']['long-list']['description'] ?? null"
+  :note="$c['examples']['long-list']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::select name="country" value="de" placeholder="Select a country">
         <x-ui::select-trigger class="w-64"></x-ui::select-trigger>
@@ -320,9 +333,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Form submission"
-    description="When name is set, Select renders a hidden input with the current value. The form below submits the value and shows what FormData contains after each change."
-    >
+  id="form-submission"
+  :title="$c['examples']['form-submission']['title']"
+  :description="$c['examples']['form-submission']['description'] ?? null"
+  :note="$c['examples']['form-submission']['note'] ?? null"
+>
     <x-slot:preview>
       <form class="grid max-w-sm gap-4" x-data="{ result: 'Not submitted yet.' }" x-on:submit.prevent="result = [...new FormData($event.target).entries()].map(([k, v]) => k + '=' + v).join(', ')">
         <x-ui::select name="role" value="editor" placeholder="Select role">
@@ -356,28 +371,20 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::select',
-    'description' => 'renders a custom listbox with a trigger, a menu and a hidden form input.',
-    'props' => [
-      ['name', 'string|null', 'null', 'Form field name for the hidden input.'],
-      ['value', 'string|null', 'null', 'Initial selected value. The label is taken from the matching option unless label is set.'],
-      ['label', 'string|null', 'null', 'Initial trigger label. Useful for values that are not rendered as visible options.'],
-      ['placeholder', 'string', 'Select...', 'Text shown in the trigger when no value is selected.'],
-      ['disabled', 'bool', 'false', 'Disables the trigger and blocks opening.'],
-    ],
-    'events' => [
-      ['ui-select-change', '{ value: string }', 'Dispatched when the user selects an option. Bubbles.'],
-    ],
-    'slots' => [
-      ['default', 'Select Trigger and Select Content.'],
-    ],
-    'notes' => '<p class="font-medium text-foreground">Subcomponents</p>
-      <ul class="mt-2 list-disc list-inside space-y-1">
-        <li><code>x-ui::select-trigger</code> — combobox button; prop <code>size</code> (<code>default</code>, <code>sm</code>). Add width classes here. The trigger renders the value label, a placeholder or the selected option text with a chevron icon.</li>
-        <li><code>x-ui::select-content</code> — listbox panel; opens on trigger click, closes on Escape, Tab or click outside.</li>
-        <li><code>x-ui::select-item</code> — option; props <code>value</code> (required) and <code>disabled</code>. Shows a check icon when selected.</li>
-        <li><code>x-ui::select-group</code>, <code>x-ui::select-label</code>, <code>x-ui::select-separator</code> — grouping.</li>
-      </ul>
-      <p class="mt-2">Keyboard: Arrow Up/Down, Home, End, Enter/Space, Escape and letter type-ahead. Programmatic change: <code>Alpine.$data(root).setValue(value)</code> or the <code>ui-select-set</code> event with <code>detail.value</code>. The trigger has <code>role=&quot;combobox&quot;</code> and <code>aria-expanded</code>; items have <code>role=&quot;option&quot;</code> and <code>aria-selected</code>. The hidden input makes the value part of FormData.</p>',
-  ])
+  'demo' => 'select',
+  'title' => 'x-ui::select',
+  'props' => [
+    ['name', 'string|null', 'null'],
+    ['value', 'string|null', 'null'],
+    ['label', 'string|null', 'null'],
+    ['placeholder', 'string', 'Select...'],
+    ['disabled', 'bool', 'false'],
+  ],
+  'events' => [
+    ['ui-select-change', '{ value: string }'],
+  ],
+  'slots' => [
+    ['default'],
+  ],
+])
 </div>

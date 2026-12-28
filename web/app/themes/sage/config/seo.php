@@ -1,0 +1,191 @@
+<?php
+
+/*
+ * SEO-метаданные страниц Playground.
+ *
+ * Ключ страницы — путь WordPress Page без языкового префикса.
+ * Для каждой страницы задаются отдельные title и description для RU и EN.
+ * Технические названия компонентов сохраняются на английском в обеих версиях.
+ */
+
+$page = static function (
+    string $ruTitle,
+    string $ruDescription,
+    string $enTitle,
+    string $enDescription,
+): array {
+    return [
+        'ru' => [
+            'title' => $ruTitle,
+            'description' => $ruDescription,
+        ],
+        'en' => [
+            'title' => $enTitle,
+            'description' => $enDescription,
+        ],
+    ];
+};
+
+return [
+    'pages' => [
+        'playground' => $page(
+            'Weblegko UI — библиотека Blade-компонентов для WordPress, Sage и Acorn',
+            'Weblegko UI — библиотека Blade-компонентов в стиле shadcn/ui для WordPress, Roots Sage 11 и Acorn 6: документация, примеры и API Reference.',
+            'Weblegko UI — Blade components for WordPress, Sage and Acorn',
+            'Weblegko UI is a Blade component library in the shadcn/ui style for WordPress, Roots Sage 11 and Acorn 6: documentation, examples and API Reference.',
+        ),
+        'components' => $page(
+            'Каталог компонентов — Weblegko UI',
+            'Полный каталог компонентов Weblegko UI: действия, формы, оверлеи, меню, навигация, обратная связь, макет, данные, чат и иконки.',
+            'Components — Weblegko UI',
+            'Browse all Weblegko UI components: actions, forms, overlays, menus, navigation, feedback, layout, data display, chat and icons.',
+        ),
+        'docs' => $page(
+            'Документация — Weblegko UI',
+            'Руководства Weblegko UI: установка, настройка, стилизация, темы, иконки, конфигурация, доступность и сборка для WordPress, Sage и Acorn.',
+            'Documentation — Weblegko UI',
+            'Weblegko UI guides: installation, setup, styling, theming, icons, configuration, accessibility and production for WordPress, Sage and Acorn.',
+        ),
+        'docs/accessibility' => $page(
+            'Доступность — Документация Weblegko UI',
+            'Клавиатурная навигация, ARIA-атрибуты, фокус и другие принципы доступности компонентов Weblegko UI.',
+            'Accessibility — Weblegko UI documentation',
+            'Keyboard navigation, ARIA attributes, focus handling and accessibility principles of Weblegko UI components.',
+        ),
+        'docs/configuration' => $page(
+            'Конфигурация — Документация Weblegko UI',
+            'Параметры config/weblegko-ui.php: варианты компонентов, префикс иконок и группы Tailwind Merge.',
+            'Configuration — Weblegko UI documentation',
+            'Options in config/weblegko-ui.php: component variants, icon prefix and Tailwind Merge groups.',
+        ),
+        'docs/faq' => $page(
+            'Частые вопросы — Документация Weblegko UI',
+            'Ответы на частые вопросы о Weblegko UI: совместимость с WordPress, Sage, Acorn, Tailwind CSS и Alpine.js.',
+            'FAQ — Weblegko UI documentation',
+            'Answers to common questions about Weblegko UI: compatibility with WordPress, Sage, Acorn, Tailwind CSS and Alpine.js.',
+        ),
+        'docs/first-component' => $page(
+            'Первый компонент — Документация Weblegko UI',
+            'Пошаговый пример использования первого Blade-компонента Weblegko UI в теме WordPress.',
+            'First Component — Weblegko UI documentation',
+            'A step-by-step example of using the first Weblegko UI Blade component in a WordPress theme.',
+        ),
+        'docs/icons' => $page(
+            'Иконки — Документация Weblegko UI',
+            'Подключение и использование Lucide-иконок через компонент Icon и Blade Icons в Weblegko UI.',
+            'Icons — Weblegko UI documentation',
+            'Install and use Lucide icons with the Icon component and Blade Icons in Weblegko UI.',
+        ),
+        'docs/installation' => $page(
+            'Установка — Документация Weblegko UI',
+            'Как подключить Weblegko UI к теме WordPress: Composer path-репозиторий, зависимости и первый запуск.',
+            'Installation — Weblegko UI documentation',
+            'How to install Weblegko UI in a WordPress theme: Composer path repository, dependencies and first run.',
+        ),
+        'docs/introduction' => $page(
+            'Введение — Документация Weblegko UI',
+            'Обзор Weblegko UI: назначение библиотеки, структура пакета, принципы работы Blade-компонентов и требования к проекту.',
+            'Introduction — Weblegko UI documentation',
+            'Overview of Weblegko UI: library purpose, package structure, Blade component principles and project requirements.',
+        ),
+        'docs/production' => $page(
+            'Сборка и деплой — Документация Weblegko UI',
+            'Подготовка Weblegko UI к production: сборка Vite, оптимизация CSS и JavaScript, подключение в WordPress.',
+            'Production and Deployment — Weblegko UI documentation',
+            'Prepare Weblegko UI for production: Vite build, CSS and JavaScript optimization and WordPress integration.',
+        ),
+        'docs/setup' => $page(
+            'Настройка и ассеты — Документация Weblegko UI',
+            'Настройка Sage, Acorn, Vite и Tailwind CSS для работы компонентов Weblegko UI в WordPress.',
+            'Setup and Assets — Weblegko UI documentation',
+            'Configure Sage, Acorn, Vite and Tailwind CSS to use Weblegko UI components in WordPress.',
+        ),
+        'docs/styling' => $page(
+            'Стилизация — Документация Weblegko UI',
+            'Работа с Tailwind CSS, вариантами компонентов, классами и объединением конфликтующих утилит в Weblegko UI.',
+            'Styling — Weblegko UI documentation',
+            'Work with Tailwind CSS, component variants, custom classes and Tailwind conflict merging in Weblegko UI.',
+        ),
+        'docs/theming' => $page(
+            'Темы и оформление — Документация Weblegko UI',
+            'Светлая и тёмная темы Weblegko UI: CSS-токены, цветовые переменные и настройка оформления Playground.',
+            'Theming — Weblegko UI documentation',
+            'Light and dark themes in Weblegko UI: CSS tokens, color variables and Playground appearance customization.',
+        ),
+        'docs/troubleshooting' => $page(
+            'Решение проблем — Документация Weblegko UI',
+            'Типичные проблемы при подключении Weblegko UI, Sage и Acorn: стили, Vite, autoload и переводы.',
+            'Troubleshooting — Weblegko UI documentation',
+            'Common issues when configuring Weblegko UI, Sage and Acorn: styles, Vite, autoload and translations.',
+        ),
+
+        'components/accordion' => $page('Accordion — компонент Weblegko UI', 'Accordion: раскрывающиеся секции. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Accordion — Weblegko UI component', 'Accordion: expandable sections. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/alert' => $page('Alert — компонент Weblegko UI', 'Alert: информационное уведомление. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Alert — Weblegko UI component', 'Alert: informational notification. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/alert-dialog' => $page('Alert Dialog — компонент Weblegko UI', 'Alert Dialog: диалог подтверждения действия. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Alert Dialog — Weblegko UI component', 'Alert Dialog: confirmation dialog for an action. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/aspect-ratio' => $page('Aspect Ratio — компонент Weblegko UI', 'Aspect Ratio: контейнер с заданным соотношением сторон. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Aspect Ratio — Weblegko UI component', 'Aspect Ratio: container with a fixed aspect ratio. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/attachment' => $page('Attachment — компонент Weblegko UI', 'Attachment: вложение в интерфейсе чата. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Attachment — Weblegko UI component', 'Attachment: attachment in a chat interface. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/avatar' => $page('Avatar — компонент Weblegko UI', 'Avatar: аватар пользователя. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Avatar — Weblegko UI component', 'Avatar: user avatar. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/badge' => $page('Badge — компонент Weblegko UI', 'Badge: метка статуса или счётчика. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Badge — Weblegko UI component', 'Badge: status or counter label. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/breadcrumb' => $page('Breadcrumb — компонент Weblegko UI', 'Breadcrumb: цепочка навигации по странице. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Breadcrumb — Weblegko UI component', 'Breadcrumb: page navigation trail. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/bubble' => $page('Bubble — компонент Weblegko UI', 'Bubble: сообщение в интерфейсе чата. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Bubble — Weblegko UI component', 'Bubble: message in a chat interface. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/button' => $page('Button — компонент Weblegko UI', 'Button: кнопка действия и ссылка. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Button — Weblegko UI component', 'Button: action button and link. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/button-group' => $page('Button Group — компонент Weblegko UI', 'Button Group: группа связанных кнопок. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Button Group — Weblegko UI component', 'Button Group: group of related buttons. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/calendar' => $page('Calendar — компонент Weblegko UI', 'Calendar: календарь для выбора даты. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Calendar — Weblegko UI component', 'Calendar: calendar for date selection. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/card' => $page('Card — компонент Weblegko UI', 'Card: карточка с контентом и действиями. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Card — Weblegko UI component', 'Card: content card with actions. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/carousel' => $page('Carousel — компонент Weblegko UI', 'Carousel: карусель слайдов. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Carousel — Weblegko UI component', 'Carousel: carousel of slides. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/chart' => $page('Chart — компонент Weblegko UI', 'Chart: визуализация данных на графике. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Chart — Weblegko UI component', 'Chart: data visualization chart. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/checkbox' => $page('Checkbox — компонент Weblegko UI', 'Checkbox: флажок для множественного выбора. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Checkbox — Weblegko UI component', 'Checkbox: checkbox for multiple selection. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/code-block' => $page('Code Block — компонент Weblegko UI', 'Code Block: блок кода с подсветкой и копированием. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Code Block — Weblegko UI component', 'Code Block: code block with highlighting and copy. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/collapsible' => $page('Collapsible — компонент Weblegko UI', 'Collapsible: сворачиваемая область контента. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Collapsible — Weblegko UI component', 'Collapsible: collapsible content area. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/combobox' => $page('Combobox — компонент Weblegko UI', 'Combobox: поле с поиском и выбором значения. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Combobox — Weblegko UI component', 'Combobox: searchable field with value selection. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/command' => $page('Command — компонент Weblegko UI', 'Command: командная палитра с поиском действий. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Command — Weblegko UI component', 'Command: command palette for searching actions. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/context-menu' => $page('Context Menu — компонент Weblegko UI', 'Context Menu: контекстное меню по правому клику. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Context Menu — Weblegko UI component', 'Context Menu: context menu opened by right click. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/data-table' => $page('Data Table — компонент Weblegko UI', 'Data Table: таблица данных с сортировкой и выбором строк. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Data Table — Weblegko UI component', 'Data Table: data table with sorting and row selection. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/date-picker' => $page('Date Picker — компонент Weblegko UI', 'Date Picker: поле выбора даты в календаре. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Date Picker — Weblegko UI component', 'Date Picker: date picker with calendar. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/dialog' => $page('Dialog — компонент Weblegko UI', 'Dialog: модальное диалоговое окно. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Dialog — Weblegko UI component', 'Dialog: modal dialog window. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/direction' => $page('Direction — компонент Weblegko UI', 'Direction: направление текста для RTL и LTR. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Direction — Weblegko UI component', 'Direction: text direction for RTL and LTR. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/drawer' => $page('Drawer — компонент Weblegko UI', 'Drawer: выдвижная панель с контентом. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Drawer — Weblegko UI component', 'Drawer: slide-out content drawer. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/dropdown-menu' => $page('Dropdown Menu — компонент Weblegko UI', 'Dropdown Menu: выпадающее меню действий. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Dropdown Menu — Weblegko UI component', 'Dropdown Menu: dropdown menu of actions. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/empty' => $page('Empty — компонент Weblegko UI', 'Empty: пустое состояние списка или раздела. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Empty — Weblegko UI component', 'Empty: empty state for a list or section. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/field' => $page('Field — компонент Weblegko UI', 'Field: поле формы с подписью, описанием и ошибкой. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Field — Weblegko UI component', 'Field: form field with label, description and error. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/hover-card' => $page('Hover Card — компонент Weblegko UI', 'Hover Card: карточка с подробностями при наведении. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Hover Card — Weblegko UI component', 'Hover Card: details card shown on hover. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/icon' => $page('Icon — компонент Weblegko UI', 'Icon: иконка из набора Lucide. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Icon — Weblegko UI component', 'Icon: Lucide icon. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/input' => $page('Input — компонент Weblegko UI', 'Input: однострочное текстовое поле. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Input — Weblegko UI component', 'Input: single-line text field. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/input-group' => $page('Input Group — компонент Weblegko UI', 'Input Group: группа полей и кнопок ввода. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Input Group — Weblegko UI component', 'Input Group: group of input fields and buttons. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/input-otp' => $page('Input OTP — компонент Weblegko UI', 'Input OTP: поле для одноразового кода. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Input OTP — Weblegko UI component', 'Input OTP: one-time code input. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/item' => $page('Item — компонент Weblegko UI', 'Item: элемент списка с медиа и действиями. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Item — Weblegko UI component', 'Item: list item with media and actions. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/kbd' => $page('Kbd — компонент Weblegko UI', 'Kbd: обозначение клавиши клавиатуры. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Kbd — Weblegko UI component', 'Kbd: keyboard key label. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/label' => $page('Label — компонент Weblegko UI', 'Label: подпись элемента формы. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Label — Weblegko UI component', 'Label: form control label. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/marker' => $page('Marker — компонент Weblegko UI', 'Marker: маркер в сообщении чата. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Marker — Weblegko UI component', 'Marker: marker in a chat message. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/menubar' => $page('Menubar — компонент Weblegko UI', 'Menubar: горизонтальная строка меню. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Menubar — Weblegko UI component', 'Menubar: horizontal menu bar. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/message' => $page('Message — компонент Weblegko UI', 'Message: сообщение в чате. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Message — Weblegko UI component', 'Message: chat message. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/message-scroller' => $page('Message Scroller — компонент Weblegko UI', 'Message Scroller: прокручиваемая лента сообщений. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Message Scroller — Weblegko UI component', 'Message Scroller: scrollable message feed. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/native-select' => $page('Native Select — компонент Weblegko UI', 'Native Select: нативный выпадающий список. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Native Select — Weblegko UI component', 'Native Select: native select dropdown. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/navigation-menu' => $page('Navigation Menu — компонент Weblegko UI', 'Navigation Menu: меню навигации с выпадающими разделами. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Navigation Menu — Weblegko UI component', 'Navigation Menu: navigation menu with dropdown sections. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/pagination' => $page('Pagination — компонент Weblegko UI', 'Pagination: постраничная навигация. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Pagination — Weblegko UI component', 'Pagination: page navigation. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/popover' => $page('Popover — компонент Weblegko UI', 'Popover: всплывающая панель с произвольным контентом. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Popover — Weblegko UI component', 'Popover: floating panel with arbitrary content. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/progress' => $page('Progress — компонент Weblegko UI', 'Progress: индикатор выполнения задачи. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Progress — Weblegko UI component', 'Progress: progress indicator. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/questionnaire' => $page('Questionnaire — компонент Weblegko UI', 'Questionnaire: анкета с вопросами и вариантами. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Questionnaire — Weblegko UI component', 'Questionnaire: questionnaire with questions and options. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/radio-group' => $page('Radio Group — компонент Weblegko UI', 'Radio Group: группа радиокнопок для одного выбора. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Radio Group — Weblegko UI component', 'Radio Group: radio button group for single selection. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/resizable' => $page('Resizable — компонент Weblegko UI', 'Resizable: панели с изменяемым размером. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Resizable — Weblegko UI component', 'Resizable: panels with resizable sizes. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/scroll-area' => $page('Scroll Area — компонент Weblegko UI', 'Scroll Area: область с кастомной прокруткой. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Scroll Area — Weblegko UI component', 'Scroll Area: custom scrollable area. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/select' => $page('Select — компонент Weblegko UI', 'Select: выпадающий список выбора. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Select — Weblegko UI component', 'Select: select dropdown. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/separator' => $page('Separator — компонент Weblegko UI', 'Separator: разделитель между блоками. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Separator — Weblegko UI component', 'Separator: divider between blocks. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/sheet' => $page('Sheet — компонент Weblegko UI', 'Sheet: боковая панель-шторка. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Sheet — Weblegko UI component', 'Sheet: slide-over side panel. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/sidebar' => $page('Sidebar — компонент Weblegko UI', 'Sidebar: боковая навигационная панель. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Sidebar — Weblegko UI component', 'Sidebar: side navigation panel. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/skeleton' => $page('Skeleton — компонент Weblegko UI', 'Skeleton: заглушка на время загрузки. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Skeleton — Weblegko UI component', 'Skeleton: loading placeholder. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/slider' => $page('Slider — компонент Weblegko UI', 'Slider: ползунок для выбора значения. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Slider — Weblegko UI component', 'Slider: slider for value selection. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/sonner' => $page('Sonner — компонент Weblegko UI', 'Sonner: всплывающие уведомления Sonner. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Sonner — Weblegko UI component', 'Sonner: Sonner toast notifications. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/spinner' => $page('Spinner — компонент Weblegko UI', 'Spinner: индикатор загрузки. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Spinner — Weblegko UI component', 'Spinner: loading indicator. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/switch' => $page('Switch — компонент Weblegko UI', 'Switch: переключатель состояния. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Switch — Weblegko UI component', 'Switch: state toggle switch. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/table' => $page('Table — компонент Weblegko UI', 'Table: таблица с заголовками и строками. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Table — Weblegko UI component', 'Table: table with headers and rows. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/tabs' => $page('Tabs — компонент Weblegko UI', 'Tabs: вкладки для переключения разделов. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Tabs — Weblegko UI component', 'Tabs: tabs for switching sections. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/textarea' => $page('Textarea — компонент Weblegko UI', 'Textarea: многострочное текстовое поле. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Textarea — Weblegko UI component', 'Textarea: multi-line text field. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/toast' => $page('Toast — компонент Weblegko UI', 'Toast: всплывающее уведомление. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Toast — Weblegko UI component', 'Toast: toast notification. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/toggle' => $page('Toggle — компонент Weblegko UI', 'Toggle: переключаемая кнопка. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Toggle — Weblegko UI component', 'Toggle: toggle button. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/toggle-group' => $page('Toggle Group — компонент Weblegko UI', 'Toggle Group: группа переключаемых кнопок. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Toggle Group — Weblegko UI component', 'Toggle Group: group of toggle buttons. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/tooltip' => $page('Tooltip — компонент Weblegko UI', 'Tooltip: всплывающая подсказка. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Tooltip — Weblegko UI component', 'Tooltip: tooltip hint. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/trace' => $page('Trace — компонент Weblegko UI', 'Trace: трассировка шагов выполнения в чате. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Trace — Weblegko UI component', 'Trace: execution steps trace in chat. Usage examples, props and API Reference for the Weblegko UI component.'),
+        'components/typography' => $page('Typography — компонент Weblegko UI', 'Typography: типографика и стили текста. Примеры использования, свойства и API Reference компонента Weblegko UI.', 'Typography — Weblegko UI component', 'Typography: typography and text styles. Usage examples, props and API Reference for the Weblegko UI component.'),
+    ],
+];

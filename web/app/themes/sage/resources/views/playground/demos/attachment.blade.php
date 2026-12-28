@@ -1,12 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('attachment')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Attachment is a presentational component for one file or media item. It renders the icon or preview, title, description and action buttons. It does not store, upload, validate or delete files. The application owns the file list, state and business logic.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Basic attachment"
-    description="The smallest useful composition: media, content and optional description."
-    note="AttachmentAction is a Button. Any click handler, form, link or server action is supplied by the application.">
+  id="basic-attachment"
+  :title="$c['examples']['basic-attachment']['title']"
+  :description="$c['examples']['basic-attachment']['description'] ?? null"
+  :note="$c['examples']['basic-attachment']['note'] ?? null"
+>
     <x-slot:preview>
 <div class="max-w-xl">
   <x-ui::attachment>
@@ -38,9 +41,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="States and sizes"
-    description="State changes the border, media treatment and spinner. Size changes padding, text size and media dimensions."
-    note="Use state values idle, uploading, processing, error or done.">
+  id="states-and-sizes"
+  :title="$c['examples']['states-and-sizes']['title']"
+  :description="$c['examples']['states-and-sizes']['description'] ?? null"
+  :note="$c['examples']['states-and-sizes']['note'] ?? null"
+>
     <x-slot:preview>
 @php
   $states = [
@@ -152,9 +157,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Interactive upload"
-    description="A complete client-side cycle: choose files, render them, and remove them. The component only renders rows; the Alpine state owns the file list."
-    note="The hidden input is reset after every selection, so the same file can be chosen again. Empty selections are ignored.">
+  id="interactive-upload"
+  :title="$c['examples']['interactive-upload']['title']"
+  :description="$c['examples']['interactive-upload']['description'] ?? null"
+  :note="$c['examples']['interactive-upload']['note'] ?? null"
+>
     <x-slot:preview>
 <div x-data="{
   files: [],
@@ -320,9 +327,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="File types"
-    description="Use different icons for different file kinds. The media slot can contain any Blade content, including an image."
-    note="Vertical orientation is useful for image previews.">
+  id="file-types"
+  :title="$c['examples']['file-types']['title']"
+  :description="$c['examples']['file-types']['description'] ?? null"
+  :note="$c['examples']['file-types']['note'] ?? null"
+>
     <x-slot:preview>
 @php
   $files = [
@@ -410,9 +419,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Attachment group"
-    description="AttachmentGroup is a horizontal scroll container for several attachments. It adds spacing and free horizontal scrolling."
-    note="The group does not manage state. It only provides layout.">
+  id="attachment-group"
+  :title="$c['examples']['attachment-group']['title']"
+  :description="$c['examples']['attachment-group']['description'] ?? null"
+  :note="$c['examples']['attachment-group']['note'] ?? null"
+>
     <x-slot:preview>
 <div class="max-w-2xl">
   <x-ui::attachment-group>
@@ -452,9 +463,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Attachment group — long list"
-    description="A long horizontal strip of attachments. Drag with the mouse to scroll freely; release to let it glide by inertia. Trackpad and Shift + wheel also scroll."
-    note="Drag starts only after a small movement, so clicks on attachments and their buttons still work. On touch devices the browser handles scrolling natively.">
+  id="attachment-group-long-list"
+  :title="$c['examples']['attachment-group-long-list']['title']"
+  :description="$c['examples']['attachment-group-long-list']['description'] ?? null"
+  :note="$c['examples']['attachment-group-long-list']['note'] ?? null"
+>
     <x-slot:preview>
 <div class="max-w-2xl">
   <p class="mb-2 text-xs text-muted-foreground">Drag the strip left or right.</p>
@@ -498,9 +511,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Actions and trigger"
-    description="Actions are application-controlled buttons or links. The trigger is an absolutely positioned overlay, usually for opening a preview."
-    note="AttachmentAction extends Button. Open, download, remove and retry behaviour must be supplied by the application.">
+  id="actions-and-trigger"
+  :title="$c['examples']['actions-and-trigger']['title']"
+  :description="$c['examples']['actions-and-trigger']['description'] ?? null"
+  :note="$c['examples']['actions-and-trigger']['note'] ?? null"
+>
     <x-slot:preview>
 <div class="flex max-w-2xl flex-col gap-6">
   <div x-data="{ removed: false }" class="space-y-3">
@@ -606,17 +621,17 @@
   </x-playground.example>
 
   <section class="space-y-4 rounded-2xl border border-border bg-card p-5">
-    <h2 class="text-base font-semibold tracking-tight text-foreground">Usage guide</h2>
+    <h2 class="text-base font-semibold tracking-tight text-foreground">{!! $c['prose']['h21'] !!}</h2>
     <div class="space-y-3 text-sm leading-relaxed text-muted-foreground">
-      <p><strong class="text-foreground">Purpose:</strong> Attachment displays one file or media item and its available actions. It does not upload, validate, store or delete files.</p>
-      <p><strong class="text-foreground">Composition:</strong> use <code>x-ui::attachment</code> as the root, <code>x-ui::attachment-media</code> for the icon or preview, <code>x-ui::attachment-content</code> with <code>x-ui::attachment-title</code> and <code>x-ui::attachment-description</code>, and <code>x-ui::attachment-actions</code> with <code>x-ui::attachment-action</code> buttons or links.</p>
-      <p><strong class="text-foreground">File selection:</strong> <code>x-ui::attachment-trigger</code> is an overlay for opening a preview. It is not a file picker. Use a normal button and a hidden <code>input type="file"</code>, then update your own state.</p>
-      <p><strong class="text-foreground">Removal:</strong> the cross button is a real button, but removal is application logic. Update the parent state on <code>@click</code>, or submit a form. The component never removes itself.</p>
-      <p><strong class="text-foreground">State:</strong> <code>idle</code>, <code>uploading</code>, <code>processing</code>, <code>error</code> and <code>done</code> only affect presentation. Progress values, retry logic and server responses are application concerns.</p>
+      <p>{!! $c['prose']['p2'] !!}</p>
+      <p>{!! $c['prose']['p3'] !!}</p>
+      <p>{!! $c['prose']['p4'] !!}</p>
+      <p>{!! $c['prose']['p5'] !!}</p>
+      <p>{!! $c['prose']['p6'] !!}</p>
     </div>
 
     <div class="space-y-3">
-      <h3 class="text-sm font-medium text-foreground">Minimal composition</h3>
+      <h3 class="text-sm font-medium text-foreground">{!! $c['prose']['h31'] !!}</h3>
       <pre class="overflow-auto rounded-xl border border-border bg-muted/40 p-4 text-xs leading-relaxed"><code>@verbatim
 <x-ui::attachment>
   <x-ui::attachment-media>
@@ -631,7 +646,7 @@
     </div>
 
     <div class="space-y-3">
-      <h3 class="text-sm font-medium text-foreground">Interactive list pattern</h3>
+      <h3 class="text-sm font-medium text-foreground">{!! $c['prose']['h32'] !!}</h3>
       <pre class="overflow-auto rounded-xl border border-border bg-muted/40 p-4 text-xs leading-relaxed"><code>@verbatim
 <div x-data="{ files: [], nextId: 1 }">
   <input type="file" multiple x-ref="input" @change="files.push(...Array.from($event.target.files).map(file => ({ id: nextId++, name: file.name }))); $event.target.value = ''" class="sr-only">
@@ -658,28 +673,19 @@
   </section>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::attachment',
-    'description' => 'file or media attachment row with states, sizes and orientations.',
-    'props' => [
-      ['state', 'string', "done", "idle, uploading, processing, error or done. Changes presentation only."],
-      ['size', 'string', "default", "default, sm or xs."],
-      ['orientation', 'string', "horizontal", "horizontal or vertical."],
-      ['class', 'string', '—', 'Merged with the root classes.'],
-      ['any attributes', 'attributes', '—', 'Passed to the root element.'],
-    ],
-    'events' => [],
-    'slots' => [
-      ['default', 'Attachment Media, Content, Actions, Action and Trigger.'],
-    ],
-    'notes' => '<p class="font-medium text-foreground">Subcomponents</p>
-      <ul class="mt-2 list-disc list-inside space-y-1">
-        <li><code>x-ui::attachment-media</code> — prop <code>variant</code>: icon (default) or image. Image variant fades in on done/idle and crops images.</li>
-        <li><code>x-ui::attachment-content</code>, <code>x-ui::attachment-title</code>, <code>x-ui::attachment-description</code> — text layout; title wraps and description truncates.</li>
-        <li><code>x-ui::attachment-actions</code> — action cluster. <code>x-ui::attachment-action</code> extends Button with ghost/icon-xs defaults and data-slot attachment-action.</li>
-        <li><code>x-ui::attachment-trigger</code> — prop <code>href</code> or <code>as</code>; renders a button or anchor with an absolutely positioned overlay.</li>
-        <li><code>x-ui::attachment-group</code> — horizontal scroll container with spacing and free scrolling. It does not manage files.</li>
-      </ul>
-      <p class="mt-2">A11y: Attachment has no fixed role. Provide aria-label on Attachment Action buttons, especially icon-only buttons. State changes are visual; announce uploads with a live region if needed. The root is focusable only through its buttons and trigger.</p>
-      <p class="mt-2">Limitations: no progress value, retry logic, file input handling or removal logic. These are application concerns. Vertical orientation fixes width to w-24/w-30. Attachment is inline layout and is not portaled.</p>',
-  ])
+  'demo' => 'attachment',
+  'title' => 'x-ui::attachment',
+  'props' => [
+    ['state', 'string', 'done'],
+    ['size', 'string', 'default'],
+    ['orientation', 'string', 'horizontal'],
+    ['class', 'string', '—'],
+    ['any attributes', 'attributes', '—'],
+  ],
+  'events' => [
+  ],
+  'slots' => [
+    ['default'],
+  ],
+])
 </div>

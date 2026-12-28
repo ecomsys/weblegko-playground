@@ -3,6 +3,7 @@
     $manifest = require get_theme_file_path('resources/views/playground/manifest.php');
     $label = $slug;
     $groupName = '';
+    $contentRepository = app(\App\Content\ContentRepository::class);
     foreach ($manifest as $group => $components) {
         if (isset($components[$slug])) {
             $componentMeta = $components[$slug] ?? $slug;
@@ -14,7 +15,7 @@
 ?>
 <div class="space-y-8">
   <div>
-    <div class="text-xs font-medium tracking-wide text-muted-foreground uppercase">{{ $groupName }}</div>
+    <div class="text-xs font-medium tracking-wide text-muted-foreground uppercase">{{ $contentRepository->groupLabel($groupName) }}</div>
     <h1 class="mt-1 text-3xl font-semibold tracking-tight">{{ $label }}</h1>
   </div>
 

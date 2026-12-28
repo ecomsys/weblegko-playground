@@ -1,12 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('switch')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Switch is a native checkbox with <code>role=&quot;switch&quot;</code> and a styled track and thumb. It works in forms, follows the theme, updates <code>data-state</code> and dispatches <code>ui-switch-change</code>.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Basic switches"
-    description="Connect a Label with for to the switch id. An initial checked state is set with the checked prop."
-    >
+  id="basic-switches"
+  :title="$c['examples']['basic-switches']['title']"
+  :description="$c['examples']['basic-switches']['description'] ?? null"
+  :note="$c['examples']['basic-switches']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-3">
         <div class="flex items-center gap-2">
@@ -35,9 +38,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Sizes and disabled"
-    description="Two sizes are available: default and sm. Disabled switches cannot be changed and do not receive focus."
-    >
+  id="sizes-and-disabled"
+  :title="$c['examples']['sizes-and-disabled']['title']"
+  :description="$c['examples']['sizes-and-disabled']['description'] ?? null"
+  :note="$c['examples']['sizes-and-disabled']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-3">
         <div class="flex items-center gap-2">
@@ -83,9 +88,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="With Field, title and description"
-    description="Use a horizontal Field with Field Content to place a title and a longer description next to the switch. This is the best layout for settings pages."
-    >
+  id="with-field-title-and-description"
+  :title="$c['examples']['with-field-title-and-description']['title']"
+  :description="$c['examples']['with-field-title-and-description']['description'] ?? null"
+  :note="$c['examples']['with-field-title-and-description']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::field-group class="max-w-md">
         <x-ui::field orientation="horizontal">
@@ -141,9 +148,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Reaction on change"
-    description="The switch sends ui-switch-change with the new checked boolean. Use it to show a status, reveal related fields or save the setting at once."
-    >
+  id="reaction-on-change"
+  :title="$c['examples']['reaction-on-change']['title']"
+  :description="$c['examples']['reaction-on-change']['description'] ?? null"
+  :note="$c['examples']['reaction-on-change']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-3" x-data="{ enabled: true }" x-on:ui-switch-change="enabled = $event.detail.checked">
         <div class="flex items-center gap-2">
@@ -167,9 +176,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Inside a form"
-    description="Switch is a native checkbox, so it submits its name and value when it is on and sends nothing when it is off. This example reads FormData on submit."
-    >
+  id="inside-a-form"
+  :title="$c['examples']['inside-a-form']['title']"
+  :description="$c['examples']['inside-a-form']['description'] ?? null"
+  :note="$c['examples']['inside-a-form']['note'] ?? null"
+>
     <x-slot:preview>
       <form class="grid max-w-sm gap-3" x-data="{ result: 'Not submitted yet.' }" x-on:submit.prevent="result = new FormData($event.target).get('newsletter') ? 'newsletter: on' : 'newsletter: off'">
         <div class="flex items-center gap-2">
@@ -195,19 +206,18 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::switch',
-    'description' => 'renders a hidden native checkbox with role="switch" and a styled track and thumb.',
-    'props' => [
-      ['id', 'string|null', 'null', 'Id of the native input; connect a label with for.'],
-      ['name', 'string|null', 'null', 'Form field name.'],
-      ['value', 'string', 'on', 'Value submitted when the switch is on.'],
-      ['checked', 'bool', 'false', 'Initial state.'],
-      ['disabled', 'bool', 'false', 'Disables the switch.'],
-      ['size', 'string', 'default', 'Size: default or sm.'],
-    ],
-    'events' => [
-      ['ui-switch-change', '{ checked: boolean }', 'Dispatched on user change. Bubbles.'],
-    ],
-    'notes' => 'Other attributes go to the native input (<code>required</code>, <code>aria-label</code>, <code>x-on:change</code>), except <code>class</code>, which is applied to the visual track. <code>data-state</code> on the track and thumb is <code>checked</code> or <code>unchecked</code> and updates on every change. The component is registered as <code>ui::switch</code> because <code>Switch</code> is a reserved word in PHP. It has no label of its own: pair it with <code>x-ui::label</code> or <code>x-ui::field</code>.',
-  ])
+  'demo' => 'switch',
+  'title' => 'x-ui::switch',
+  'props' => [
+    ['id', 'string|null', 'null'],
+    ['name', 'string|null', 'null'],
+    ['value', 'string', 'on'],
+    ['checked', 'bool', 'false'],
+    ['disabled', 'bool', 'false'],
+    ['size', 'string', 'default'],
+  ],
+  'events' => [
+    ['ui-switch-change', '{ checked: boolean }'],
+  ],
+])
 </div>

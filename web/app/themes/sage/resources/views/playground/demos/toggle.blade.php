@@ -1,11 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('toggle')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Toggle is a two-state button for formatting options and view switches. It keeps its pressed state in Alpine, exposes it through <code>aria-pressed</code> and <code>data-state</code>, and sends a <code>ui-toggle-change</code> event on every change.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Variants and sizes"
-    description="Two variants (default and outline) and three sizes (sm, default and lg). Use default for toolbars and outline when the toggle sits on a white or card background.">
+  id="variants-and-sizes"
+  :title="$c['examples']['variants-and-sizes']['title']"
+  :description="$c['examples']['variants-and-sizes']['description'] ?? null"
+  :note="$c['examples']['variants-and-sizes']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-col gap-4">
         <div class="flex flex-wrap items-center gap-2">
@@ -40,9 +44,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Pressed and disabled states"
-    description="Use the pressed prop for the initial state. A disabled toggle does not change and does not receive focus."
-    note="<code>pressed</code> is only the initial value. After Alpine starts, the component manages the state itself and reports changes through the event.">
+  id="pressed-and-disabled-states"
+  :title="$c['examples']['pressed-and-disabled-states']['title']"
+  :description="$c['examples']['pressed-and-disabled-states']['description'] ?? null"
+  :note="$c['examples']['pressed-and-disabled-states']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap items-center gap-2">
         <x-ui::toggle pressed>Pressed initially</x-ui::toggle>
@@ -64,9 +70,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Reaction on change"
-    description="Listen to the ui-toggle-change event to keep your own state in sync, show a counter or send a request. The event detail contains the pressed boolean."
-    note="The event bubbles from the toggle. Use <code>x-on:ui-toggle-change=&quot;...&quot;</code> on any wrapper element.">
+  id="reaction-on-change"
+  :title="$c['examples']['reaction-on-change']['title']"
+  :description="$c['examples']['reaction-on-change']['description'] ?? null"
+  :note="$c['examples']['reaction-on-change']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap items-center gap-3" x-data="{ active: false, changes: 0 }" x-on:ui-toggle-change="active = $event.detail.pressed; changes++">
         <x-ui::toggle variant="outline" :pressed="false" aria-label="Show notifications">
@@ -90,9 +98,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Toolbar composition"
-    description="Place several toggles in an accessible toolbar. Each toggle keeps its own pressed state and the toolbar groups them for screen readers."
-    note="Set <code>role=&quot;toolbar&quot;</code> and <code>aria-label</code> on the wrapper. Icon-only toggles need their own <code>aria-label</code>.">
+  id="toolbar-composition"
+  :title="$c['examples']['toolbar-composition']['title']"
+  :description="$c['examples']['toolbar-composition']['description'] ?? null"
+  :note="$c['examples']['toolbar-composition']['note'] ?? null"
+>
     <x-slot:preview>
       <div role="toolbar" aria-label="Text formatting" class="flex w-fit items-center gap-1 rounded-lg border border-border p-1">
         <x-ui::toggle size="sm" variant="outline" pressed aria-label="Bold"><x-ui::icon name="bold" /></x-ui::toggle>
@@ -118,9 +128,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Custom classes and form values"
-    description="Pass any classes to change the look. Toggle renders a button with type=&quot;button&quot;, so it does not submit a form. To submit its state, mirror it into a hidden input."
-    note="Bind a hidden input with <code>x-bind:value</code> and listen to the event. This keeps the form slim and the toggle accessible.">
+  id="custom-classes-and-form-values"
+  :title="$c['examples']['custom-classes-and-form-values']['title']"
+  :description="$c['examples']['custom-classes-and-form-values']['description'] ?? null"
+  :note="$c['examples']['custom-classes-and-form-values']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap items-center gap-4">
         <x-ui::toggle class="rounded-full px-4 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">Custom pill</x-ui::toggle>
@@ -145,21 +157,20 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::toggle',
-    'description' => 'renders a button with aria-pressed and data-state managed by Alpine.',
-    'props' => [
-      ['variant', 'string', 'default', 'Visual variant: default or outline.'],
-      ['size', 'string', 'default', 'Size: sm, default or lg.'],
-      ['pressed', 'bool', 'false', 'Initial pressed state. After init, the state is managed by Alpine.'],
-      ['disabled', 'bool', 'false', 'Disables the button.'],
-      ['type', 'string', 'button', 'Native button type.'],
-    ],
-    'events' => [
-      ['ui-toggle-change', '{ pressed: boolean }', 'Dispatched on every state change. Bubbles.'],
-    ],
-    'slots' => [
-      ['default', 'Label, icon or both.'],
-    ],
-    'notes' => 'Other attributes (<code>class</code>, <code>aria-label</code>, <code>data-*</code>, <code>x-on:*</code>) are passed to the button. <code>aria-pressed</code> and <code>data-state</code> (<code>on</code> / <code>off</code>) update automatically. There is no <code>asChild</code>.',
-  ])
+  'demo' => 'toggle',
+  'title' => 'x-ui::toggle',
+  'props' => [
+    ['variant', 'string', 'default'],
+    ['size', 'string', 'default'],
+    ['pressed', 'bool', 'false'],
+    ['disabled', 'bool', 'false'],
+    ['type', 'string', 'button'],
+  ],
+  'events' => [
+    ['ui-toggle-change', '{ pressed: boolean }'],
+  ],
+  'slots' => [
+    ['default'],
+  ],
+])
 </div>

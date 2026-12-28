@@ -1,0 +1,264 @@
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru_RU\n"
+"Language-Team: Russian <ru@li.org>\n"
+"Last-Translator: Weblegko <dev@weblegko.ru>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-27T21:14:14+00:00\n"
+"POT-Creation-Date: 2026-12-28T00:13:25+03:00\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Project-Id-Version: Sage Starter Theme 11.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sage\n"
+"X-Domain: sage\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "Sage Starter Theme"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css:3
+msgid "https://roots.io/sage/"
+msgstr ""
+
+#. Description of the theme
+#: style.css:4
+msgid "Sage is a WordPress starter theme."
+msgstr ""
+
+#. Author of the theme
+#: style.css:6
+msgid "Roots"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css:7
+msgid "https://roots.io/"
+msgstr ""
+
+#: app/filters.php:15
+msgid "Continued"
+msgstr "Продолжение"
+
+#: app/setup.php:109
+msgid "Primary Navigation"
+msgstr "Основная навигация"
+
+#: app/setup.php:177
+msgid "Primary"
+msgstr "Основная"
+
+#: app/setup.php:182
+msgid "Footer"
+msgstr "Подвал"
+
+#. translators: %1$s is replaced with the number of comments and %2$s with the post title
+#: app/View/Composers/Comments.php:25
+#, php-format
+msgctxt "comments title"
+msgid "%1$s response to &ldquo;%2$s&rdquo;"
+msgid_plural "%1$s responses to &ldquo;%2$s&rdquo;"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: app/View/Composers/Comments.php:26
+msgctxt "comments title"
+msgid "One"
+msgstr ""
+
+#: app/View/Composers/Comments.php:57
+msgid "&larr; Older comments"
+msgstr ""
+
+#: app/View/Composers/Comments.php:71
+msgid "Newer comments &rarr;"
+msgstr ""
+
+#: app/View/Composers/Post.php:34
+msgid "Latest Posts"
+msgstr ""
+
+#. translators: %s is replaced with the search query
+#: app/View/Composers/Post.php:44
+#, php-format
+msgid "Search Results for %s"
+msgstr ""
+
+#: app/View/Composers/Post.php:50
+msgid "Not Found"
+msgstr ""
+
+#: app/View/Composers/Post.php:63
+msgid "Pages:"
+msgstr ""
+
+#: functions.php:18
+msgid "Error locating autoloader. Please run <code>composer install</code>."
+msgstr ""
+
+#. translators: %s is replaced with the relative file path
+#: functions.php:58
+#, php-format
+msgid "Error locating <code>%s</code> for inclusion."
+msgstr ""
+
+#. Template Name of the theme
+#: resources/views/template-custom.blade.php:2
+msgid "Custom Template"
+msgstr ""
+
+#: resources/views/404.blade.php:8
+msgid "Sorry, but the page you are trying to view does not exist."
+msgstr ""
+
+#: resources/views/forms/search.blade.php:4
+msgctxt "label"
+msgid "Search for:"
+msgstr ""
+
+#: resources/views/forms/search.blade.php:10
+msgctxt "placeholder"
+msgid "Search &hellip;"
+msgstr ""
+
+#: resources/views/forms/search.blade.php:16
+msgctxt "submit button"
+msgid "Search"
+msgstr ""
+
+#: resources/views/index.blade.php:8
+#: resources/views/search.blade.php:8
+msgid "Sorry, no results were found."
+msgstr ""
+
+#: resources/views/partials/comments.blade.php:37
+msgid "Comments are closed."
+msgstr ""
+
+#: resources/views/partials/entry-meta.blade.php:7
+msgid "By"
+msgstr ""
+
+#: resources/views/playground/partials/api.blade.php
+msgid "API Reference"
+msgstr "Справочник API"
+
+#: resources/views/layouts/app.blade.php
+msgid "Back to top"
+msgstr "Наверх"
+
+#: resources/views/playground/components.blade.php
+msgid "Catalog"
+msgstr "Каталог"
+
+#: resources/views/components/playground/example.blade.php
+#: resources/views/components/playground/doc-code.blade.php
+msgid "Code"
+msgstr "Код"
+
+#: resources/views/playground/components.blade.php
+msgid "Components"
+msgstr "Компоненты"
+
+#: resources/views/components/playground/example.blade.php
+#: resources/views/components/playground/doc-code.blade.php
+msgid "Copied"
+msgstr "Скопировано"
+
+#: resources/views/components/playground/example.blade.php
+#: resources/views/components/playground/doc-code.blade.php
+msgid "Copy"
+msgstr "Копировать"
+
+#: resources/views/components/playground/example.blade.php
+msgid "Copy Blade code of this example"
+msgstr "Копировать Blade-код этого примера"
+
+#: resources/views/components/playground/doc-code.blade.php
+msgid "Copy code"
+msgstr "Копировать код"
+
+#: resources/views/playground/partials/api.blade.php
+msgid "Default"
+msgstr "По умолчанию"
+
+#: resources/views/playground/partials/api.blade.php
+msgid "Description"
+msgstr "Описание"
+
+#: resources/views/playground/partials/api.blade.php
+msgid "Detail"
+msgstr "Подробности"
+
+#: resources/views/components/playground/docs-page.blade.php
+#: resources/views/playground/docs.blade.php
+msgid "Documentation"
+msgstr "Документация"
+
+#: resources/views/components/playground/docs-page.blade.php
+msgid "Documentation pages"
+msgstr "Страницы документации"
+
+#: resources/views/playground/partials/api.blade.php
+msgid "Event"
+msgstr "Событие"
+
+#: resources/views/playground/partials/api.blade.php
+msgid "Events"
+msgstr "События"
+
+#: resources/views/playground/components.blade.php
+msgid "Every component has a page with examples, Preview and Code tabs, and an API Reference. Open a component to see its props, slots, events and accessibility notes."
+msgstr "Каждый компонент имеет страницу с примерами, вкладками Preview и Code, а также справочником API. Откройте компонент, чтобы увидеть его свойства, слоты, события и замечания по доступности."
+
+#: resources/views/components/playground/language-switcher.blade.php
+msgid "Language"
+msgstr "Язык"
+
+#: resources/views/partials/entry-meta.blade.php
+msgid "Name"
+msgstr "Имя"
+
+#: resources/views/components/playground/docs-page.blade.php
+msgid "Next"
+msgstr "Далее"
+
+#: resources/views/components/playground/example.blade.php
+msgid "Preview"
+msgstr "Предпросмотр"
+
+#: resources/views/components/playground/docs-page.blade.php
+msgid "Previous"
+msgstr "Назад"
+
+#: resources/views/playground/partials/api.blade.php
+msgid "Props and attributes"
+msgstr "Свойства и атрибуты"
+
+#: resources/views/playground/index.blade.php
+msgid "Read the guides in order, or open a specific topic from the list. The component catalog is available at"
+msgstr "Прочитайте руководства по порядку или откройте нужную тему из списка. Каталог компонентов доступен по адресу"
+
+#: resources/views/playground/partials/api.blade.php
+msgid "Slot"
+msgstr "Слот"
+
+#: resources/views/playground/partials/api.blade.php
+msgid "Slots"
+msgstr "Слоты"
+
+#: resources/views/layouts/app.blade.php
+msgid "Toggle dark mode"
+msgstr "Переключить тёмную тему"
+
+#: resources/views/playground/partials/api.blade.php
+msgid "Type"
+msgstr "Тип"
+
+#: resources/views/layouts/app.blade.php
+msgid "Weblegko UI Playground"
+msgstr "Площадка Weblegko UI"

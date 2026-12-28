@@ -1,12 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('button')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Button triggers an action or a navigation. Use it for the main action of a block, for form submission and for links that must look like actions.
-    The component renders a native <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">&lt;button&gt;</code> by default, or an <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">&lt;a&gt;</code> when you set <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">href</code>.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Variants"
-    description="Six visual variants for different levels of emphasis. Use one primary action per block and outline or ghost for secondary actions.">
+  id="variants"
+  :title="$c['examples']['variants']['title']"
+  :description="$c['examples']['variants']['description'] ?? null"
+  :note="$c['examples']['variants']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap items-center gap-2">
         <x-ui::button>Default</x-ui::button>
@@ -30,9 +33,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Sizes"
-    description="Eight sizes from extra small to large icon-only buttons. Icon sizes keep a square shape and need an aria-label."
-    note="<code>xs</code>, <code>icon-xs</code> and <code>icon-sm</code> align with compact toolbars and cards. Use <code>icon</code> for standard toolbars and <code>icon-lg</code> for touch targets.">
+  id="sizes"
+  :title="$c['examples']['sizes']['title']"
+  :description="$c['examples']['sizes']['description'] ?? null"
+  :note="$c['examples']['sizes']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap items-center gap-2">
         <x-ui::button size="xs">Extra small</x-ui::button>
@@ -60,9 +65,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="With icons"
-    description="Icons can go before or after the label, or replace the label for icon-only buttons. Use data-icon to let the button adjust its padding."
-    note="Always add <code>aria-label</code> to icon-only buttons. Do not add <code>size-*</code> classes to icons inside the default size: the button sizes them to <code>1rem</code> automatically.">
+  id="with-icons"
+  :title="$c['examples']['with-icons']['title']"
+  :description="$c['examples']['with-icons']['description'] ?? null"
+  :note="$c['examples']['with-icons']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap items-center gap-2">
         <x-ui::button><x-ui::icon name="plus" data-icon="inline-start" /> New project</x-ui::button>
@@ -84,9 +91,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="States"
-    description="Disabled, loading and invalid states. A loading button shows a Spinner, keeps its width and blocks repeated clicks."
-    note="The component has no built-in <code>loading</code> prop. Compose it from a disabled button and <code>&lt;x-ui::spinner /&gt;</code>. For server validation errors, set <code>aria-invalid=&quot;true&quot;</code> — the button gets the destructive ring.">
+  id="states"
+  :title="$c['examples']['states']['title']"
+  :description="$c['examples']['states']['description'] ?? null"
+  :note="$c['examples']['states']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap items-center gap-2">
         <x-ui::button disabled>Disabled</x-ui::button>
@@ -106,9 +115,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Interactive loading example"
-    description="Click the button to start a fake saving request. It switches to the loading state for one second, then returns to normal."
-    note="Blade renders only the initial state. The behavior comes from Alpine <code>x-data</code> and <code>x-bind</code> attributes that you pass to the component; they land on the root element.">
+  id="interactive-loading-example"
+  :title="$c['examples']['interactive-loading-example']['title']"
+  :description="$c['examples']['interactive-loading-example']['description'] ?? null"
+  :note="$c['examples']['interactive-loading-example']['note'] ?? null"
+>
     <x-slot:preview>
       <div x-data="{ loading: false }">
         <x-ui::button x-on:click="if (!loading) { loading = true; setTimeout(() => loading = false, 1000) }" x-bind:disabled="loading" x-bind:aria-busy="loading ? 'true' : 'false'">
@@ -130,9 +141,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Link button"
-    description="Set href or as=&quot;a&quot; to render an anchor with button styles. Use it for navigation, not for actions."
-    note="Weblegko UI has no <code>asChild</code>. The same result is achieved with <code>href</code> or <code>as=&quot;a&quot;</code>. For a disabled link use <code>aria-disabled=&quot;true&quot;</code> and <code>tabindex=&quot;-1&quot;</code>.">
+  id="link-button"
+  :title="$c['examples']['link-button']['title']"
+  :description="$c['examples']['link-button']['description'] ?? null"
+  :note="$c['examples']['link-button']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap items-center gap-2">
         <x-ui::button href="#example" variant="outline">Read the guide</x-ui::button>
@@ -152,9 +165,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="In forms and custom classes"
-    description="Buttons accept native form attributes and any Tailwind classes. A custom class is merged with the base styles."
-    note="<code>type=&quot;submit&quot;</code> submits the nearest form. The default type is <code>button</code>, so a button inside a form does not submit it by accident.">
+  id="in-forms-and-custom-classes"
+  :title="$c['examples']['in-forms-and-custom-classes']['title']"
+  :description="$c['examples']['in-forms-and-custom-classes']['description'] ?? null"
+  :note="$c['examples']['in-forms-and-custom-classes']['note'] ?? null"
+>
     <x-slot:preview>
       <form class="grid max-w-md gap-4" x-data="{ submitted: false }" x-on:submit.prevent="submitted = true">
         <div class="grid gap-2">
@@ -188,8 +203,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Button group composition"
-    description="Group related buttons into a single control row. Button Group removes double borders and inner rounding for you.">
+  id="button-group-composition"
+  :title="$c['examples']['button-group-composition']['title']"
+  :description="$c['examples']['button-group-composition']['description'] ?? null"
+  :note="$c['examples']['button-group-composition']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap items-start gap-4">
         <x-ui::button-group>
@@ -229,18 +247,17 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::button',
-    'description' => 'renders a button or an anchor with button styles.',
-    'props' => [
-      ['variant', 'string', 'default', 'Visual style: default, outline, secondary, ghost, destructive, link.'],
-      ['size', 'string', 'default', 'Size: default, xs, sm, lg, icon, icon-xs, icon-sm, icon-lg.'],
-      ['type', 'string', 'button', 'Native button type: button, submit or reset. Used only when the root is a button.'],
-      ['href', 'string|null', 'null', 'Sets the link target and renders an anchor element.'],
-      ['as', 'string|null', 'null', 'Force the root element: a renders an anchor, any other value renders a button.'],
-    ],
-    'slots' => [
-      ['default', 'Button label and content. Icons, Spinner and text are allowed.'],
-    ],
-    'notes' => 'All other attributes (class, disabled, aria-*, data-*, Alpine x-* and form attributes) are passed to the root element. Use <code>data-icon="inline-start"</code> or <code>data-icon="inline-end"</code> on an icon to get compact padding. There is no <code>asChild</code>: use <code>href</code> or <code>as="a"</code> for links.',
-  ])
+  'demo' => 'button',
+  'title' => 'x-ui::button',
+  'props' => [
+    ['variant', 'string', 'default'],
+    ['size', 'string', 'default'],
+    ['type', 'string', 'button'],
+    ['href', 'string|null', 'null'],
+    ['as', 'string|null', 'null'],
+  ],
+  'slots' => [
+    ['default'],
+  ],
+])
 </div>

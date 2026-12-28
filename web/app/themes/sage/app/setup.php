@@ -9,6 +9,15 @@ namespace App;
 use Illuminate\Support\Facades\Vite;
 
 /**
+ * Подключить переводы темы из каталога languages.
+ *
+ * WordPress загружает файл текущей локали при первом обращении к text domain.
+ */
+add_action('after_setup_theme', function () {
+    load_theme_textdomain('sage', get_template_directory() . '/languages');
+}, 5);
+
+/**
  * Inject styles into the block editor.
  *
  * @return array

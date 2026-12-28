@@ -1,12 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('input-group')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Input Group wraps an input or textarea with add-ons: icons, text prefixes and suffixes, keyboard hints and buttons. Add-ons align to the start or end of the row, or to the top and bottom of a block.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Leading icon"
-    description="Place an Input Group Addon with an icon before the input. The addon is aligned to the start and has no pointer events on the icon, so clicks focus the input."
-    note="Clicking a text addon or empty addon space focuses the control automatically. Buttons and links inside the addon keep their own click behavior.">
+  id="leading-icon"
+  :title="$c['examples']['leading-icon']['title']"
+  :description="$c['examples']['leading-icon']['description'] ?? null"
+  :note="$c['examples']['leading-icon']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::input-group class="max-w-sm">
         <x-ui::input-group-addon>
@@ -28,9 +31,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Text prefix and suffix"
-    description="Use Input Group Text for a protocol prefix, a domain suffix or a unit. The text stays muted and does not shrink."
-    >
+  id="text-prefix-and-suffix"
+  :title="$c['examples']['text-prefix-and-suffix']['title']"
+  :description="$c['examples']['text-prefix-and-suffix']['description'] ?? null"
+  :note="$c['examples']['text-prefix-and-suffix']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-3">
         <x-ui::input-group>
@@ -80,9 +85,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Keyboard shortcut hint"
-    description="Show a shortcut hint on the right side of a search field. Kbd inside the addon gets compact spacing automatically."
-    >
+  id="keyboard-shortcut-hint"
+  :title="$c['examples']['keyboard-shortcut-hint']['title']"
+  :description="$c['examples']['keyboard-shortcut-hint']['description'] ?? null"
+  :note="$c['examples']['keyboard-shortcut-hint']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::input-group class="max-w-sm">
         <x-ui::input-group-addon>
@@ -112,9 +119,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Inline button"
-    description="Use Input Group Button inside the end addon for actions such as send, clear or voice input. It is a small ghost button by default; give icon-only buttons an aria-label."
-    note="Input Group Button extends Button, so it also accepts <code>variant</code>, <code>size</code>, <code>type</code> and <code>href</code>.">
+  id="inline-button"
+  :title="$c['examples']['inline-button']['title']"
+  :description="$c['examples']['inline-button']['description'] ?? null"
+  :note="$c['examples']['inline-button']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-3">
         <x-ui::input-group>
@@ -142,9 +151,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Textarea with live counter"
-    description="For multi-line content use Input Group Textarea and a block-end addon. The addon sits under the textarea and can hold a counter and a send button."
-    note="Clicking the block-end addon text focuses the textarea. The counter updates with <code>x-model</code>.">
+  id="textarea-with-live-counter"
+  :title="$c['examples']['textarea-with-live-counter']['title']"
+  :description="$c['examples']['textarea-with-live-counter']['description'] ?? null"
+  :note="$c['examples']['textarea-with-live-counter']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="max-w-sm" x-data="{ text: '' }">
         <x-ui::input-group>
@@ -176,9 +187,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Block-start addon"
-    description="Use align=&quot;block-start&quot; to place a label or a hint above the input inside the same border. This is useful for inline cards and command inputs."
-    >
+  id="block-start-addon"
+  :title="$c['examples']['block-start-addon']['title']"
+  :description="$c['examples']['block-start-addon']['description'] ?? null"
+  :note="$c['examples']['block-start-addon']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::input-group class="max-w-sm">
         <x-ui::input-group-addon align="block-start">
@@ -200,9 +213,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Invalid and disabled"
-    description="Put aria-invalid=&quot;true&quot; on the control and the whole group shows the destructive ring. The disabled input dims its addons as well."
-    >
+  id="invalid-and-disabled"
+  :title="$c['examples']['invalid-and-disabled']['title']"
+  :description="$c['examples']['invalid-and-disabled']['description'] ?? null"
+  :note="$c['examples']['invalid-and-disabled']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-3">
         <x-ui::input-group>
@@ -239,23 +254,14 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::input-group',
-    'description' => 'renders a bordered group that contains one input or textarea and its addons.',
-    'props' => [
-      ['class', 'string', '—', 'Merged with the base classes. Width is controlled by classes such as w-full or max-w-sm.'],
-      ['other attributes', 'attributes', '—', 'Passed to the root div (role="group").'],
-    ],
-    'slots' => [
-      ['default', 'Input Group Input or Textarea plus Input Group Addon elements.'],
-    ],
-    'notes' => '<p class="font-medium text-foreground">Subcomponents</p>
-      <ul class="mt-2 list-disc space-y-1 pl-5">
-        <li><code>x-ui::input-group-input</code> — input control; prop <code>type</code> (default <code>text</code>).</li>
-        <li><code>x-ui::input-group-textarea</code> — textarea control.</li>
-        <li><code>x-ui::input-group-addon</code> — wrapper for icons, text or buttons; prop <code>align</code>: <code>inline-start</code> (default), <code>inline-end</code>, <code>block-start</code>, <code>block-end</code>. A click on non-interactive content focuses the control.</li>
-        <li><code>x-ui::input-group-text</code> — muted prefix, suffix, label or counter.</li>
-        <li><code>x-ui::input-group-button</code> — extends Button with defaults <code>variant=&quot;ghost&quot;</code> and <code>size=&quot;xs&quot;</code>; also supports <code>href</code> and <code>as=&quot;a&quot;</code>.</li>
-      </ul>
-      <p class="mt-2">Alpine data <code>uiInputGroupAddon</code> handles the addon click focus. There are no custom events. The group height is driven by the control (<code>h-8</code>), and textarea groups grow with content.</p>',
-  ])
+  'demo' => 'input-group',
+  'title' => 'x-ui::input-group',
+  'props' => [
+    ['class', 'string', '—'],
+    ['other attributes', 'attributes', '—'],
+  ],
+  'slots' => [
+    ['default'],
+  ],
+])
 </div>

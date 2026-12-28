@@ -1,12 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('radio-group')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Radio Group is a set of native radio inputs that share one name and value. Only one option can be selected, arrow keys move the selection, and the group sends <code>ui-radio-group-change</code> when the value changes. Use <code>orientation</code> to switch between vertical and horizontal layout.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Basic group"
-    description="Set name and an initial value on the group. Each Radio Group Item has a value and an optional id; connect labels with for. Only one radio in the group is checked at a time."
-    >
+  id="basic-group"
+  :title="$c['examples']['basic-group']['title']"
+  :description="$c['examples']['basic-group']['description'] ?? null"
+  :note="$c['examples']['basic-group']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::radio-group name="demo-radio-density" value="comfortable" class="max-w-sm">
         <div class="flex items-center gap-2">
@@ -44,9 +47,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="States"
-    description="Checked, unchecked, disabled unchecked and disabled checked. The selected circle uses the primary color in light and dark themes, and the inner dot uses the primary foreground color. Tab focus shows the ring."
-    >
+  id="states"
+  :title="$c['examples']['states']['title']"
+  :description="$c['examples']['states']['description'] ?? null"
+  :note="$c['examples']['states']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid gap-5">
         <div class="grid gap-2">
@@ -120,9 +125,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Horizontal and vertical orientation"
-    description="Set orientation to horizontal to get a flex row with wrapping, or leave the default vertical layout (grid). The root gets data-orientation and aria-orientation. For more columns, add grid-cols-* classes to the vertical group."
-    >
+  id="horizontal-and-vertical-orientation"
+  :title="$c['examples']['horizontal-and-vertical-orientation']['title']"
+  :description="$c['examples']['horizontal-and-vertical-orientation']['description'] ?? null"
+  :note="$c['examples']['horizontal-and-vertical-orientation']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid gap-6">
         <x-ui::radio-group name="demo-radio-layout-row" value="card" orientation="horizontal" class="max-w-lg">
@@ -200,9 +207,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Disabled items"
-    description="Set disabled on one item to block it, or disable the whole group with a fieldset and native disabled attributes. Disabled options are skipped by the arrow keys."
-    >
+  id="disabled-items"
+  :title="$c['examples']['disabled-items']['title']"
+  :description="$c['examples']['disabled-items']['description'] ?? null"
+  :note="$c['examples']['disabled-items']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::radio-group name="demo-radio-plan" value="starter" class="max-w-sm">
         <div class="flex items-center gap-2">
@@ -248,9 +257,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="With Field Set and descriptions"
-    description="Compose Radio Group with Field Set, Field Legend and horizontal Field rows to add a title and a description to each option. This is the recommended layout for settings pages."
-    >
+  id="with-field-set-and-descriptions"
+  :title="$c['examples']['with-field-set-and-descriptions']['title']"
+  :description="$c['examples']['with-field-set-and-descriptions']['description'] ?? null"
+  :note="$c['examples']['with-field-set-and-descriptions']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::field-set class="max-w-md">
         <x-ui::field-legend variant="label">Workspace visibility</x-ui::field-legend>
@@ -302,9 +313,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Reaction on change"
-    description="Listen to ui-radio-group-change to show the current value or load related fields. The event detail contains the selected value string."
-    >
+  id="reaction-on-change"
+  :title="$c['examples']['reaction-on-change']['title']"
+  :description="$c['examples']['reaction-on-change']['description'] ?? null"
+  :note="$c['examples']['reaction-on-change']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-3" x-data="{ shipping: 'standard', changes: 0 }" x-on:ui-radio-group-change="shipping = $event.detail.value; changes++">
         <x-ui::radio-group name="demo-radio-shipping" value="standard">
@@ -346,9 +359,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Keyboard navigation"
-    description="Native radio inputs handle the keyboard for you: Tab enters the group, Arrow keys move the selection to the previous or next enabled option, and Space selects the focused option. In a horizontal group use Arrow Left/Right; in a vertical group use Arrow Up/Down. Disabled options are skipped."
-    >
+  id="keyboard-navigation"
+  :title="$c['examples']['keyboard-navigation']['title']"
+  :description="$c['examples']['keyboard-navigation']['description'] ?? null"
+  :note="$c['examples']['keyboard-navigation']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::radio-group name="demo-radio-keys" value="b" class="max-w-sm">
         <div class="flex items-center gap-2">
@@ -394,9 +409,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Form submission"
-    description="Each option is a native radio input with a shared name, so the checked value is included in FormData without a hidden input. The form below shows the submitted value."
-    >
+  id="form-submission"
+  :title="$c['examples']['form-submission']['title']"
+  :description="$c['examples']['form-submission']['description'] ?? null"
+  :note="$c['examples']['form-submission']['note'] ?? null"
+>
     <x-slot:preview>
       <form class="grid max-w-sm gap-4" x-data="{ result: 'Not submitted yet.' }" x-on:submit.prevent="result = 'plan: ' + (new FormData($event.target).get('plan') || 'none')">
         <x-ui::radio-group name="plan" value="pro">
@@ -442,26 +459,19 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::radio-group',
-    'description' => 'renders a role="radiogroup" container with a shared Alpine value and native radio inputs.',
-    'props' => [
-      ['name', 'string|null', 'null', 'Shared name attribute of the native radio inputs.'],
-      ['value', 'string|null', 'null', 'Initial selected value.'],
-      ['orientation', 'string', 'vertical', 'Layout direction: vertical (grid) or horizontal (flex row). Sets data-orientation and aria-orientation.'],
-      ['class', 'string', '—', 'Merged with the base classes: grid w-full gap-2 for vertical, flex w-full flex-row flex-wrap items-center gap-2 for horizontal. Add grid-cols-* classes for a multi-column vertical group.'],
-    ],
-    'events' => [
-      ['ui-radio-group-change', '{ value: string }', 'Dispatched when the selected value changes (click, label, keyboard or x-model update). Bubbles.'],
-    ],
-    'slots' => [
-      ['default', 'Radio Group Item elements, usually wrapped in a flex row with a Label.'],
-    ],
-    'notes' => '<p class="font-medium text-foreground">Subcomponent: x-ui::radio-group-item</p>
-      <ul class="mt-2 list-disc list-inside space-y-1">
-        <li><code>value</code> (string, required) — value sent when this option is selected.</li>
-        <li><code>id</code> (string, optional) — id of the native input for <code>label for</code>.</li>
-        <li><code>disabled</code> (bool) — blocks this option and skips it in keyboard navigation.</li>
-      </ul>
-      <p class="mt-2">Each item renders a hidden native radio input with <code>x-model="value"</code>, so native keyboard behavior, single selection per name and form submission work. Checked circles use <code>primary</code> as background and <code>primary-foreground</code> as the inner dot in both light and dark themes. <code>class</code> is applied to the visual circle; other attributes go to the input. There is no separate description prop: use <code>Field</code> with <code>FieldContent</code> for descriptions. The group is uncontrolled: set the initial <code>value</code> and listen to <code>ui-radio-group-change</code> for updates.</p>',
-  ])
+  'demo' => 'radio-group',
+  'title' => 'x-ui::radio-group',
+  'props' => [
+    ['name', 'string|null', 'null'],
+    ['value', 'string|null', 'null'],
+    ['orientation', 'string', 'vertical'],
+    ['class', 'string', '—'],
+  ],
+  'events' => [
+    ['ui-radio-group-change', '{ value: string }'],
+  ],
+  'slots' => [
+    ['default'],
+  ],
+])
 </div>

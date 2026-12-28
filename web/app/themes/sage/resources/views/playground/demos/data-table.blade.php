@@ -1,32 +1,27 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('data-table')
+@endphp
 <div class="space-y-10">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Data Table is not a separate component. It is a pattern built from Table and Alpine.js. Use it when users need to search, sort and paginate a set of rows in the browser. Table provides the markup and styling; Alpine holds the rows and derives the visible subset. For server-rendered data, render rows directly in Table Body and use links or forms for pagination.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">What is Data Table</h2>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h21'] !!}</h2>
     <div class="max-w-3xl space-y-3 text-sm leading-relaxed text-muted-foreground">
-      <p>
-        Data Table is an interface for working with a collection of records. It shows rows in a table and adds three tools on top: search, sorting and pagination. The user can find a record, order the list by a column and move through large result sets without reloading the page.
-      </p>
-      <p>
-        Use Data Table when the dataset is small enough to load once and the user benefits from quick client-side exploration: invoices, users, orders, projects or audit logs with up to a few hundred rows. When the dataset is large or changes often, sort and paginate on the server and render the rows directly.
-      </p>
-      <p>
-        Data Table differs from a plain Table. Table is a styled HTML table and has no JavaScript. Data Table keeps the rows in memory, derives a filtered and sorted list, and renders only the current page. The visible rows are a view of the data, not the full dataset.
-      </p>
+      <p>{!! $c['prose']['p2'] !!}</p>
+      <p>{!! $c['prose']['p3'] !!}</p>
+      <p>{!! $c['prose']['p4'] !!}</p>
     </div>
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">A. Basic Data Table</h2>
-    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      The smallest Data Table is a plain Table with realistic rows. No JavaScript is needed when the data is static. This example shows the column structure and value types that later examples build on.
-    </p>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h22'] !!}</h2>
+    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p5'] !!}</p>
     <x-playground.example
-      title="Static invoice table"
-      description="Render rows directly in Table Body. This is the base structure for every Data Table pattern."
-      note="Use Table for structure and Badge for status values. Amounts use tabular-nums for aligned digits.">
+  id="static-invoice-table"
+  :title="$c['examples']['static-invoice-table']['title']"
+  :description="$c['examples']['static-invoice-table']['description'] ?? null"
+  :note="$c['examples']['static-invoice-table']['note'] ?? null"
+>
       <x-slot:preview>
         <div class="rounded-xl border border-border">
           <x-ui::table>
@@ -109,14 +104,14 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">B. Searchable Data Table</h2>
-    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Search filters the in-memory rows by checking whether any field contains the query. The page resets to 1 on every search so the user never lands on an empty page.
-    </p>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h23'] !!}</h2>
+    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p6'] !!}</p>
     <x-playground.example
-      title="Search across all fields"
-      description="The input calls search() with the field value. filtered returns only rows whose joined field values contain the query."
-      note="Search is case-insensitive and covers every field in the row object. There is no per-column filter in this pattern.">
+  id="search-across-all-fields"
+  :title="$c['examples']['search-across-all-fields']['title']"
+  :description="$c['examples']['search-across-all-fields']['description'] ?? null"
+  :note="$c['examples']['search-across-all-fields']['note'] ?? null"
+>
       <x-slot:preview>
 @php
   $invoices = [
@@ -217,14 +212,14 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">C. Sortable Data Table</h2>
-    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Clicking a header sorts by that column. Clicking again reverses the direction. Numbers sort numerically; other values sort as text. ISO date strings such as 2024-01-12 sort correctly because their text order matches their date order.
-    </p>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h24'] !!}</h2>
+    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p7'] !!}</p>
     <x-playground.example
-      title="Sort by column"
-      description="Each header button calls sort(key). The current column and direction are tracked in sortKey and sortDir; the icon and aria-sort reflect them."
-      note="Only one column is sorted at a time. Multi-column sorting is not part of this pattern.">
+  id="sort-by-column"
+  :title="$c['examples']['sort-by-column']['title']"
+  :description="$c['examples']['sort-by-column']['description'] ?? null"
+  :note="$c['examples']['sort-by-column']['note'] ?? null"
+>
       <x-slot:preview>
 @php
   $invoices = [
@@ -389,14 +384,14 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">D. Paginated Data Table</h2>
-    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Pagination shows a fixed number of rows per page. Previous and Next move between pages and are disabled at the boundaries. The page indicator shows the current page and the total.
-    </p>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h25'] !!}</h2>
+    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p8'] !!}</p>
     <x-playground.example
-      title="Page through rows"
-      description="page and perPage define the visible slice. pages is derived from the filtered row count."
-      note="When the dataset changes, clamp page to the new last page to avoid an empty view.">
+  id="page-through-rows"
+  :title="$c['examples']['page-through-rows']['title']"
+  :description="$c['examples']['page-through-rows']['description'] ?? null"
+  :note="$c['examples']['page-through-rows']['note'] ?? null"
+>
       <x-slot:preview>
 @php
   $invoices = [
@@ -501,14 +496,14 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">E. Combined Data Table</h2>
-    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      The full pattern combines search, sorting and pagination. Search changes the result set, sorting orders the filtered rows, and pagination shows one page of that result. Changing search or sort resets the page to 1.
-    </p>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h26'] !!}</h2>
+    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p9'] !!}</p>
     <x-playground.example
-      title="Search, sort and paginate"
-      description="rows holds all records. filtered applies the query and sort. paged slices filtered by page and perPage. sort() and search() reset page."
-      note="This is the pattern to copy. Keep all rows in memory only for small datasets.">
+  id="search-sort-and-paginate"
+  :title="$c['examples']['search-sort-and-paginate']['title']"
+  :description="$c['examples']['search-sort-and-paginate']['description'] ?? null"
+  :note="$c['examples']['search-sort-and-paginate']['note'] ?? null"
+>
       <x-slot:preview>
 @php
   $invoices = [
@@ -757,14 +752,14 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">F. Custom Columns</h2>
-    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Data Table columns are defined by the markup, not by a configuration object. Add a Table Head and a matching cell in the row template for each field. Use Badge for statuses and Button for actions.
-    </p>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h27'] !!}</h2>
+    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p10'] !!}</p>
     <x-playground.example
-      title="Mixed column types"
-      description="Text, number, date, status, email and actions in one table. The row template maps each field to the right presentation."
-      note="There is no render function API. Presentation lives in the Blade template, which is the flexible part of this pattern.">
+  id="mixed-column-types"
+  :title="$c['examples']['mixed-column-types']['title']"
+  :description="$c['examples']['mixed-column-types']['description'] ?? null"
+  :note="$c['examples']['mixed-column-types']['note'] ?? null"
+>
       <x-slot:preview>
 @php
   $users = [
@@ -945,14 +940,14 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">G. Empty State</h2>
-    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      An empty table needs a clear message. The same message covers a dataset with no rows and a search with no matches. A reset button returns the user to the full list.
-    </p>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h28'] !!}</h2>
+    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p11'] !!}</p>
     <x-playground.example
-      title="No data and no matches"
-      description="rows starts empty for the first table. The second table has rows but the initial query does not match any of them, so the empty message shows immediately."
-      note="Keep the empty message inside the table container or directly below it so the layout stays stable.">
+  id="no-data-and-no-matches"
+  :title="$c['examples']['no-data-and-no-matches']['title']"
+  :description="$c['examples']['no-data-and-no-matches']['description'] ?? null"
+  :note="$c['examples']['no-data-and-no-matches']['note'] ?? null"
+>
       <x-slot:preview>
 <div class="grid gap-6 lg:grid-cols-2">
   <div class="space-y-3">
@@ -1067,14 +1062,14 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">H. Large Dataset</h2>
-    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      A larger in-memory dataset shows why pagination and sorting matter. The table below generates 60 user rows and keeps the same pattern as example E.
-    </p>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h29'] !!}</h2>
+    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p12'] !!}</p>
     <x-playground.example
-      title="Generated users"
-      description="The PHP loop builds 60 rows. Alpine filters, sorts and paginates them without a server round trip."
-      note="For more than a few hundred rows, move search, sorting and pagination to the server.">
+  id="generated-users"
+  :title="$c['examples']['generated-users']['title']"
+  :description="$c['examples']['generated-users']['description'] ?? null"
+  :note="$c['examples']['generated-users']['note'] ?? null"
+>
       <x-slot:preview>
 @php
   $names = ['Alice Kovaleva', 'Maxim Romanov', 'Sofia Petrova', 'Daniel Orlov', 'Elena Smirnova', 'Ivan Volkov'];
@@ -1289,14 +1284,14 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">How to connect your own data</h2>
-    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Build the rows in PHP, pass them to Blade, and let Alpine derive the view. The example keeps the data in a PHP array and encodes it with @@json inside x-data.
-    </p>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h210'] !!}</h2>
+    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p13'] !!}</p>
     <x-playground.example
-      title="PHP array to Alpine rows"
-      description="The PHP array becomes the rows value. Each key becomes a field you can sort or search."
-      note="For server-rendered data, skip Alpine and render rows directly in Table Body.">
+  id="php-array-to-alpine-rows"
+  :title="$c['examples']['php-array-to-alpine-rows']['title']"
+  :description="$c['examples']['php-array-to-alpine-rows']['description'] ?? null"
+  :note="$c['examples']['php-array-to-alpine-rows']['note'] ?? null"
+>
       <x-slot:preview>
 @php
   $orders = [
@@ -1435,34 +1430,30 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">How to add a column</h2>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h211'] !!}</h2>
     <div class="max-w-3xl space-y-3 text-sm leading-relaxed text-muted-foreground">
-      <p>
-        Add the field to every row in the PHP array, then add a Table Head and a matching Table Cell in the row template. If the column should be sortable, add a sort button in the header and make sure the sort function can compare the field type. Presentation stays in Blade, so you can format values however you need.
-      </p>
+      <p>{!! $c['prose']['p14'] !!}</p>
     </div>
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">Statuses and actions</h2>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h212'] !!}</h2>
     <div class="max-w-3xl space-y-3 text-sm leading-relaxed text-muted-foreground">
-      <p>
-        Statuses work best as Badge components inside a Table Cell. Actions work best as Button components in a right-aligned cell. Keep actions out of the search text only if needed; by default every field, including status, is searchable.
-      </p>
+      <p>{!! $c['prose']['p15'] !!}</p>
     </div>
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">Using Data Table with WordPress and Sage</h2>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h213'] !!}</h2>
     <div class="max-w-3xl space-y-3 text-sm leading-relaxed text-muted-foreground">
-      <p>
-        In a Sage theme, prepare the rows in PHP and pass them to the Blade view. The example below shows the shape of the data; the rendering code is the same as example E.
-      </p>
+      <p>{!! $c['prose']['p16'] !!}</p>
     </div>
     <x-playground.example
-      title="Prepare rows in PHP"
-      description="Map WordPress objects to plain arrays with the fields the table needs. Keep formatting in Blade."
-      note="This is a pattern, not a component API. Adapt the query to your post type and permissions.">
+  id="prepare-rows-in-php"
+  :title="$c['examples']['prepare-rows-in-php']['title']"
+  :description="$c['examples']['prepare-rows-in-php']['description'] ?? null"
+  :note="$c['examples']['prepare-rows-in-php']['note'] ?? null"
+>
       <x-slot:preview>
         <div class="rounded-xl border border-border bg-muted/30 p-4 font-mono text-xs leading-relaxed text-muted-foreground">
           // In a controller or view composer:<br>
@@ -1493,39 +1484,38 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">Limitations of this pattern</h2>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h214'] !!}</h2>
     <div class="max-w-3xl space-y-3 text-sm leading-relaxed text-muted-foreground">
       <ul class="list-disc space-y-1 pl-5">
-        <li>Client-side only: all rows live in memory.</li>
-        <li>No server-side sorting, filtering or pagination.</li>
-        <li>No per-column filters, only one global search field.</li>
-        <li>No row selection or bulk actions.</li>
-        <li>No column visibility toggles.</li>
-        <li>No virtual scrolling for very large lists.</li>
-        <li>Sort compares numbers numerically and everything else as text. ISO dates sort correctly as text.</li>
-        <li>State is not persisted across reloads.</li>
+        <li>{!! $c['prose']['li1'] !!}</li>
+        <li>{!! $c['prose']['li2'] !!}</li>
+        <li>{!! $c['prose']['li3'] !!}</li>
+        <li>{!! $c['prose']['li4'] !!}</li>
+        <li>{!! $c['prose']['li5'] !!}</li>
+        <li>{!! $c['prose']['li6'] !!}</li>
+        <li>{!! $c['prose']['li7'] !!}</li>
+        <li>{!! $c['prose']['li8'] !!}</li>
       </ul>
     </div>
   </section>
 
   @include('playground.partials.api', [
-    'title' => 'Data Table pattern',
-    'description' => 'client-side filtering, sorting and pagination built on Table and Alpine.js; there is no Data Table component.',
-    'props' => [
-      ['rows', 'array', '[]', 'Array of associative arrays. Each key is a field name used for search, sort and display.'],
-      ['query', 'string', '""', 'Current search text. Compared case-insensitively against all fields.'],
-      ['sortKey', 'string', 'first field', 'Field used for sorting.'],
-      ['sortDir', 'string', 'asc', 'asc or desc.'],
-      ['page', 'number', '1', 'Current page, starting at 1.'],
-      ['perPage', 'number', '10', 'Rows per page.'],
-      ['filtered', 'getter', '—', 'Rows matching query, sorted by sortKey and sortDir.'],
-      ['pages', 'getter', '—', 'Total page count derived from filtered length.'],
-      ['paged', 'getter', '—', 'Rows for the current page.'],
-    ],
-    'events' => [],
-    'slots' => [],
-    'notes' => '<p>There is no <code>x-ui::data-table</code> component. The pattern uses <code>x-ui::table</code> plus Alpine state: store rows in <code>x-data</code>, derive <code>filtered</code>, <code>pages</code> and <code>paged</code> with getters, and render rows with <code>x-for</code>. Column sorting is triggered by buttons in Table Head; pagination buttons update <code>page</code>.</p>
-      <p class="mt-2">Accessibility: keep header cells as <code>th</code>, data cells as <code>td</code>, and make sort controls real buttons with <code>aria-sort</code> on the header. Announce result counts with a live region if needed. Pagination buttons should be disabled at the boundaries, as in the example.</p>
-      <p class="mt-2">Limitations: the example is client-side only and keeps all rows in memory. It does not persist state, handle very large datasets or provide keyboard shortcuts beyond native controls. For server-side data, render rows directly and use links or forms for pagination.</p>',
-  ])
+  'demo' => 'data-table',
+  'title' => 'Data Table pattern',
+  'props' => [
+    ['rows', 'array', '[]'],
+    ['query', 'string', '""'],
+    ['sortKey', 'string', 'first field'],
+    ['sortDir', 'string', 'asc'],
+    ['page', 'number', '1'],
+    ['perPage', 'number', '10'],
+    ['filtered', 'getter', '—'],
+    ['pages', 'getter', '—'],
+    ['paged', 'getter', '—'],
+  ],
+  'events' => [
+  ],
+  'slots' => [
+  ],
+])
 </div>

@@ -1,11 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('input')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Input is a native single-line field with Tailwind styles for focus, disabled and invalid states. It accepts every native attribute, native events and Alpine <code>x-model</code>.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Basic input and types"
-    description="Set type to get the native browser behavior: email validation, hidden password text, number controls and so on. Use value for the initial value and placeholder for a hint.">
+  id="basic-input-and-types"
+  :title="$c['examples']['basic-input-and-types']['title']"
+  :description="$c['examples']['basic-input-and-types']['description'] ?? null"
+  :note="$c['examples']['basic-input-and-types']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-3">
         <x-ui::input type="email" placeholder="you@example.com" aria-label="Email" />
@@ -27,9 +31,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="File input"
-    description="Use type=&quot;file&quot; to pick files. The input styles the native file button with the file: variant and keeps the chosen file name next to it."
-    >
+  id="file-input"
+  :title="$c['examples']['file-input']['title']"
+  :description="$c['examples']['file-input']['description'] ?? null"
+  :note="$c['examples']['file-input']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-md gap-3">
         <x-ui::input type="file" aria-label="Upload avatar" />
@@ -47,9 +53,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="States: disabled, readonly, invalid"
-    description="Disabled blocks interaction and dims the field. readOnly keeps the value visible and focusable but not editable. aria-invalid=&quot;true&quot; adds the destructive border and ring for validation errors."
-    >
+  id="states-disabled-readonly-invalid"
+  :title="$c['examples']['states-disabled-readonly-invalid']['title']"
+  :description="$c['examples']['states-disabled-readonly-invalid']['description'] ?? null"
+  :note="$c['examples']['states-disabled-readonly-invalid']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-3">
         <x-ui::input placeholder="Disabled input" disabled aria-label="Disabled input" />
@@ -69,9 +77,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="With Field, Label and error"
-    description="Wrap the input with Field to add a label, a description and a validation message. The description and the error sit under the field with even spacing."
-    note="Pass <code>aria-invalid=&quot;true&quot;</code> to the input and <code>invalid</code> to Field, or use <code>FieldError</code> with an array of messages. More examples are on the Field page.">
+  id="with-field-label-and-error"
+  :title="$c['examples']['with-field-label-and-error']['title']"
+  :description="$c['examples']['with-field-label-and-error']['description'] ?? null"
+  :note="$c['examples']['with-field-label-and-error']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-5">
         <x-ui::field>
@@ -105,9 +115,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Live value and character counter"
-    description="Bind the input with x-model to show the current value and the length of the text. maxlength limits typing in the browser, and the counter shows how many characters are left."
-    note="<code>x-model</code> works because all extra attributes are passed to the native input. No extra JavaScript is needed.">
+  id="live-value-and-character-counter"
+  :title="$c['examples']['live-value-and-character-counter']['title']"
+  :description="$c['examples']['live-value-and-character-counter']['description'] ?? null"
+  :note="$c['examples']['live-value-and-character-counter']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-2" x-data="{ username: '' }">
         <x-ui::label for="demo-input-username">Username</x-ui::label>
@@ -133,9 +145,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Size, shape and custom classes"
-    description="Input has one default height (h-8). Change height, width or shape with Tailwind classes. The class is merged with the base styles."
-    >
+  id="size-shape-and-custom-classes"
+  :title="$c['examples']['size-shape-and-custom-classes']['title']"
+  :description="$c['examples']['size-shape-and-custom-classes']['description'] ?? null"
+  :note="$c['examples']['size-shape-and-custom-classes']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-md gap-3">
         <x-ui::input class="h-10" placeholder="Tall input (h-10)" aria-label="Tall input" />
@@ -155,9 +169,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Native form validation"
-    description="Input works inside a plain HTML form. required and type=&quot;email&quot; trigger the browser validation before submit; the submit handler runs only when the data is valid."
-    >
+  id="native-form-validation"
+  :title="$c['examples']['native-form-validation']['title']"
+  :description="$c['examples']['native-form-validation']['description'] ?? null"
+  :note="$c['examples']['native-form-validation']['note'] ?? null"
+>
     <x-slot:preview>
       <form class="grid max-w-sm gap-3" x-data="{ sent: false, email: '' }" x-on:submit.prevent="sent = true">
         <x-ui::field>
@@ -183,17 +199,16 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::input',
-    'description' => 'renders a native input with base field styles.',
-    'props' => [
-      ['type', 'string', 'text', 'Native input type: text, email, password, number, search, url, tel, file and others.'],
-      ['value', 'string', '—', 'Native value attribute; passed through with the attributes.'],
-      ['class', 'string', '—', 'Merged with the base classes (height, radius, width, borders).'],
-      ['other attributes', 'attributes', '—', 'All native input attributes are passed to the input: id, name, placeholder, required, disabled, readonly, min, max, maxlength, pattern, autocomplete, aria-*, x-model, x-on:*.'],
-    ],
-    'events' => [
-      ['input / change', 'native Event', 'Native input events. Use x-on:input or x-model on the component.'],
-    ],
-    'notes' => 'Input has no JavaScript of its own. Focus styles use <code>focus-visible</code>; validation errors use <code>aria-invalid=&quot;true&quot;</code>. There are no size variants: change the height or width with Tailwind classes. For icon add-ons and buttons use <code>x-ui::input-group</code>.',
-  ])
+  'demo' => 'input',
+  'title' => 'x-ui::input',
+  'props' => [
+    ['type', 'string', 'text'],
+    ['value', 'string', '—'],
+    ['class', 'string', '—'],
+    ['other attributes', 'attributes', '—'],
+  ],
+  'events' => [
+    ['input / change', 'native Event'],
+  ],
+])
 </div>

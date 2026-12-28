@@ -1,12 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('label')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Label is a styled native <code>&lt;label&gt;</code> for form controls. Connect it to a control with <code>for</code> and an <code>id</code> so a click on the label focuses or toggles the control.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Basic label"
-    description="Use the same value in the label for attribute and the control id. The label becomes part of the click target, which is important on mobile."
-    >
+  id="basic-label"
+  :title="$c['examples']['basic-label']['title']"
+  :description="$c['examples']['basic-label']['description'] ?? null"
+  :note="$c['examples']['basic-label']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-2">
         <x-ui::label for="demo-label-email">Email address</x-ui::label>
@@ -22,9 +25,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="With checkbox and switch"
-    description="A label next to a control increases the click area. Wrap both in a flex row with a small gap. Radio Group composition is shown on its own page."
-    >
+  id="with-checkbox-and-switch"
+  :title="$c['examples']['with-checkbox-and-switch']['title']"
+  :description="$c['examples']['with-checkbox-and-switch']['description'] ?? null"
+  :note="$c['examples']['with-checkbox-and-switch']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid gap-3">
         <div class="flex items-center gap-2">
@@ -53,9 +58,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Required marker and extra text"
-    description="Add a required marker or a helper hint inside the label. Put a hint below the field with Field Description; do not overload the label text."
-    >
+  id="required-marker-and-extra-text"
+  :title="$c['examples']['required-marker-and-extra-text']['title']"
+  :description="$c['examples']['required-marker-and-extra-text']['description'] ?? null"
+  :note="$c['examples']['required-marker-and-extra-text']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-2">
         <div class="flex items-center justify-between gap-2">
@@ -77,9 +84,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Disabled with Field"
-    description="Label has peer-disabled styles, but when the control is not a direct sibling the peer selector cannot match. Use FieldLabel inside Field with data-disabled=&quot;true&quot; to dim the label with the field."
-    note="<code>FieldLabel</code> is the label variant for forms. It gets the dimmed look from <code>group-data-[disabled=true]/field:opacity-50</code>.">
+  id="disabled-with-field"
+  :title="$c['examples']['disabled-with-field']['title']"
+  :description="$c['examples']['disabled-with-field']['description'] ?? null"
+  :note="$c['examples']['disabled-with-field']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::field data-disabled="true" class="max-w-sm">
         <x-ui::field-label for="demo-label-disabled">Workspace name</x-ui::field-label>
@@ -99,9 +108,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Custom classes"
-    description="Label accepts any Tailwind classes. Use it for small captions, uppercase section labels or labels with icons."
-    >
+  id="custom-classes"
+  :title="$c['examples']['custom-classes']['title']"
+  :description="$c['examples']['custom-classes']['description'] ?? null"
+  :note="$c['examples']['custom-classes']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-4">
         <div class="grid gap-2">
@@ -126,16 +137,15 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::label',
-    'description' => 'renders a native label element with form label styles.',
-    'props' => [
-      ['for', 'string', '—', 'The id of the control the label belongs to.'],
-      ['class', 'string', '—', 'Merged with the base classes.'],
-      ['other attributes', 'attributes', '—', 'Passed to the label element.'],
-    ],
-    'slots' => [
-      ['default', 'Label text, an icon or a small hint.'],
-    ],
-    'notes' => 'Label has no JavaScript, no props and no events. It dims when the previous sibling has the <code>peer</code> class and is disabled. For forms with buttons, checkboxes or radio groups, use <code>x-ui::field-label</code> inside <code>x-ui::field</code> so the label, description and error share one layout and the disabled state.',
-  ])
+  'demo' => 'label',
+  'title' => 'x-ui::label',
+  'props' => [
+    ['for', 'string', '—'],
+    ['class', 'string', '—'],
+    ['other attributes', 'attributes', '—'],
+  ],
+  'slots' => [
+    ['default'],
+  ],
+])
 </div>

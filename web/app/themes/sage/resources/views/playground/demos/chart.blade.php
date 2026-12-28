@@ -1,4 +1,7 @@
 @php
+$c = app(\App\Content\ContentRepository::class)->demo('chart')
+@endphp
+@php
   $barData = [
       ['label' => 'Jan', 'values' => ['desktop' => 186, 'mobile' => 80]],
       ['label' => 'Feb', 'values' => ['desktop' => 305, 'mobile' => 200]],
@@ -86,16 +89,16 @@
 @endphp
 
 <div class="space-y-10 overflow-hidden">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Chart renders an interactive SVG chart from a data array and a config map. It supports bar, horizontal bar, line, area, pie and donut charts, multiple series, colours, axes, scales, legends and cursor-following or fixed tooltips. Rendering happens in the browser from data passed by Blade, so several charts can live on one page without conflicts.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">A. Vertical bar chart</h2>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h21'] !!}</h2>
     <x-playground.example
-      title="Grouped vertical bars"
-      description="Pass rows with label and values, plus config keyed by series name. The component calculates grouped bar widths, the y scale and grid automatically."
-      note="Use tooltip=&quot;follow&quot; to make the tooltip follow the cursor. Use tooltip=&quot;fixed&quot; for a fixed corner tooltip.">
+  id="grouped-vertical-bars"
+  :title="$c['examples']['grouped-vertical-bars']['title']"
+  :description="$c['examples']['grouped-vertical-bars']['description'] ?? null"
+  :note="$c['examples']['grouped-vertical-bars']['note'] ?? null"
+>
       <x-slot:preview>
         <x-ui::chart :data="$barData" :config="$barConfig" tooltip="follow" />
       </x-slot:preview>
@@ -108,11 +111,13 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">B. Horizontal bar chart</h2>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h22'] !!}</h2>
     <x-playground.example
-      title="Long category names"
-      description="Horizontal bars place category labels on the left and the value scale on the bottom. Long labels are truncated instead of breaking the layout."
-      note="Horizontal bars are useful for rankings and survey results.">
+  id="long-category-names"
+  :title="$c['examples']['long-category-names']['title']"
+  :description="$c['examples']['long-category-names']['description'] ?? null"
+  :note="$c['examples']['long-category-names']['note'] ?? null"
+>
       <x-slot:preview>
         <x-ui::chart type="horizontal-bar" :data="$hbarData" :config="$hbarConfig" tooltip="follow" />
       </x-slot:preview>
@@ -125,11 +130,13 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">C. Line chart</h2>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h23'] !!}</h2>
     <x-playground.example
-      title="Three series with markers"
-      description="Line charts render one polyline and markers per series. Hovering a category shows all series values in the tooltip."
-      note="Use show-grid and show-axes to simplify the chart.">
+  id="three-series-with-markers"
+  :title="$c['examples']['three-series-with-markers']['title']"
+  :description="$c['examples']['three-series-with-markers']['description'] ?? null"
+  :note="$c['examples']['three-series-with-markers']['note'] ?? null"
+>
       <x-slot:preview>
         <x-ui::chart type="line" :data="$lineData" :config="$lineConfig" tooltip="follow" />
       </x-slot:preview>
@@ -142,11 +149,13 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">D. Area chart</h2>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h24'] !!}</h2>
     <x-playground.example
-      title="Single and multiple series"
-      description="Area charts fill the space under each line. Multiple areas use separate colours and low opacity to avoid visual merging."
-      note="Set fill-opacity on a series or globally with fill-opacity.">
+  id="single-and-multiple-series"
+  :title="$c['examples']['single-and-multiple-series']['title']"
+  :description="$c['examples']['single-and-multiple-series']['description'] ?? null"
+  :note="$c['examples']['single-and-multiple-series']['note'] ?? null"
+>
       <x-slot:preview>
         <x-ui::chart type="area" :data="$areaData" :config="$areaConfig" tooltip="follow" />
       </x-slot:preview>
@@ -159,11 +168,13 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">E. Pie chart</h2>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h25'] !!}</h2>
     <x-playground.example
-      title="Share of traffic"
-      description="Pie data can use value on each row. The tooltip shows the absolute value and percentage. A legend is rendered below the chart."
-      note="Rows may also use values with config, like cartesian charts.">
+  id="share-of-traffic"
+  :title="$c['examples']['share-of-traffic']['title']"
+  :description="$c['examples']['share-of-traffic']['description'] ?? null"
+  :note="$c['examples']['share-of-traffic']['note'] ?? null"
+>
       <x-slot:preview>
         <x-ui::chart type="pie" :data="$pieData" tooltip="follow" />
       </x-slot:preview>
@@ -176,11 +187,13 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">F. Donut chart</h2>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h26'] !!}</h2>
     <x-playground.example
-      title="Task status with total"
-      description="Donut charts render a ring and show the total in the centre. Use center-label to replace the total text."
-      note="Use donut-thickness to change the ring width.">
+  id="task-status-with-total"
+  :title="$c['examples']['task-status-with-total']['title']"
+  :description="$c['examples']['task-status-with-total']['description'] ?? null"
+  :note="$c['examples']['task-status-with-total']['note'] ?? null"
+>
       <x-slot:preview>
         <x-ui::chart type="donut" :data="$donutData" tooltip="follow" center-label="100 tasks" />
       </x-slot:preview>
@@ -193,11 +206,14 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">G. Tooltip modes</h2>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h27'] !!}</h2>
     <div class="grid gap-4 lg:grid-cols-2">
       <x-playground.example
-        title="Follow cursor"
-        description="The tooltip moves with the cursor and stays inside the chart.">
+  id="follow-cursor"
+  :title="$c['examples']['follow-cursor']['title']"
+  :description="$c['examples']['follow-cursor']['description'] ?? null"
+  :note="$c['examples']['follow-cursor']['note'] ?? null"
+>
         <x-slot:preview>
           <x-ui::chart :data="$barData" :config="$barConfig" tooltip="follow" :show-legend="false" />
         </x-slot:preview>
@@ -208,8 +224,11 @@
         </x-slot:code>
       </x-playground.example>
       <x-playground.example
-        title="Fixed position"
-        description="The tooltip stays in the top-right corner and updates as the cursor moves.">
+  id="fixed-position"
+  :title="$c['examples']['fixed-position']['title']"
+  :description="$c['examples']['fixed-position']['description'] ?? null"
+  :note="$c['examples']['fixed-position']['note'] ?? null"
+>
         <x-slot:preview>
           <x-ui::chart :data="$barData" :config="$barConfig" tooltip="fixed" :show-legend="false" />
         </x-slot:preview>
@@ -223,11 +242,13 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">H. Colour customization</h2>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h28'] !!}</h2>
     <x-playground.example
-      title="Custom series and segment colours"
-      description="Colours can be set per series in config and per segment on pie or donut rows. CSS colour values and chart tokens both work."
-      note="The library does not duplicate palettes between PHP, Blade and JavaScript; it forwards the configured values.">
+  id="custom-series-and-segment-colours"
+  :title="$c['examples']['custom-series-and-segment-colours']['title']"
+  :description="$c['examples']['custom-series-and-segment-colours']['description'] ?? null"
+  :note="$c['examples']['custom-series-and-segment-colours']['note'] ?? null"
+>
       <x-slot:preview>
         <div class="grid gap-4 lg:grid-cols-2">
           <x-ui::chart :data="$barData" :config="[
@@ -254,11 +275,13 @@
   </section>
 
   <section class="space-y-4">
-    <h2 class="text-lg font-semibold tracking-tight">I. Axes and scales</h2>
+    <h2 class="text-lg font-semibold tracking-tight">{!! $c['prose']['h29'] !!}</h2>
     <x-playground.example
-      title="Large values"
-      description="Large values are formatted with grouped digits. The scale uses readable intervals."
-      note="Set format=&quot;compact&quot; for 1.2M style labels.">
+  id="large-values"
+  :title="$c['examples']['large-values']['title']"
+  :description="$c['examples']['large-values']['description'] ?? null"
+  :note="$c['examples']['large-values']['note'] ?? null"
+>
       <x-slot:preview>
         <x-ui::chart type="bar" :data="$bigData" :config="$bigConfig" tooltip="follow" format="compact" />
       </x-slot:preview>
@@ -270,9 +293,11 @@
     </x-playground.example>
 
     <x-playground.example
-      title="Negative values"
-      description="Bar and line charts support negative values. The zero line is shown inside the plot."
-      note="Pie and donut clamp negative segments to zero because they are not meaningful there.">
+  id="negative-values"
+  :title="$c['examples']['negative-values']['title']"
+  :description="$c['examples']['negative-values']['description'] ?? null"
+  :note="$c['examples']['negative-values']['note'] ?? null"
+>
       <x-slot:preview>
         <x-ui::chart type="bar" :data="$negativeData" :config="$negativeConfig" tooltip="follow" />
       </x-slot:preview>
@@ -284,9 +309,11 @@
     </x-playground.example>
 
     <x-playground.example
-      title="Hidden axes"
-      description="Axes and grid can be hidden independently for compact sparkline-like charts."
-      note="Use show-grid=&quot;false&quot;, show-x-axis=&quot;false&quot; and show-y-axis=&quot;false&quot;.">
+  id="hidden-axes"
+  :title="$c['examples']['hidden-axes']['title']"
+  :description="$c['examples']['hidden-axes']['description'] ?? null"
+  :note="$c['examples']['hidden-axes']['note'] ?? null"
+>
       <x-slot:preview>
         <x-ui::chart type="line" :data="$lineData" :config="$lineConfig" tooltip="follow" :show-grid="false" :show-x-axis="false" :show-y-axis="false" :show-legend="false" height="180" />
       </x-slot:preview>
@@ -298,8 +325,11 @@
     </x-playground.example>
 
     <x-playground.example
-      title="Empty data"
-      description="Empty data renders an empty plot without JavaScript errors.">
+  id="empty-data"
+  :title="$c['examples']['empty-data']['title']"
+  :description="$c['examples']['empty-data']['description'] ?? null"
+  :note="$c['examples']['empty-data']['note'] ?? null"
+>
       <x-slot:preview>
         <x-ui::chart type="bar" :data="[]" :config="[]" tooltip="follow" />
       </x-slot:preview>
@@ -312,32 +342,31 @@
   </section>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::chart',
-    'description' => 'interactive SVG chart. Data and config are passed from Blade and rendered by Alpine.',
-    'props' => [
-      ['type', 'string', 'bar', 'bar, horizontal-bar, line, area, pie or donut.'],
-      ['data', 'array', '[]', 'Rows. Cartesian rows use label and values. Circular rows use label and value, or label and values.'],
-      ['config', 'array', '[]', 'Associative array keyed by series name with label, color and fillOpacity. Missing colours use --chart-1 to --chart-5.'],
-      ['show-legend', 'bool', 'true', 'Shows the legend below the chart.'],
-      ['show-tooltip', 'bool', 'true', 'Enables or disables tooltip.'],
-      ['tooltip', 'string', 'follow', 'follow, fixed or none.'],
-      ['show-grid', 'bool', 'true', 'Shows grid lines.'],
-      ['show-x-axis', 'bool', 'true', 'Shows the x axis and labels.'],
-      ['show-y-axis', 'bool', 'true', 'Shows the y axis and labels.'],
-      ['height', 'int|null', '360', 'SVG height in viewBox units.'],
-      ['format', 'string', 'number', 'number, compact or percent.'],
-      ['fill-opacity', 'float|null', '0.18', 'Default area fill opacity.'],
-      ['donut-thickness', 'float|null', '0.38', 'Donut ring thickness ratio.'],
-      ['center-label', 'string|null', 'null', 'Text shown in the centre of a donut.'],
-      ['show-center', 'bool', 'true', 'Shows the centre total for donuts.'],
-      ['title', 'string|null', 'null', 'Accessible title and chart heading.'],
-      ['class', 'string', '—', 'Merged with the root classes.'],
-      ['any attributes', 'attributes', '—', 'Passed to the root element.'],
-    ],
-    'events' => [],
-    'slots' => [],
-    'notes' => '<p>Data is rendered in the browser, so several charts can share one page. Each instance keeps its own tooltip and hover state. The hidden table provides a text fallback for assistive technology.</p>
-      <p class="mt-2">Cartesian charts support negative values and automatic scales. Pie and donut charts clamp negative segments to zero. Empty data renders an empty plot.</p>
-      <p class="mt-2">Touch devices use tap to select a point or segment and show the tooltip. Keyboard arrows move between categories or segments, and Escape hides the tooltip.</p>',
-  ])
+  'demo' => 'chart',
+  'title' => 'x-ui::chart',
+  'props' => [
+    ['type', 'string', 'bar'],
+    ['data', 'array', '[]'],
+    ['config', 'array', '[]'],
+    ['show-legend', 'bool', 'true'],
+    ['show-tooltip', 'bool', 'true'],
+    ['tooltip', 'string', 'follow'],
+    ['show-grid', 'bool', 'true'],
+    ['show-x-axis', 'bool', 'true'],
+    ['show-y-axis', 'bool', 'true'],
+    ['height', 'int|null', '360'],
+    ['format', 'string', 'number'],
+    ['fill-opacity', 'float|null', '0.18'],
+    ['donut-thickness', 'float|null', '0.38'],
+    ['center-label', 'string|null', 'null'],
+    ['show-center', 'bool', 'true'],
+    ['title', 'string|null', 'null'],
+    ['class', 'string', '—'],
+    ['any attributes', 'attributes', '—'],
+  ],
+  'events' => [
+  ],
+  'slots' => [
+  ],
+])
 </div>

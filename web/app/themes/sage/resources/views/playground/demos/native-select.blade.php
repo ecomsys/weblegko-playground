@@ -1,12 +1,15 @@
+@php
+$c = app(\App\Content\ContentRepository::class)->demo('native-select')
+@endphp
 <div class="space-y-8">
-  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-    Native Select is a styled native <code>&lt;select&gt;</code>. It uses the browser menu on every device, supports option groups, works without JavaScript and submits directly with a form.
-  </p>
+  <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">{!! $c['prose']['p1'] !!}</p>
 
   <x-playground.example
-    title="Basic native select"
-    description="Put Native Select Option items inside Native Select. The native select has a chevron icon on the right and keeps the browser keyboard behavior: arrows, Home, End and type-ahead."
-    note="Use <code>aria-label</code> when there is no visible label. For a visible label, wrap the select in Field or connect a Label with <code>for</code> and <code>id</code>.">
+  id="basic-native-select"
+  :title="$c['examples']['basic-native-select']['title']"
+  :description="$c['examples']['basic-native-select']['description'] ?? null"
+  :note="$c['examples']['basic-native-select']['note'] ?? null"
+>
     <x-slot:preview>
       <x-ui::native-select class="w-56" aria-label="Select a fruit">
         <x-ui::native-select-option value="apple">Apple</x-ui::native-select-option>
@@ -28,9 +31,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Option groups and disabled options"
-    description="Use Native Select Opt Group with a label to group options. Set disabled on a single option or on the whole optgroup to block selection."
-    >
+  id="option-groups-and-disabled-options"
+  :title="$c['examples']['option-groups-and-disabled-options']['title']"
+  :description="$c['examples']['option-groups-and-disabled-options']['description'] ?? null"
+  :note="$c['examples']['option-groups-and-disabled-options']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-3">
         <x-ui::native-select aria-label="Select food">
@@ -72,9 +77,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Sizes and widths"
-    description="Native Select has two sizes: default (h-8) and sm (h-7). Change the width with a Tailwind class on the component."
-    >
+  id="sizes-and-widths"
+  :title="$c['examples']['sizes-and-widths']['title']"
+  :description="$c['examples']['sizes-and-widths']['description'] ?? null"
+  :note="$c['examples']['sizes-and-widths']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="flex flex-wrap items-start gap-4">
         <x-ui::native-select class="w-44" aria-label="Default size">
@@ -106,9 +113,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Disabled, invalid and Field"
-    description="Disable the select with the native disabled attribute. Use aria-invalid=&quot;true&quot; for validation errors and Field to add a label, a description and an error message."
-    >
+  id="disabled-invalid-and-field"
+  :title="$c['examples']['disabled-invalid-and-field']['title']"
+  :description="$c['examples']['disabled-invalid-and-field']['description'] ?? null"
+  :note="$c['examples']['disabled-invalid-and-field']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-5">
         <x-ui::field>
@@ -172,9 +181,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Reactive value and form submission"
-    description="Bind the select with x-model to show the current value, and submit the same select in a form. Native Select accepts x-model and all Alpine attributes on the select element."
-    >
+  id="reactive-value-and-form-submission"
+  :title="$c['examples']['reactive-value-and-form-submission']['title']"
+  :description="$c['examples']['reactive-value-and-form-submission']['description'] ?? null"
+  :note="$c['examples']['reactive-value-and-form-submission']['note'] ?? null"
+>
     <x-slot:preview>
       <div class="grid max-w-sm gap-3" x-data="{ role: 'editor' }">
         <x-ui::label for="demo-native-reactive">Role</x-ui::label>
@@ -202,9 +213,11 @@
   </x-playground.example>
 
   <x-playground.example
-    title="Inside a form"
-    description="Native Select needs no JavaScript to submit. The form handler reads FormData, so the selected value appears as a normal form field."
-    >
+  id="inside-a-form"
+  :title="$c['examples']['inside-a-form']['title']"
+  :description="$c['examples']['inside-a-form']['description'] ?? null"
+  :note="$c['examples']['inside-a-form']['note'] ?? null"
+>
     <x-slot:preview>
       <form class="grid max-w-sm gap-4" x-data="{ result: 'Not submitted yet.' }" x-on:submit.prevent="result = [...new FormData($event.target).entries()].map(([k, v]) => k + '=' + v).join(', ')">
         <x-ui::field>
@@ -238,24 +251,18 @@
   </x-playground.example>
 
   @include('playground.partials.api', [
-    'title' => 'x-ui::native-select',
-    'description' => 'renders a wrapper with a styled native select and a chevron icon.',
-    'props' => [
-      ['size', 'string', 'default', 'Size: default (h-8) or sm (h-7).'],
-      ['class', 'string', '—', 'Applied to the wrapper; the select fills its width. Use w-* classes.'],
-      ['other attributes', 'attributes', '—', 'Passed to the native select: id, name, required, disabled, multiple, aria-label, aria-invalid, x-model, x-on:*.'],
-    ],
-    'slots' => [
-      ['default', 'Native Select Option and Native Select Opt Group elements.'],
-    ],
-    'events' => [
-      ['change', 'native Event', 'Native select change event; use x-on:change or x-model.'],
-    ],
-    'notes' => '<p class="font-medium text-foreground">Subcomponents</p>
-      <ul class="mt-2 list-disc list-inside space-y-1">
-        <li><code>x-ui::native-select-option</code> — native <code>option</code>; attributes <code>value</code>, <code>disabled</code>, <code>selected</code> pass through.</li>
-        <li><code>x-ui::native-select-optgroup</code> — native <code>optgroup</code>; prop/attribute <code>label</code> and <code>disabled</code>.</li>
-      </ul>
-      <p class="mt-2">Native Select has no JavaScript of its own. It uses the operating system menu, which is best on mobile and inside dense forms. For a custom menu with icons and type-ahead use <code>x-ui::select</code>.</p>',
-  ])
+  'demo' => 'native-select',
+  'title' => 'x-ui::native-select',
+  'props' => [
+    ['size', 'string', 'default'],
+    ['class', 'string', '—'],
+    ['other attributes', 'attributes', '—'],
+  ],
+  'events' => [
+    ['change', 'native Event'],
+  ],
+  'slots' => [
+    ['default'],
+  ],
+])
 </div>
