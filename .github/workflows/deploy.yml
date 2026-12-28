@@ -285,19 +285,22 @@ jobs:
           echo "Using WP-CLI: $WP_BIN"
 
           export WP_CLI_PHP="$PHP_BIN"
+          export PATH="/usr/local/php/cgi/8.4/bin:$PATH"
+          export PHP_BINARY="$PHP_BIN"
+          export COMPOSER_PHP="$PHP_BIN"
 
           echo "Clearing Blade views and config cache..."
-          wp acorn view:clear
-          wp acorn config:clear
+          wp --php="$PHP_BIN" acorn view:clear
+          wp --php="$PHP_BIN" acorn config:clear
 
           echo "Discovering packages..."
-          wp acorn package:discover
+          wp --php="$PHP_BIN" acorn package:discover
 
           echo "Optimizing application..."
-          wp acorn optimize
+          wp --php="$PHP_BIN" acorn optimize
 
           echo "Caching icons..."
-          wp acorn icons:cache
+          wp --php="$PHP_BIN" acorn icons:cache
 
           echo "Acorn caches updated successfully."
           REMOTE
