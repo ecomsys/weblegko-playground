@@ -284,23 +284,28 @@ jobs:
           echo "Using PHP: $("$PHP_BIN" -v | head -n1)"
           echo "Using WP-CLI: $WP_BIN"
 
-          export WP_CLI_PHP="$PHP_BIN"
-          export PATH="/usr/local/php/cgi/8.4/bin:$PATH"
-          export PHP_BINARY="$PHP_BIN"
-          export COMPOSER_PHP="$PHP_BIN"
+          echo "WP-CLI file type: $(file -b "$WP_BIN" 2>/dev/null || echo 'file utility unavailable')"
+          echo "WP-CLI first line: $(head -n1 "$WP_BIN" 2>/dev/null || echo 'head utility unavailable')"
+          echo "WP-CLI PHP version:"
+          "$PHP_BIN" "$WP_BIN" --info 2>/dev/null | grep -i "php version" || echo 'WP-CLI info unavailable'
+
+          if ! "$PHP_BIN" "$WP_BIN" --info >/dev/null 2>&1; then
+            echo "ERROR: /usr/local/bin/wp cannot be executed with PHP 8.4." >&2
+            exit 1
+          fi
 
           echo "Clearing Blade views and config cache..."
-          wp --php="$PHP_BIN" acorn view:clear
-          wp --php="$PHP_BIN" acorn config:clear
+          "$PHP_BIN" "$WP_BIN" acorn view:clear
+          "$PHP_BIN" "$WP_BIN" acorn config:clear
 
           echo "Discovering packages..."
-          wp --php="$PHP_BIN" acorn package:discover
+          "$PHP_BIN" "$WP_BIN" acorn package:discover
 
           echo "Optimizing application..."
-          wp --php="$PHP_BIN" acorn optimize
+          "$PHP_BIN" "$WP_BIN" acorn optimize
 
           echo "Caching icons..."
-          wp --php="$PHP_BIN" acorn icons:cache
+          "$PHP_BIN" "$WP_BIN" acorn icons:cache
 
           echo "Acorn caches updated successfully."
           REMOTE
