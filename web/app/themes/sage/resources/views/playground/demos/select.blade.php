@@ -374,6 +374,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('select')
   'demo' => 'select',
   'title' => 'x-ui::select',
   'props' => [
+    ['class', 'string', '—'],
     ['name', 'string|null', 'null'],
     ['value', 'string|null', 'null'],
     ['label', 'string|null', 'null'],

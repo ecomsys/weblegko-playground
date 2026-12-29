@@ -32,6 +32,7 @@ return [
         'x-ui::checkbox' => [
             'description' => 'renders a hidden native checkbox with a styled box and an icon indicator.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'id' => 'Id of the native input; connect a label with for.',
                 'name' => 'Form field name.',
                 'value' => 'Value submitted when the checkbox is checked.',

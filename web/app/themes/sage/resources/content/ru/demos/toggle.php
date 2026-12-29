@@ -34,6 +34,7 @@ return [
         'x-ui::toggle' => [
             'description' => 'отображает кнопку с aria-pressed и data-state, управляемыми Alpine.',
             'props' => [
+                'class' => 'Пользовательские Tailwind-классы, объединяемые с внутренними классами компонента через Tailwind Merge.',
                 'variant' => 'Визуальный вариант: default или outline.',
                 'size' => 'Размер: sm, default или lg.',
                 'pressed' => 'Начальное состояние нажатия. После инициализации состояние управляется Alpine.',

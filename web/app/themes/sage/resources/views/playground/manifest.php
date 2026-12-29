@@ -364,4 +364,14 @@ return [
             'icon' => "shapes",
         ],
     ],
+    "Weblegko Addons" => [
+        "time-picker" => [
+            'label' => "Time Picker",
+            'icon' => "clock",
+        ],
+        "date-time-picker" => [
+            'label' => "Date Time Picker",
+            'icon' => "calendar-clock",
+        ],
+    ],
 ];

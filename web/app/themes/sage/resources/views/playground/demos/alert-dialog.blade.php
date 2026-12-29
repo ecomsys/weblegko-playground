@@ -128,6 +128,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('alert-dialog')
   'demo' => 'alert-dialog',
   'title' => 'x-ui::alert-dialog',
   'props' => [
+    ['class', 'string', '—'],
     ['open', 'bool', 'false'],
   ],
   'events' => [

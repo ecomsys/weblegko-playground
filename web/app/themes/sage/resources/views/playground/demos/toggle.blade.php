@@ -160,6 +160,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('toggle')
   'demo' => 'toggle',
   'title' => 'x-ui::toggle',
   'props' => [
+    ['class', 'string', '—'],
     ['variant', 'string', 'default'],
     ['size', 'string', 'default'],
     ['pressed', 'bool', 'false'],

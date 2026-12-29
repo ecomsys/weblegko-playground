@@ -32,6 +32,7 @@ return [
         'x-ui::badge' => [
             'description' => 'отображает span или ссылку, если задан href.',
             'props' => [
+                'class' => 'Пользовательские Tailwind-классы, объединяемые с внутренними классами компонента через Tailwind Merge.',
                 'variant' => 'Визуальный вариант: default, secondary, destructive, outline, ghost, link.',
                 'href' => 'Цель ссылки. Отображает элемент anchor.',
                 'as' => 'Принудительно задать корневой элемент: a отображает ссылку.',

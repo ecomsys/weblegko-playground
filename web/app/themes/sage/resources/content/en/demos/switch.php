@@ -30,6 +30,7 @@ return [
         'x-ui::switch' => [
             'description' => 'renders a hidden native checkbox with role="switch" and a styled track and thumb.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'id' => 'Id of the native input; connect a label with for.',
                 'name' => 'Form field name.',
                 'value' => 'Value submitted when the switch is on.',

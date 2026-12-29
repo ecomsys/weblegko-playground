@@ -15,6 +15,7 @@ return [
         'Data Display' => 'Data Display',
         'Chat' => 'Chat',
         'Icons' => 'Icons',
+        'Weblegko Addons' => 'Addons',
     ],
     'docs' => [
         'introduction' => 'Introduction',

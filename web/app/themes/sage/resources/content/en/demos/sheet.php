@@ -23,6 +23,7 @@ return [
         'x-ui::sheet' => [
             'description' => 'renders a side panel modal with teleported overlay and focus management.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'open' => 'Initial open state.',
             ],
             'slots' => [

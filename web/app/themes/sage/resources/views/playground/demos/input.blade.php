@@ -198,6 +198,78 @@ $c = app(\App\Content\ContentRepository::class)->demo('input')
     </x-slot:code>
   </x-playground.example>
 
+  <x-playground.example
+  id="number-input"
+  :title="$c['examples']['number-input']['title']"
+  :description="$c['examples']['number-input']['description'] ?? null"
+  :note="$c['examples']['number-input']['note'] ?? null"
+>
+    <x-slot:preview>
+      <div class="grid max-w-sm gap-3">
+        <x-ui::input type="number" value="12" min="0" max="100" step="1" aria-label="Quantity" />
+        <x-ui::input type="number" value="0" min="0" max="10" step="0.5" aria-label="Step 0.5" />
+        <x-ui::input type="number" value="5" disabled aria-label="Disabled number" />
+        <x-ui::input type="number" value="150" min="0" max="100" aria-invalid="true" aria-label="Invalid number" />
+      </div>
+    </x-slot:preview>
+    <x-slot:code>
+@verbatim
+<x-ui::input type="number" value="12" min="0" max="100" step="1" aria-label="Quantity" />
+<x-ui::input type="number" value="0" min="0" max="10" step="0.5" aria-label="Step 0.5" />
+<x-ui::input type="number" value="5" disabled aria-label="Disabled number" />
+<x-ui::input type="number" value="150" min="0" max="100" aria-invalid="true" aria-label="Invalid number" />
+@endverbatim
+    </x-slot:code>
+  </x-playground.example>
+
+  <x-playground.example
+  id="date-and-time"
+  :title="$c['examples']['date-and-time']['title']"
+  :description="$c['examples']['date-and-time']['description'] ?? null"
+>
+    <x-slot:preview>
+      <div class="grid max-w-sm gap-3">
+        <x-ui::input type="date" value="2026-12-25" aria-label="Date" />
+        <x-ui::input type="datetime-local" value="2026-12-25T14:30" aria-label="Datetime" />
+        <x-ui::input type="time" value="14:30" aria-label="Time" />
+      </div>
+    </x-slot:preview>
+    <x-slot:code>
+@verbatim
+<x-ui::input type="date" value="2026-12-25" aria-label="Date" />
+<x-ui::input type="datetime-local" value="2026-12-25T14:30" aria-label="Datetime" />
+<x-ui::input type="time" value="14:30" aria-label="Time" />
+@endverbatim
+    </x-slot:code>
+  </x-playground.example>
+
+  <x-playground.example
+  id="other-types"
+  :title="$c['examples']['other-types']['title']"
+  :description="$c['examples']['other-types']['description'] ?? null"
+>
+    <x-slot:preview>
+      <div class="grid max-w-sm gap-3">
+        <x-ui::input type="color" value="#3b82f6" aria-label="Color" />
+        <x-ui::input type="range" min="0" max="100" value="40" aria-label="Range" />
+        <x-ui::input type="url" placeholder="https://example.com" aria-label="URL" />
+        <x-ui::input type="tel" placeholder="+1 (555) 000-0000" aria-label="Phone" />
+        <x-ui::input type="month" value="2026-12" aria-label="Month" />
+        <x-ui::input type="week" value="2026-W52" aria-label="Week" />
+      </div>
+    </x-slot:preview>
+    <x-slot:code>
+@verbatim
+<x-ui::input type="color" value="#3b82f6" aria-label="Color" />
+<x-ui::input type="range" min="0" max="100" value="40" aria-label="Range" />
+<x-ui::input type="url" placeholder="https://example.com" aria-label="URL" />
+<x-ui::input type="tel" placeholder="+1 (555) 000-0000" aria-label="Phone" />
+<x-ui::input type="month" value="2026-12" aria-label="Month" />
+<x-ui::input type="week" value="2026-W52" aria-label="Week" />
+@endverbatim
+    </x-slot:code>
+  </x-playground.example>
+
   @include('playground.partials.api', [
   'demo' => 'input',
   'title' => 'x-ui::input',

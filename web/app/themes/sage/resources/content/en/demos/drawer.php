@@ -23,6 +23,7 @@ return [
         'x-ui::drawer' => [
             'description' => 'renders a modal drawer that slides in from an edge of the screen.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'open' => 'Initial open state.',
             ],
             'slots' => [

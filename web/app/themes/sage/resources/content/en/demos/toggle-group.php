@@ -38,6 +38,7 @@ return [
         'x-ui::toggle-group' => [
             'description' => 'renders a role="group" container with Alpine state for its items.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'type' => 'Selection mode: single or multiple.',
                 'value' => 'Initial selected value (string) or values (array).',
                 'orientation' => 'Layout and keyboard axis: horizontal or vertical.',

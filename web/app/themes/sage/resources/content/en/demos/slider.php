@@ -52,6 +52,7 @@ return [
         'x-ui::slider' => [
             'description' => 'renders a slider with one or more thumbs and hidden inputs when name is set.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'value' => 'Initial value. A number gives one thumb; an array of numbers gives a range slider with one thumb per item.',
                 'min' => 'Minimum value.',
                 'max' => 'Maximum value.',

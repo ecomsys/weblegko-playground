@@ -44,6 +44,7 @@ return [
         'x-ui::field' => [
             'description' => 'отображает обёртку раскладки role="group" для одного элемента управления формы.',
             'props' => [
+                'class' => 'Пользовательские Tailwind-классы, объединяемые с внутренними классами компонента через Tailwind Merge.',
                 'orientation' => 'Раскладка: vertical, horizontal или responsive (одна строка в широких контейнерах Field Group).',
                 'invalid' => 'Помечает поле как invalid: задаёт data-invalid и цвет текста destructive.',
                 'data-disabled' => 'Передайте data-disabled="true", чтобы приглушить метки и метки вложенных полей.',

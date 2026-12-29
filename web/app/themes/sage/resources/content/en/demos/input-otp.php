@@ -36,6 +36,7 @@ return [
         'x-ui::input-otp' => [
             'description' => 'renders one hidden input and visible slots for a one-time code.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'maxLength' => 'Number of characters and slots.',
                 'value' => 'Initial code value.',
                 'name' => 'Form field name for the hidden input.',

@@ -112,10 +112,51 @@ $c = app(\App\Content\ContentRepository::class)->demo('date-picker')
     </x-slot:code>
   </x-playground.example>
 
+  <x-playground.example
+  id="range-selection"
+  :title="$c['examples']['range-selection']['title']"
+  :description="$c['examples']['range-selection']['description'] ?? null"
+  :note="$c['examples']['range-selection']['note'] ?? null"
+>
+    <x-slot:preview>
+      <x-ui::date-picker mode="range" placeholder="Pick a date range" />
+    </x-slot:preview>
+    <x-slot:code>
+@verbatim
+<x-ui::date-picker mode="range" placeholder="Pick a date range" />
+@endverbatim
+    </x-slot:code>
+  </x-playground.example>
+
+  <x-playground.example
+  id="custom-width"
+  :title="$c['examples']['custom-width']['title']"
+  :description="$c['examples']['custom-width']['description'] ?? null"
+  :note="$c['examples']['custom-width']['note'] ?? null"
+>
+    <x-slot:preview>
+      <div class="flex flex-col gap-4">
+        <x-ui::date-picker value="2026-12-15" class="w-[20rem]" />
+        <x-ui::date-picker value="2026-12-15" class="w-[16rem]" />
+        <x-ui::date-picker value="2026-12-15" class="w-full" />
+      </div>
+    </x-slot:preview>
+    <x-slot:code>
+@verbatim
+<x-ui::date-picker value="2026-12-15" class="w-[20rem]" />
+
+<x-ui::date-picker value="2026-12-15" class="w-[16rem]" />
+
+<x-ui::date-picker value="2026-12-15" class="w-full" />
+@endverbatim
+    </x-slot:code>
+  </x-playground.example>
+
   @include('playground.partials.api', [
   'demo' => 'date-picker',
   'title' => 'x-ui::date-picker',
   'props' => [
+    ['class', 'string', '—'],
     ['id', 'string|null', 'null'],
     ['name', 'string|null', 'null'],
     ['value', 'string|null', 'null'],
@@ -123,6 +164,10 @@ $c = app(\App\Content\ContentRepository::class)->demo('date-picker')
     ['min', 'string|null', 'null'],
     ['max', 'string|null', 'null'],
     ['disabled', 'bool', 'false'],
+    ['mode', 'string', 'single'],
+    ['start', 'string|null', 'null'],
+    ['end', 'string|null', 'null'],
+    ['locale', 'string|null', 'null'],
   ],
   'events' => [
     ['ui-date-picker-change', '{ value: string }'],

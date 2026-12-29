@@ -294,6 +294,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('combobox')
   'demo' => 'combobox',
   'title' => 'x-ui::combobox',
   'props' => [
+    ['class', 'string', '—'],
     ['name', 'string|null', 'null'],
     ['value', 'string|null', 'null'],
     ['placeholder', 'string', 'Select...'],

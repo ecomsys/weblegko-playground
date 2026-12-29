@@ -32,6 +32,7 @@ return [
         'x-ui::badge' => [
             'description' => 'renders a span, or an anchor when href is set.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'variant' => 'Visual variant: default, secondary, destructive, outline, ghost, link.',
                 'href' => 'Link target. Renders an anchor element.',
                 'as' => 'Force the root element: a renders an anchor.',

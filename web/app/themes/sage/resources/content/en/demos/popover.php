@@ -27,6 +27,7 @@ return [
         'x-ui::popover' => [
             'description' => 'renders a non-modal floating panel anchored to its trigger.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'open' => 'Initial open state.',
             ],
             'slots' => [

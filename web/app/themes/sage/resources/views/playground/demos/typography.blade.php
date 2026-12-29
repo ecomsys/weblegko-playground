@@ -120,6 +120,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('typography')
   'demo' => 'typography',
   'title' => 'Typography utilities',
   'props' => [
+  ['class', 'string', '—'],
   ],
   'events' => [
   ],

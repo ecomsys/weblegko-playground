@@ -210,6 +210,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('hover-card')
   'demo' => 'hover-card',
   'title' => 'x-ui::hover-card',
   'props' => [
+    ['class', 'string', '—'],
     ['open', 'bool', 'false'],
     ['openDelay', 'int', '700'],
     ['closeDelay', 'int', '300'],

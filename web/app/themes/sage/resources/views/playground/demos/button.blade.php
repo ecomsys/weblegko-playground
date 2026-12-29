@@ -250,6 +250,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('button')
   'demo' => 'button',
   'title' => 'x-ui::button',
   'props' => [
+    ['class', 'string', '—'],
     ['variant', 'string', 'default'],
     ['size', 'string', 'default'],
     ['type', 'string', 'button'],

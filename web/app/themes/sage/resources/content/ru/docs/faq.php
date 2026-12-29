@@ -98,8 +98,8 @@ return [
     <section class="space-y-2">
       <h2 class="text-base font-semibold tracking-tight text-foreground">Сколько компонентов доступно?</h2>
       <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-        Манифест компонентов Playground содержит 68 страниц компонентов, сгруппированных в Actions, Forms,
-        Overlays, Menus, Navigation, Feedback, Layout, Data Display, Chat и Icons. Откройте
+        Манифест компонентов Playground содержит 70 страниц компонентов, сгруппированных в Actions, Forms,
+        Overlays, Menus, Navigation, Feedback, Layout, Data Display, Chat, Icons и «Дополнительные компоненты». Откройте
         <a href="{{ \App\Support\PlaygroundUrls::components() }}" class="font-medium text-foreground underline underline-offset-4">каталог компонентов</a>,
         чтобы увидеть все.
       </p>

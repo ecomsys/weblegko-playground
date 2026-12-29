@@ -174,6 +174,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('sheet')
   'demo' => 'sheet',
   'title' => 'x-ui::sheet',
   'props' => [
+    ['class', 'string', '—'],
     ['open', 'bool', 'false'],
   ],
   'events' => [

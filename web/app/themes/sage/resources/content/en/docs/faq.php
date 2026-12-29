@@ -107,8 +107,8 @@ return [
     <section class="space-y-2">
       <h2 class="text-base font-semibold tracking-tight text-foreground">How many components are available?</h2>
       <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-        The Playground component manifest contains 68 component pages, grouped into Actions, Forms, Overlays,
-        Menus, Navigation, Feedback, Layout, Data Display, Chat and Icons. Open the
+        The Playground component manifest contains 70 component pages, grouped into Actions, Forms, Overlays,
+        Menus, Navigation, Feedback, Layout, Data Display, Chat, Icons and Addons. Open the
         <a href="{{ \\App\\Support\\PlaygroundUrls::components() }}" class="font-medium text-foreground underline underline-offset-4">component catalog</a>
         to see all of them.
       </p>

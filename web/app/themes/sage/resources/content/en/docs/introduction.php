@@ -122,7 +122,7 @@ return [
   <section class="space-y-3">
     <h2 class="text-base font-semibold tracking-tight text-foreground">Current status</h2>
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Weblegko UI is in active development. The Playground in this project contains 68 component pages,
+      Weblegko UI is in active development. The Playground in this project contains 70 component pages,
       each with examples and an API Reference. Components marked as checked were verified in the real
       WordPress Playground with a browser, including rendering, interaction, keyboard control, light and
       dark themes and the browser console.
@@ -139,7 +139,7 @@ return [
     <div class="grid gap-3 sm:grid-cols-2">
       <a href="{{ \\App\\Support\\PlaygroundUrls::components() }}" class="rounded-xl border border-border bg-muted/30 p-4 transition-colors hover:bg-muted/50">
         <p class="text-sm font-medium text-foreground">Component catalog</p>
-        <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Browse all 68 components and open the API Reference of each one.</p>
+        <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Browse all 70 components and open the API Reference of each one.</p>
       </a>
       <a href="{{ \\App\\Support\\PlaygroundUrls::docs(\'installation\') }}" class="rounded-xl border border-border bg-muted/30 p-4 transition-colors hover:bg-muted/50">
         <p class="text-sm font-medium text-foreground">Installation</p>

@@ -34,6 +34,7 @@ return [
         'x-ui::toggle' => [
             'description' => 'renders a button with aria-pressed and data-state managed by Alpine.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'variant' => 'Visual variant: default or outline.',
                 'size' => 'Size: sm, default or lg.',
                 'pressed' => 'Initial pressed state. After init, the state is managed by Alpine.',

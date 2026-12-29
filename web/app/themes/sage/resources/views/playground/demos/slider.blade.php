@@ -270,6 +270,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('slider')
   'demo' => 'slider',
   'title' => 'x-ui::slider',
   'props' => [
+    ['class', 'string', '—'],
     ['value', 'number|array', '0'],
     ['min', 'number', '0'],
     ['max', 'number', '100'],

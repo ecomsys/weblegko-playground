@@ -35,6 +35,19 @@ return [
             'title' => 'Native form validation',
             'description' => 'Input works inside a plain HTML form. required and type=&quot;email&quot; trigger the browser validation before submit; the submit handler runs only when the data is valid.',
         ],
+        'number-input' => [
+            'title' => 'Number input',
+            'description' => 'type="number" shows native increment and decrement spinners. min, max and step are supported; the browser blocks out-of-range values on form submission.',
+            'note' => 'Spinners are styled with CSS while keeping native behavior in Chrome, Firefox and Safari.',
+        ],
+        'date-and-time' => [
+            'title' => 'Date and time',
+            'description' => 'Native controls for date, datetime-local and time. Browser calendars and clocks are preserved; padding is tuned so text does not overlap.',
+        ],
+        'other-types' => [
+            'title' => 'Other types',
+            'description' => 'color, range, url, tel, month, week and hidden are supported. Hidden inputs get no styles; range and color use native controls.',
+        ],
     ],
     'api' => [
         'x-ui::input' => [

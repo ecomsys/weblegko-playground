@@ -27,6 +27,7 @@ return [
         'x-ui::dialog' => [
             'description' => 'renders a modal dialog with an overlay, a teleported content panel and focus management.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'open' => 'Initial open state.',
                 'closeOnBackdrop' => 'Close the dialog on overlay click.',
             ],

@@ -182,6 +182,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('dialog')
   'demo' => 'dialog',
   'title' => 'x-ui::dialog',
   'props' => [
+    ['class', 'string', '—'],
     ['open', 'bool', 'false'],
     ['closeOnBackdrop', 'bool', 'true'],
   ],

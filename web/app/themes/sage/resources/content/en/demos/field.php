@@ -44,6 +44,7 @@ return [
         'x-ui::field' => [
             'description' => 'renders a role="group" layout wrapper for one form control.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'orientation' => 'Layout: vertical, horizontal or responsive (one row on wide Field Group containers).',
                 'invalid' => 'Marks the field as invalid: sets data-invalid and the destructive text color.',
                 'data-disabled' => 'Pass data-disabled="true" to dim labels and labels of nested fields.',

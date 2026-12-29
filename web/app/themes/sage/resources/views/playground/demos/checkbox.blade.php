@@ -254,6 +254,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('checkbox')
   'demo' => 'checkbox',
   'title' => 'x-ui::checkbox',
   'props' => [
+    ['class', 'string', '—'],
     ['id', 'string|null', 'null'],
     ['name', 'string|null', 'null'],
     ['value', 'string', 'on'],

@@ -174,6 +174,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('badge')
   'demo' => 'badge',
   'title' => 'x-ui::badge',
   'props' => [
+    ['class', 'string', '—'],
     ['variant', 'string', 'default'],
     ['href', 'string|null', 'null'],
     ['as', 'string|null', 'null'],

@@ -36,6 +36,7 @@ return [
         'x-ui::combobox' => [
             'description' => 'renders a filterable combobox with an input, a listbox popup and a hidden form input.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'name' => 'Form field name for the hidden input.',
                 'value' => 'Initial selected value. The label is taken from the matching item.',
                 'placeholder' => 'Input placeholder.',

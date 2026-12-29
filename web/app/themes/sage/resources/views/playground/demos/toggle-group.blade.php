@@ -242,6 +242,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('toggle-group')
   'demo' => 'toggle-group',
   'title' => 'x-ui::toggle-group',
   'props' => [
+    ['class', 'string', '—'],
     ['type', 'string', 'single'],
     ['value', 'string|array|null', 'null'],
     ['orientation', 'string', 'horizontal'],

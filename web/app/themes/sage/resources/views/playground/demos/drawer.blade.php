@@ -170,6 +170,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('drawer')
   'demo' => 'drawer',
   'title' => 'x-ui::drawer',
   'props' => [
+    ['class', 'string', '—'],
     ['open', 'bool', 'false'],
   ],
   'events' => [

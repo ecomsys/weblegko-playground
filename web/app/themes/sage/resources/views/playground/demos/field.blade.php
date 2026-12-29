@@ -344,6 +344,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('field')
   'demo' => 'field',
   'title' => 'x-ui::field',
   'props' => [
+    ['class', 'string', '—'],
     ['orientation', 'string', 'vertical'],
     ['invalid', 'bool', 'false'],
     ['data-disabled', 'bool', '—'],

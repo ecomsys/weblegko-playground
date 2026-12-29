@@ -97,6 +97,7 @@ return [
         'Data Table pattern' => [
             'description' => 'client-side filtering, sorting and pagination built on Table and Alpine.js; there is no Data Table component.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'rows' => 'Array of associative arrays. Each key is a field name used for search, sort and display.',
                 'query' => 'Current search text. Compared case-insensitively against all fields.',
                 'sortKey' => 'Field used for sorting.',

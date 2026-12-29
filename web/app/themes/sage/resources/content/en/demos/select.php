@@ -40,6 +40,7 @@ return [
         'x-ui::select' => [
             'description' => 'renders a custom listbox with a trigger, a menu and a hidden form input.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'name' => 'Form field name for the hidden input.',
                 'value' => 'Initial selected value. The label is taken from the matching option unless label is set.',
                 'label' => 'Initial trigger label. Useful for values that are not rendered as visible options.',

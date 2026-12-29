@@ -87,6 +87,9 @@
         </x-ui::sidebar-header>
         <x-ui::sidebar-content class="pb-8">
           @foreach ($playgroundGroups as $group => $components)
+            @if ($group === 'Weblegko Addons')
+              <x-ui::sidebar-separator class="my-2" />
+            @endif
             <x-ui::sidebar-group>
               <x-ui::sidebar-group-label>{{ $playgroundNavigation['groups'][$group] ?? $group }}</x-ui::sidebar-group-label>
               <x-ui::sidebar-group-content>

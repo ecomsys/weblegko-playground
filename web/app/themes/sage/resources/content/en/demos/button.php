@@ -49,6 +49,7 @@ return [
         'x-ui::button' => [
             'description' => 'renders a button or an anchor with button styles.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'variant' => 'Visual style: default, outline, secondary, ghost, destructive, link.',
                 'size' => 'Size: default, xs, sm, lg, icon, icon-xs, icon-sm, icon-lg.',
                 'type' => 'Native button type: button, submit or reset. Used only when the root is a button.',

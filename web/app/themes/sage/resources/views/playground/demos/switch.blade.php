@@ -209,6 +209,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('switch')
   'demo' => 'switch',
   'title' => 'x-ui::switch',
   'props' => [
+    ['class', 'string', '—'],
     ['id', 'string|null', 'null'],
     ['name', 'string|null', 'null'],
     ['value', 'string', 'on'],

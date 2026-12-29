@@ -24,6 +24,7 @@ return [
         'x-ui::alert-dialog' => [
             'description' => 'renders a confirmation dialog that requires an explicit action or cancel.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'open' => 'Initial open state.',
             ],
             'slots' => [

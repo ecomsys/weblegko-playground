@@ -1503,6 +1503,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('data-table')
   'demo' => 'data-table',
   'title' => 'Data Table pattern',
   'props' => [
+    ['class', 'string', '—'],
     ['rows', 'array', '[]'],
     ['query', 'string', '""'],
     ['sortKey', 'string', 'first field'],

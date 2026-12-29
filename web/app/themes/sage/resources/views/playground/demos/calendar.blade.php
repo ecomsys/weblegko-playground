@@ -116,10 +116,91 @@ $c = app(\App\Content\ContentRepository::class)->demo('calendar')
     </x-slot:code>
   </x-playground.example>
 
+  <x-playground.example
+  id="range-selection"
+  :title="$c['examples']['range-selection']['title']"
+  :description="$c['examples']['range-selection']['description'] ?? null"
+  :note="$c['examples']['range-selection']['note'] ?? null"
+>
+    <x-slot:preview>
+      <x-ui::calendar mode="range" start="2026-12-05" end="2026-12-10" month="2026-12" />
+    </x-slot:preview>
+    <x-slot:code>
+@verbatim
+<x-ui::calendar mode="range" start="2026-12-05" end="2026-12-10" month="2026-12" />
+@endverbatim
+    </x-slot:code>
+  </x-playground.example>
+
+  <x-playground.example
+  id="narrow-container"
+  :title="$c['examples']['narrow-container']['title']"
+  :description="$c['examples']['narrow-container']['description'] ?? null"
+  :note="$c['examples']['narrow-container']['note'] ?? null"
+>
+    <x-slot:preview>
+      <div class="w-56">
+        <x-ui::calendar value="2026-12-15" month="2026-12" />
+      </div>
+    </x-slot:preview>
+    <x-slot:code>
+@verbatim
+<div class="w-56">
+  <x-ui::calendar value="2026-12-15" month="2026-12" />
+</div>
+@endverbatim
+    </x-slot:code>
+  </x-playground.example>
+
+  <x-playground.example
+  id="wide-container"
+  :title="$c['examples']['wide-container']['title']"
+  :description="$c['examples']['wide-container']['description'] ?? null"
+  :note="$c['examples']['wide-container']['note'] ?? null"
+>
+    <x-slot:preview>
+      <div class="w-full max-w-2xl">
+        <x-ui::calendar value="2026-12-15" month="2026-12" class="w-full" />
+      </div>
+    </x-slot:preview>
+    <x-slot:code>
+@verbatim
+<div class="w-full max-w-2xl">
+  <x-ui::calendar value="2026-12-15" month="2026-12" class="w-full" />
+</div>
+@endverbatim
+    </x-slot:code>
+  </x-playground.example>
+
+  <x-playground.example
+  id="custom-width"
+  :title="$c['examples']['custom-width']['title']"
+  :description="$c['examples']['custom-width']['description'] ?? null"
+  :note="$c['examples']['custom-width']['note'] ?? null"
+>
+    <x-slot:preview>
+      <div class="flex flex-col gap-6">
+        <x-ui::calendar value="2026-12-15" month="2026-12" class="w-[20rem]" />
+        <x-ui::calendar value="2026-12-15" month="2026-12" class="w-[16rem]" />
+        <x-ui::calendar value="2026-12-15" month="2026-12" class="w-full" />
+      </div>
+    </x-slot:preview>
+    <x-slot:code>
+@verbatim
+<x-ui::calendar value="2026-12-15" month="2026-12" class="w-[20rem]" />
+
+<x-ui::calendar value="2026-12-15" month="2026-12" class="w-[16rem]" />
+
+<x-ui::calendar value="2026-12-15" month="2026-12" class="w-full" />
+@endverbatim
+    </x-slot:code>
+  </x-playground.example>
+
   @include('playground.partials.api', [
   'demo' => 'calendar',
   'title' => 'x-ui::calendar',
   'props' => [
+    ['class', 'string', '—'],
     ['value', 'string|null', 'null'],
     ['month', 'string|null', 'null'],
     ['min', 'string|null', 'null'],
@@ -128,6 +209,10 @@ $c = app(\App\Content\ContentRepository::class)->demo('calendar')
     ['name', 'string|null', 'null'],
     ['weekStartsOn', 'int', '0'],
     ['showOutsideDays', 'bool', 'true'],
+    ['mode', 'string', 'single'],
+    ['start', 'string|null', 'null'],
+    ['end', 'string|null', 'null'],
+    ['locale', 'string|null', 'null'],
   ],
   'events' => [
     ['ui-calendar-change', '{ value: string }'],

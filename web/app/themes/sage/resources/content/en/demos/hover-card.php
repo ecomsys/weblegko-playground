@@ -27,6 +27,7 @@ return [
         'x-ui::hover-card' => [
             'description' => 'renders a rich preview panel that opens on hover or focus.',
             'props' => [
+                'class' => 'Custom Tailwind classes merged with the component\'s internal classes via Tailwind Merge.',
                 'open' => 'Initial open state.',
                 'openDelay' => 'Delay in milliseconds before the card opens on hover.',
                 'closeDelay' => 'Delay in milliseconds before the card closes after the pointer leaves.',

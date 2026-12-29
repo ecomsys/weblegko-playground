@@ -15,6 +15,7 @@ return [
         'Data Display' => 'Отображение данных',
         'Chat' => 'Чат',
         'Icons' => 'Иконки',
+        'Weblegko Addons' => 'Дополнительные компоненты',
     ],
     'docs' => [
         'introduction' => 'Введение',

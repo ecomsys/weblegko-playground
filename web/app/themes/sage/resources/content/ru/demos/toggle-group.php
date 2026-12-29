@@ -38,6 +38,7 @@ return [
         'x-ui::toggle-group' => [
             'description' => 'отображает контейнер с role="group" и состоянием Alpine для его элементов.',
             'props' => [
+                'class' => 'Пользовательские Tailwind-классы, объединяемые с внутренними классами компонента через Tailwind Merge.',
                 'type' => 'Режим выбора: single или multiple.',
                 'value' => 'Начальное выбранное значение (строка) или значения (массив).',
                 'orientation' => 'Ось раскладки и клавиатуры: horizontal или vertical.',

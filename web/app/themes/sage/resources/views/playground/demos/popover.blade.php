@@ -194,6 +194,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('popover')
   'demo' => 'popover',
   'title' => 'x-ui::popover',
   'props' => [
+    ['class', 'string', '—'],
     ['open', 'bool', 'false'],
   ],
   'events' => [

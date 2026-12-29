@@ -49,6 +49,7 @@ return [
         'x-ui::button' => [
             'description' => 'отображает кнопку или ссылку со стилями кнопки.',
             'props' => [
+                'class' => 'Пользовательские Tailwind-классы, объединяемые с внутренними классами компонента через Tailwind Merge.',
                 'variant' => 'Визуальный стиль: default, outline, secondary, ghost, destructive, link.',
                 'size' => 'Размер: default, xs, sm, lg, icon, icon-xs, icon-sm, icon-lg.',
                 'type' => 'Нативный тип кнопки: button, submit или reset. Используется только когда корневой элемент — кнопка.',

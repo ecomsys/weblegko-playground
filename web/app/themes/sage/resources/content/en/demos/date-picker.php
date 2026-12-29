@@ -22,6 +22,15 @@ return [
             'title' => 'Inside a Field with a label',
             'description' => 'Use the id prop to connect a Field Label with the trigger. Field Description sits below and Field Error shows a validation message.',
         ],
+        'range-selection' => [
+            'title' => 'Range selection',
+            'description' => 'Set mode to range to pick a start and end date. The trigger shows the range, and the hidden input stores both dates.',
+            'note' => 'In range mode the popup stays open after the first date. It closes after the second date is picked.',
+        ],
+        'custom-width' => [
+            'title' => 'Custom width',
+            'description' => 'Pass Tailwind width classes through class to change the default sizes: w-[20rem], w-[16rem], w-full. The trigger can fill the parent width, while the popup stays capped at the calendar maximum width.',
+        ],
         'reaction-on-change-and-form-submission' => [
             'title' => 'Reaction on change and form submission',
             'description' => 'Listen to ui-date-picker-change to update your own state. With name set, Date Picker renders a hidden input with the ISO value, so the date submits with a form.',
@@ -39,6 +48,11 @@ return [
                 'min' => 'Minimum selectable date (YYYY-MM-DD).',
                 'max' => 'Maximum selectable date (YYYY-MM-DD).',
                 'disabled' => 'Disables the trigger.',
+                'mode' => 'Selection mode: single or range.',
+                'start' => 'Range start date (YYYY-MM-DD) in range mode.',
+                'end' => 'Range end date (YYYY-MM-DD) in range mode.',
+                'locale' => 'Locale for month and weekday names.',
+                'class' => 'Custom Tailwind classes. Merged with the Date Picker root classes and forwarded to the trigger and inner Calendar. Width classes (w-*, min-w-*, max-w-*) control the trigger and popover width; a max-width without an explicit width makes the component fill its container up to that maximum.',
             ],
             'events' => [
                 'ui-date-picker-change' => 'Dispatched when a date is picked. Bubbles.',
@@ -46,7 +60,7 @@ return [
             'slots' => [
                 '—' => 'No slots. Date Picker wraps x-ui::calendar internally.',
             ],
-            'notes' => '<p>Date Picker uses <code>x-ui::calendar</code> inside the popup. It supports <code>min</code> and <code>max</code>; to disable specific dates, use <code>x-ui::calendar</code> directly with its <code>disabled</code> array. The trigger has a fixed width (<code>w-56</code>); use a wrapper class such as <code>[&amp;_[data-slot=date-picker-trigger]]:w-full</code> to stretch it.</p>
+            'notes' => '<p>Date Picker uses <code>x-ui::calendar</code> inside the popup. It supports <code>min</code> and <code>max</code>; to disable specific dates, use <code>x-ui::calendar</code> directly with its <code>disabled</code> array. The trigger has a compact default width (<code>w-56</code>) and the popover uses the calendar natural width (<code>w-auto</code>); pass width classes such as <code>w-[280px]</code> or <code>w-full</code> through <code>class</code> to change the trigger width.</p>
       <p class="mt-2">Keyboard: on the trigger, Enter, Space or Arrow Down open the popup. Inside the calendar, Arrow keys move by day/week, Home/End move to week start/end, PageUp/PageDown change month, Shift+PageUp/PageDown change year, Enter/Space select, Escape closes and returns focus to the trigger.</p>',
         ],
     ],

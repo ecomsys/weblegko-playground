@@ -295,6 +295,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('input-otp')
   'demo' => 'input-otp',
   'title' => 'x-ui::input-otp',
   'props' => [
+    ['class', 'string', '—'],
     ['maxLength', 'int', '6'],
     ['value', 'string|null', 'null'],
     ['name', 'string|null', 'null'],
