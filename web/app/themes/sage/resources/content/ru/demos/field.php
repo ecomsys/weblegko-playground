@@ -11,8 +11,13 @@ return [
         ],
         'validation-errors' => [
             'title' => 'Ошибки валидации',
-            'description' => 'Установите invalid у Field, aria-invalid="true" у элемента управления и передайте сообщения в Field Error. Одно сообщение отображается как текст; несколько сообщений — как список.',
-            'note' => '<code>Field Error</code> также может принимать массив строк из валидации, например <code>:errors=&quot;$errors-&gt;get(\'username\')&quot;</code>. Контейнер имеет <code>role=&quot;alert&quot;</code>, поэтому скринридеры объявляют новые ошибки.',
+            'description' => 'Установите invalid у Field, aria-invalid="true" у элемента управления и передайте сообщения в Field Error. Одно сообщение отображается как текст; несколько сообщений — как список. Добавьте Field Description для дополнительного контекста.',
+            'note' => '<code>Field Error</code> также может принимать массив строк из валидации, например <code>:errors="$errors->get(\'username\')"</code>. Контейнер имеет <code>role="alert"</code>, поэтому скринридеры объявляют новые ошибки.',
+        ],
+        'interactive-validation' => [
+            'title' => 'Интерактивная валидация',
+            'description' => 'Клиентская форма на Alpine.js. Валидация выполняется при вводе и при отправке. Ошибки связываются с полями через aria-invalid и aria-describedby; предусмотрены состояние успеха и сброс.',
+            'note' => 'Сервер не задействован: всё состояние хранится в Alpine. Field Error сохраняет role="alert", поэтому скринридеры объявляют новые ошибки.',
         ],
         'field-group' => [
             'title' => 'Field Group',
@@ -56,7 +61,7 @@ return [
       <ul class="mt-2 list-disc space-y-1 pl-5">
         <li><code>x-ui::field-label</code> — нативная метка с отступами field; пропы: <code>for</code>.</li>
         <li><code>x-ui::field-description</code> — приглушённый вспомогательный текст.</li>
-        <li><code>x-ui::field-error</code> — сообщение об ошибке с <code>role=&quot;alert&quot;</code>; проп: <code>errors</code> (массив строк или объектов с ключом <code>message</code>); или используйте слот по умолчанию.</li>
+        <li><code>x-ui::field-error</code> — сообщение об ошибке с <code>role="alert"</code>; проп: <code>errors</code> (массив строк или объектов с ключом <code>message</code>); или используйте слот по умолчанию.</li>
         <li><code>x-ui::field-content</code> — flex-колонка для Field Title + Field Description в горизонтальных полях.</li>
         <li><code>x-ui::field-title</code> — заголовок, похожий на метку, для опций чекбокса, переключателя и радио.</li>
         <li><code>x-ui::field-group</code> — вертикальный стек с большим отступом; контекст container query для адаптивных полей.</li>

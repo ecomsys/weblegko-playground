@@ -43,17 +43,25 @@
   @if ($prev || $next)
     <nav aria-label="{{ __('Documentation pages', 'sage') }}" class="grid gap-3 border-t border-border pt-6 sm:grid-cols-2">
       @if ($prev)
-        <a href="{{ $prev['url'] }}" class="group rounded-xl border border-border p-3 transition-colors hover:bg-muted/50">
-          <span class="text-xs text-muted-foreground">{{ __('Previous', 'sage') }}</span>
-          <span class="mt-1 block text-sm font-medium text-foreground group-hover:underline">{{ $prev['label'] }}</span>
+        <a href="{{ $prev['url'] }}" aria-label="{{ __('Previous', 'sage') }}: {{ $prev['label'] }}"
+          class="group flex items-center gap-3 rounded-xl border border-border p-3 transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:bg-muted">
+          <x-ui::icon name="chevrons-left" class="size-11 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" stroke-width="2.5" />
+          <span class="min-w-0">
+            <span class="text-xs text-muted-foreground">{{ __('Previous', 'sage') }}</span>
+            <span class="mt-1 block truncate text-sm font-medium text-foreground group-hover:underline">{{ $prev['label'] }}</span>
+          </span>
         </a>
       @else
         <div></div>
       @endif
       @if ($next)
-        <a href="{{ $next['url'] }}" class="group rounded-xl border border-border p-3 transition-colors hover:bg-muted/50 sm:text-right">
-          <span class="text-xs text-muted-foreground">{{ __('Next', 'sage') }}</span>
-          <span class="mt-1 block text-sm font-medium text-foreground group-hover:underline">{{ $next['label'] }}</span>
+        <a href="{{ $next['url'] }}" aria-label="{{ __('Next', 'sage') }}: {{ $next['label'] }}"
+          class="group flex items-center justify-end gap-3 rounded-xl border border-border p-3 transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:bg-muted sm:text-right">
+          <span class="min-w-0">
+            <span class="text-xs text-muted-foreground">{{ __('Next', 'sage') }}</span>
+            <span class="mt-1 block truncate text-sm font-medium text-foreground group-hover:underline">{{ $next['label'] }}</span>
+          </span>
+          <x-ui::icon name="chevrons-right" class="size-11 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" stroke-width="2.5" />
         </a>
       @endif
     </nav>

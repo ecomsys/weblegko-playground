@@ -13,6 +13,69 @@ use Illuminate\Support\Facades\Vite;
  *
  * WordPress загружает файл текущей локали при первом обращении к text domain.
  */
+add_action('rest_api_init', function () {
+    register_rest_route('weblegko/v1', '/icons', [
+        'methods' => 'GET',
+        'permission_callback' => '__return_true',
+        'callback' => function (\WP_REST_Request $request) {
+            $iconDir = base_path('vendor/mallardduck/blade-lucide-icons/resources/svg/icons');
+            $allIcons = [];
+
+            if (is_dir($iconDir)) {
+                $allIcons = collect(glob($iconDir . '/*.svg'))
+                    ->map(fn($file) => pathinfo($file, PATHINFO_FILENAME))
+                    ->sort()
+                    ->values()
+                    ->all();
+            }
+
+            $query = trim(sanitize_text_field((string) $request->get_param('q')));
+
+            if ($query === '') {
+                $matches = $allIcons;
+            } else {
+                $matches = \App\Support\IconSearch::rank($allIcons, $query);
+            }
+
+            $limit = (int) $request->get_param('limit');
+            if ($limit < 1 || $limit > 96) {
+                $limit = 96;
+            }
+
+            $shown = array_slice($matches, 0, $limit);
+            $suggestions = array_slice($matches, 0, 10);
+
+            $html = '';
+            if (function_exists('view')) {
+                $html = view('playground.partials.icon-results', [
+                    'shown' => $shown,
+                    'matches' => $matches,
+                    'allIcons' => $allIcons,
+                    'query' => $query,
+                ])->render();
+            }
+
+            return new \WP_REST_Response([
+                'suggestions' => $suggestions,
+                'html' => $html,
+                'count' => count($matches),
+                'total' => count($allIcons),
+                'shown' => count($shown),
+            ], 200);
+        },
+        'args' => [
+            'q' => [
+                'sanitize_callback' => 'sanitize_text_field',
+                'default' => '',
+            ],
+            'limit' => [
+                'sanitize_callback' => 'absint',
+                'default' => 96,
+            ],
+        ],
+    ]);
+});
+
 add_action('after_setup_theme', function () {
     load_theme_textdomain('sage', get_template_directory() . '/languages');
 }, 5);

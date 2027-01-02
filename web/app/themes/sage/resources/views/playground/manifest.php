@@ -373,5 +373,121 @@ return [
             'label' => "Date Time Picker",
             'icon' => "calendar-clock",
         ],
+        "gallery" => [
+            'label' => "Gallery",
+            'icon' => "images",
+        ],
+        "lightbox" => [
+            'label' => "Lightbox",
+            'icon' => "maximize-2",
+        ],
+        "star-rating" => [
+            'label' => "Star Rating",
+            'icon' => "star",
+        ],
+        "rating-input" => [
+            'label' => "Rating Input",
+            'icon' => "star-half",
+        ],
+        "quantity-selector" => [
+            'label' => "Quantity Selector",
+            'icon' => "sliders-horizontal",
+        ],
+        "price-display" => [
+            'label' => "Price Display",
+            'icon' => "tag",
+        ],
+        "product-badge" => [
+            'label' => "Product Badge",
+            'icon' => "badge",
+        ],
+        "color-swatches" => [
+            'label' => "Color Swatches",
+            'icon' => "palette",
+        ],
+        "product-variants" => [
+            'label' => "Product Variants",
+            'icon' => "layers",
+        ],
+        "before-after-slider" => [
+            'label' => "Before / After Slider",
+            'icon' => "columns-2",
+        ],
+        "stock-indicator" => [
+            'label' => "Stock Indicator",
+            'icon' => "package-check",
+        ],
+        "product-card" => [
+            'label' => "Product Card",
+            'icon' => "shopping-bag",
+        ],
+        "product-comparison" => [
+            'label' => "Product Comparison",
+            'icon' => "columns-3",
+        ],
+        "review-card" => [
+            'label' => "Review Card",
+            'icon' => "message-square",
+        ],
+        "review-summary" => [
+            'label' => "Review Summary",
+            'icon' => "star",
+        ],
+        "image-cropper" => [
+            'label' => "Image Cropper",
+            'icon' => "crop",
+        ],
+        "video-player" => [
+            'label' => "Video Player",
+            'icon' => "film",
+        ],
+        "file-preview" => [
+            'label' => "File Preview",
+            'icon' => "file-text",
+        ],
+        "file-upload" => [
+            'label' => "File Upload",
+            'icon' => "upload",
+        ],
+        "dropzone" => [
+            'label' => "Dropzone",
+            'icon' => "upload-cloud",
+        ],
+        "phone-input" => [
+            'label' => "Phone Input",
+            'icon' => "phone",
+        ],
+        "password-strength" => [
+            'label' => "Password Strength",
+            'icon' => "lock",
+        ],
+        "form-wizard" => [
+            'label' => "Form Wizard",
+            'icon' => "list-checks",
+        ],
+        "signature-pad" => [
+            'label' => "Signature Pad",
+            'icon' => "pen-tool",
+        ],
+        "copy-to-clipboard" => [
+            'label' => "Copy to Clipboard",
+            'icon' => "clipboard-copy",
+        ],
+        "countdown" => [
+            'label' => "Countdown",
+            'icon' => "timer",
+        ],
+        "timeline" => [
+            'label' => "Timeline",
+            'icon' => "git-commit-horizontal",
+        ],
+        "stats-counter" => [
+            'label' => "Stats Counter",
+            'icon' => "hash",
+        ],
+        "cookie-consent" => [
+            'label' => "Cookie Consent",
+            'icon' => "cookie",
+        ],
     ],
 ];

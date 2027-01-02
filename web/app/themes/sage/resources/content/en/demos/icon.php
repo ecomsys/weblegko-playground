@@ -7,7 +7,7 @@ return [
     'examples' => [
         'search-the-lucide-catalog' => [
             'title' => 'Search the Lucide catalog',
-            'description' => 'Type part of an icon name and submit the form. The page renders up to 96 matching icons; the full catalog is not pushed to the browser as one block of SVGs. Click an icon name to open it in the preview panel.',
+            'description' => 'Type part of an icon name and submit the form. The page renders up to 96 matching icons. Click an icon to open its preview and copy dialog without reloading the page.',
             'note' => 'Catalog size is derived from the SVG files installed by Composer, not from a hand-written list.',
         ],
         'preview-and-copy' => [
