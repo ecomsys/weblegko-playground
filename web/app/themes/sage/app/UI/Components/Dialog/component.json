@@ -1,0 +1,11 @@
+{
+    "name": "dialog",
+    "title": "Dialog",
+    "version": "1.0.0",
+    "category": "Overlays",
+    "dependencies": [
+        "icon"
+    ],
+    "optional": [],
+    "aliases": []
+}

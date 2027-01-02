@@ -3,11 +3,12 @@
 /* Unlayered so utilities can override WordPress's unlayered theme.json and block styles */
 @import "tailwindcss/utilities.css";
 @import "../../vendor/weblegko/ui/resources/css/weblegko-ui.css";
+@import "./weblegko-ui.generated.css";
 
 @source "../../app/**/*.php";
 @source "../**/*.blade.php";
 @source "../**/*.js";
-/* Weblegko UI library sources */
-@source "../../vendor/weblegko/ui/resources/views/**/*.blade.php";
-@source "../../vendor/weblegko/ui/src/**/*.php";
-@source "../../vendor/weblegko/ui/resources/js/**/*.js";
+/* Local installed Weblegko UI components */
+@source "../../app/UI/Components/**/*.blade.php";
+@source "../../app/UI/Components/**/*.php";
+@source "../../app/UI/Components/**/*.js";

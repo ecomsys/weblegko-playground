@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cfac7676075f741f44da160411980e83",
+    "content-hash": "9d6fa7acaf75e48d11c6aaa254f41a08",
     "packages": [
         {
             "name": "blade-ui-kit/blade-icons",
@@ -7080,11 +7080,11 @@
         },
         {
             "name": "weblegko/ui",
-            "version": "dev-main",
+            "version": "dev-feature/component-architecture",
             "dist": {
                 "type": "path",
                 "url": "../../../../../weblegko-ui",
-                "reference": "8f2bf026a40c212e80b30e598b3bba0b580eefdc"
+                "reference": "c65627e2c342965608e886a1f6e56d3ebb821a48"
             },
             "require": {
                 "blade-ui-kit/blade-icons": "^1.9",
@@ -7134,6 +7134,7 @@
                 "wordpress"
             ],
             "transport-options": {
+                "symlink": true,
                 "relative": true
             }
         }

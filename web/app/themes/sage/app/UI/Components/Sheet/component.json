@@ -1,0 +1,12 @@
+{
+    "name": "sheet",
+    "title": "Sheet",
+    "version": "1.0.0",
+    "category": "Overlays",
+    "dependencies": [
+        "dialog",
+        "icon"
+    ],
+    "optional": [],
+    "aliases": []
+}

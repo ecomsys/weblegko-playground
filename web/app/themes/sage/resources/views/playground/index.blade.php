@@ -175,18 +175,20 @@ weblegko-ui/
     <div class="space-y-3">
       <h3 class="text-sm font-medium text-foreground">1. Add the package to your theme</h3>
       <p class="text-sm leading-relaxed text-muted-foreground">
-        The package is not published on Packagist yet. Add it as a local path repository in your theme composer.json
-        and require the dev version.
+        The package is not published on Packagist yet. Add the Weblegko UI repository as a Composer VCS repository
+        in your theme composer.json and require the dev version. Component sources are installed separately from
+        the published Registry into app/UI/Components/.
       </p>
       <x-playground.doc-code title="composer.json (theme)">
 @verbatim
 "repositories": [
   {
-    "type": "path",
-    "url": "/absolute/path/to/weblegko-ui",
-    "options": { "symlink": true }
+    "type": "vcs",
+    "url": "https://github.com/ecomsys/weblegko-ui"
   }
 ],
+"minimum-stability": "dev",
+"prefer-stable": true,
 "require": {
   "weblegko/ui": "@dev"
 }
@@ -195,6 +197,7 @@ weblegko-ui/
       <x-playground.doc-code title="Terminal">
 @verbatim
 composer update weblegko/ui
+wp acorn weblegko:add button
 @endverbatim
       </x-playground.doc-code>
     </div>
@@ -207,16 +210,17 @@ composer update weblegko/ui
 @import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css";
 @import "../../vendor/weblegko/ui/resources/css/weblegko-ui.css";
+@import "./weblegko-ui.generated.css";
 
-@source "../../vendor/weblegko/ui/resources/views/**/*.blade.php";
-@source "../../vendor/weblegko/ui/src/**/*.php";
-@source "../../vendor/weblegko/ui/resources/js/**/*.js";
+@source "../../app/UI/Components/**/*.blade.php";
+@source "../../app/UI/Components/**/*.php";
+@source "../../app/UI/Components/**/*.js";
 @endverbatim
       </x-playground.doc-code>
       <x-playground.doc-code title="resources/js/app.js">
 @verbatim
 import Alpine from 'alpinejs';
-import { install } from '../../vendor/weblegko/ui/resources/js/ui.js';
+import { install } from './weblegko-ui.generated.js';
 
 window.Alpine = Alpine;
 install(Alpine);

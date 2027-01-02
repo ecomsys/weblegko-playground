@@ -1,0 +1,16 @@
+{
+    "name": "file-upload",
+    "title": "File Upload",
+    "version": "1.0.0",
+    "category": "Weblegko Addons",
+    "dependencies": [
+        "button",
+        "field",
+        "file-preview",
+        "icon",
+        "input",
+        "progress"
+    ],
+    "optional": [],
+    "aliases": []
+}

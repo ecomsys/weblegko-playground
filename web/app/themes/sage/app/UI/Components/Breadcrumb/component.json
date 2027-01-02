@@ -1,0 +1,11 @@
+{
+    "name": "breadcrumb",
+    "title": "Breadcrumb",
+    "version": "1.0.0",
+    "category": "Navigation",
+    "dependencies": [
+        "icon"
+    ],
+    "optional": [],
+    "aliases": []
+}

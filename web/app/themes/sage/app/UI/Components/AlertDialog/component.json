@@ -1,0 +1,11 @@
+{
+    "name": "alert-dialog",
+    "title": "Alert Dialog",
+    "version": "1.0.0",
+    "category": "Overlays",
+    "dependencies": [
+        "dialog"
+    ],
+    "optional": [],
+    "aliases": []
+}

@@ -1,0 +1,11 @@
+{
+    "name": "carousel",
+    "title": "Carousel",
+    "version": "1.0.0",
+    "category": "Layout",
+    "dependencies": [
+        "icon"
+    ],
+    "optional": [],
+    "aliases": []
+}

@@ -1,0 +1,11 @@
+{
+    "name": "code-block",
+    "title": "Code Block",
+    "version": "1.0.0",
+    "category": "Data Display",
+    "dependencies": [
+        "icon"
+    ],
+    "optional": [],
+    "aliases": []
+}

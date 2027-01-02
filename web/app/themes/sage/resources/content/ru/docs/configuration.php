@@ -112,9 +112,11 @@ return [
     </p>
     <x-playground.doc-code :title="$codeTitles[\'configuration.2\']" :code="$snippets[\'configuration.2\']" />
     <x-playground.note title="CSS и JavaScript не публикуются">
-      У провайдера нет тега публикации ассетов для CSS или JS. Тема импортирует файлы библиотеки из пути
-      Composer-пакета через Vite. Копируйте и редактируйте их в теме только если вы намеренно форкаете;
-      иначе используйте CSS-переменные и классы Tailwind.
+      У провайдера нет тега публикации ассетов для CSS или JS. Core CSS и runtime тема импортирует из
+      Composer-пакета через Vite; не редактируйте файлы в vendor. Установленные компоненты находятся в
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/</code>,
+      и их Blade, CSS и JS можно редактировать напрямую. Generated-файлы пересобираются командой
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">wp acorn weblegko:sync</code>.
     </x-playground.note>
   </section>
 

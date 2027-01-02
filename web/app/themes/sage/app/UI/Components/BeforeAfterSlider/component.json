@@ -1,0 +1,11 @@
+{
+    "name": "before-after-slider",
+    "title": "Before / After Slider",
+    "version": "1.0.0",
+    "category": "Weblegko Addons",
+    "dependencies": [
+        "icon"
+    ],
+    "optional": [],
+    "aliases": []
+}

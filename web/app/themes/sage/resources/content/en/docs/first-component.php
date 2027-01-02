@@ -7,7 +7,7 @@ return [
         'first-component.1' => 'Blade',
         'first-component.2' => 'Blade',
         'first-component.3' => 'Blade — default slot',
-        'first-component.4' => 'resources/views/components/panel.blade.php',
+        'first-component.4' => 'app/UI/Components/Panel/panel.blade.php',
         'first-component.5' => 'Blade — named and default slots',
         'first-component.6' => 'Blade',
         'first-component.7' => 'Blade',
@@ -17,11 +17,13 @@ return [
     'body' => '  <section class="space-y-3">
     <h2 class="text-base font-semibold tracking-tight text-foreground">Your first interface</h2>
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      After the package and assets are connected, use any component in a Blade template with the
+      After Core and assets are connected, install the component you need from the Registry, for example
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">wp acorn weblegko:add button</code>,
+      and use it in a Blade template with the
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">ui::</code> prefix.
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">&lt;x-ui::button&gt;</code>
-      maps to the class <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">Weblegko\\UI\\Components\\Button</code>
-      and its Blade template.
+      maps to the local <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">App\\UI\\Components\\Button\\Button</code>
+      class and the <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/Button/button.blade.php</code> template.
     </p>
     <div class="rounded-xl border border-border bg-background p-4">
       <div class="flex flex-wrap items-center gap-2">
@@ -34,7 +36,8 @@ return [
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
       Subcomponents use kebab-case names too. For example,
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">&lt;x-ui::dialog-trigger&gt;</code>
-      maps to <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">Weblegko\\UI\\Components\\DialogTrigger</code>.
+      maps to <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">App\\UI\\Components\\Dialog\\DialogTrigger</code>
+      (install Dialog with <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">wp acorn weblegko:add dialog</code>).
       Two components use aliases because their names are reserved words in PHP:
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">&lt;x-ui::switch&gt;</code>
       uses the class <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">SwitchControl</code> and

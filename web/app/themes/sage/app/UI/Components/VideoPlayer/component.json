@@ -1,0 +1,9 @@
+{
+    "name": "video-player",
+    "title": "Video Player",
+    "version": "1.0.0",
+    "category": "Weblegko Addons",
+    "dependencies": [],
+    "optional": [],
+    "aliases": []
+}

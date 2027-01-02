@@ -1,0 +1,11 @@
+{
+    "name": "stats-counter",
+    "title": "Stats Counter",
+    "version": "1.0.0",
+    "category": "Weblegko Addons",
+    "dependencies": [
+        "icon"
+    ],
+    "optional": [],
+    "aliases": []
+}

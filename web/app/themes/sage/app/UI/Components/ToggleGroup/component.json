@@ -1,0 +1,11 @@
+{
+    "name": "toggle-group",
+    "title": "Toggle Group",
+    "version": "1.0.0",
+    "category": "Actions",
+    "dependencies": [
+        "toggle"
+    ],
+    "optional": [],
+    "aliases": []
+}

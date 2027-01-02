@@ -40,9 +40,9 @@ $c = app(\App\Content\ContentRepository::class)->demo('trace')
       </x-ui::trace-collapsible-trigger>
       <x-ui::trace-collapsible-content>
         <div class="grid gap-1.5 text-sm">
-          <div class="font-mono text-xs">resources/views/components/trace.blade.php</div>
-          <div class="font-mono text-xs">resources/views/components/trace-line.blade.php</div>
-          <div class="font-mono text-xs">resources/js/components/questionnaire.js</div>
+          <div class="font-mono text-xs">app/UI/Components/Trace/trace.blade.php</div>
+          <div class="font-mono text-xs">app/UI/Components/Trace/trace-line.blade.php</div>
+          <div class="font-mono text-xs">app/UI/Components/Questionnaire/questionnaire.js</div>
         </div>
       </x-ui::trace-collapsible-content>
     </x-ui::trace-collapsible>
@@ -97,9 +97,9 @@ Done in 2.8s" wrap />
       </x-ui::trace-collapsible-trigger>
       <x-ui::trace-collapsible-content>
         <div class="grid gap-1.5 text-sm">
-          <div class="font-mono text-xs">resources/views/components/trace.blade.php</div>
-          <div class="font-mono text-xs">resources/views/components/trace-line.blade.php</div>
-          <div class="font-mono text-xs">resources/js/components/questionnaire.js</div>
+          <div class="font-mono text-xs">app/UI/Components/Trace/trace.blade.php</div>
+          <div class="font-mono text-xs">app/UI/Components/Trace/trace-line.blade.php</div>
+          <div class="font-mono text-xs">app/UI/Components/Questionnaire/questionnaire.js</div>
         </div>
       </x-ui::trace-collapsible-content>
     </x-ui::trace-collapsible>

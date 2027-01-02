@@ -7,7 +7,7 @@ return [
         'first-component.1' => 'Blade',
         'first-component.2' => 'Blade',
         'first-component.3' => 'Blade — слот по умолчанию',
-        'first-component.4' => 'resources/views/components/panel.blade.php',
+        'first-component.4' => 'app/UI/Components/Panel/panel.blade.php',
         'first-component.5' => 'Blade — именованные и слот по умолчанию',
         'first-component.6' => 'Blade',
         'first-component.7' => 'Blade',
@@ -17,11 +17,13 @@ return [
     'body' => '  <section class="space-y-3">
     <h2 class="text-base font-semibold tracking-tight text-foreground">Ваш первый интерфейс</h2>
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      После подключения пакета и ассетов используйте любой компонент в Blade-шаблоне с префиксом
+      После подключения Core и ассетов установите нужный компонент из Registry, например
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">wp acorn weblegko:add button</code>,
+      и используйте его в Blade-шаблоне с префиксом
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">ui::</code>.
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">&lt;x-ui::button&gt;</code>
-      соответствует классу <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">Weblegko\\UI\\Components\\Button</code>
-      и его Blade-шаблону.
+      соответствует локальному классу <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">App\\UI\\Components\\Button\\Button</code>
+      и шаблону <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/Button/button.blade.php</code>.
     </p>
     <div class="rounded-xl border border-border bg-background p-4">
       <div class="flex flex-wrap items-center gap-2">
@@ -34,7 +36,8 @@ return [
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
       Подкомпоненты тоже используют kebab-case. Например,
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">&lt;x-ui::dialog-trigger&gt;</code>
-      соответствует <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">Weblegko\\UI\\Components\\DialogTrigger</code>.
+      соответствует <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">App\\UI\\Components\\Dialog\\DialogTrigger</code>
+      (установите Dialog командой <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">wp acorn weblegko:add dialog</code>).
       Два компонента используют алиасы, потому что их имена — зарезервированные слова в PHP:
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">&lt;x-ui::switch&gt;</code>
       использует класс <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">SwitchControl</code>, а

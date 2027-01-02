@@ -1,0 +1,13 @@
+{
+    "name": "review-card",
+    "title": "Review Card",
+    "version": "1.0.0",
+    "category": "Weblegko Addons",
+    "dependencies": [
+        "icon",
+        "product-badge",
+        "star-rating"
+    ],
+    "optional": [],
+    "aliases": []
+}

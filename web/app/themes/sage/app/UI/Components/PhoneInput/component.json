@@ -1,0 +1,13 @@
+{
+    "name": "phone-input",
+    "title": "Phone Input",
+    "version": "1.0.0",
+    "category": "Weblegko Addons",
+    "dependencies": [
+        "field",
+        "input",
+        "native-select"
+    ],
+    "optional": [],
+    "aliases": []
+}

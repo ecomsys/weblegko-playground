@@ -1,0 +1,2469 @@
+{
+    "format": 1,
+    "core_version": null,
+    "components": {
+        "icon": {
+            "version": "1.0.0",
+            "integrity": "sha256:cd276cb9b510b713eb7f50817a9c9f7493afa6193ef8ee0ef7649dd2ad46b32a",
+            "files": {
+                "Icon.php": "sha256:ec34e5b13e4d2c2868fceaf601955d5e31167d74c7bd6d87205f2b5290e83296",
+                "component.json": "sha256:0a0999a7eb81de4563c3380f40fffbdd22ec62262199514edf634431e37a18ce"
+            },
+            "manifest": {
+                "name": "icon",
+                "title": "Icon",
+                "version": "1.0.0",
+                "category": "Icons",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "accordion": {
+            "version": "1.0.0",
+            "integrity": "sha256:7bb59b86bb70d036056c15f9003c1f444033b8b80542e28017e788e05102bc69",
+            "files": {
+                "Accordion.php": "sha256:37e19cd61a564472221139c5f1bfdb91645ceebeac30d6b28e58092fc0a43066",
+                "AccordionContent.php": "sha256:0acbbc81b8dd8d96de3b469d1bbb96ce662b6d46ca273317e3a66cae0490851f",
+                "AccordionItem.php": "sha256:244e8b94d1b9b9178dac9d252bed5e740d1d654910d31d44a61fb54222b282d2",
+                "AccordionTrigger.php": "sha256:268c8a6f1e46f404b0849780d81ed98663d20e5afeb9416ccd86e17712e2b1a9",
+                "accordion-content.blade.php": "sha256:2d26adf35e0a276d072118d8abd568b3a02498e0da6f626993552a1d3612298b",
+                "accordion-item.blade.php": "sha256:7e568d3e99eb73c919a5d9301ec28fef7b46403599c648f239974fe4dbf86d3d",
+                "accordion-trigger.blade.php": "sha256:2f8d994ee4b33183f18de24aad2062e4a6e781b61b8344d6908a6b224c12cce5",
+                "accordion.blade.php": "sha256:286f2556fac8283b8d00034e1fba6a7e2189fbebd8895a538f14f2cb0a502e52",
+                "accordion.css": "sha256:177410c3870638424a7c6fc3b78dc128839361fd1f444e653c33f57672e2737b",
+                "accordion.js": "sha256:1665fe3296f7b621e9dc1151315883cca87d865aeeb9a98fd32fc3d12cf4b752",
+                "component.json": "sha256:86c27976bee2c2de0cc6981b57b6204b24284b9065d1281cd00bce9851eb3abe"
+            },
+            "manifest": {
+                "name": "accordion",
+                "title": "Accordion",
+                "version": "1.0.0",
+                "category": "Navigation",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "alert": {
+            "version": "1.0.0",
+            "integrity": "sha256:003a43732caca615fa8d768e9650fc2960280b3d3a30b65caad3548ccd00b282",
+            "files": {
+                "Alert.php": "sha256:241187d33b6ccb7918e16184e17478a5cad52ed33672e69fec9bf7edf8b56079",
+                "AlertAction.php": "sha256:2c182032522959b0ea3dd20ef1ed6de8ae4c0954854d78ad5b935c876a5e0ea4",
+                "AlertDescription.php": "sha256:49e0962e05939f16b4335de0bc79a319480507be9166d7e3fe6f31d1ffaaa151",
+                "AlertTitle.php": "sha256:dd2b4e3d28f7d88ecf5a0f3af43ebfc70871d41b14507e551ba19bb5cb51395c",
+                "alert-action.blade.php": "sha256:0205b96f337bb03849fa0674907f8683636410ff40c8228aa77691014b8bbeee",
+                "alert-description.blade.php": "sha256:7817e4a7f46a5a45d9802e5057cae8634353237c6f8bb392052651e0b12a8f1e",
+                "alert-title.blade.php": "sha256:af40024685acf73482b2de4e92673a9a6a9e7a78b11b337ef3d9420a31ebd566",
+                "alert.blade.php": "sha256:4b6a98622fcb93255a5bc8a754fbc448e0e92cb2d18639d0a364af9727786903",
+                "alert.js": "sha256:6d54bbad1be7d4c1033700db932b20e82b7104f700b52009bb3fb6001ee41af9",
+                "component.json": "sha256:73a60f3b5f693cf875f9655ed13273d472e6231afc85fbd07f75ce25e769ede9"
+            },
+            "manifest": {
+                "name": "alert",
+                "title": "Alert",
+                "version": "1.0.0",
+                "category": "Feedback",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "dialog": {
+            "version": "1.0.0",
+            "integrity": "sha256:b7277310b08ebaaf2e7567ffcc40a82bde66cf1df3b66a7b93fbd688d9956bc6",
+            "files": {
+                "Dialog.php": "sha256:17bdef25e8601dbe4bb2ec3a87298c109fc3ba3cdbf8ebc02b8efb859b9ff3a8",
+                "DialogClose.php": "sha256:3825c2e96cc3c6dd90e5e8bb1878694831b479545e0868920ce629f15ccc9912",
+                "DialogContent.php": "sha256:f5dff961782d41eb866642ab3226064ab5b4a84a0a53c4a2930b50d0e85f9e70",
+                "DialogDescription.php": "sha256:a73b396ecf9c0ac48df68a7b9b614d317f909dd1e9b3fd920ec163d9c367b081",
+                "DialogFooter.php": "sha256:9692a278384ff46dbb61ae8aaac68de0dfa7baf37567a6e99f0a476484b8e44e",
+                "DialogHeader.php": "sha256:28fd94b86e60b2554c1915f516ed0bb89902d507475ae3215480116f4042a286",
+                "DialogTitle.php": "sha256:d6a882cc29da26f76f80fa0124ccc3c8a558466cb078b89dbc9e8d77acc73fd5",
+                "DialogTrigger.php": "sha256:4853dde80e5750b4f3d1b74be316b8d0b8cf6818de3b300a168241c368da3a70",
+                "component.json": "sha256:49778c0e9351ca006117dfd0a553eef7f683a94a127c8c3739d431b2208f9f86",
+                "dialog-close.blade.php": "sha256:0daac85b0f5b12db26d51911f73842f29164e104e34869b3091a80fa73e7c4fa",
+                "dialog-content.blade.php": "sha256:0f7f931036092095dfca05ad5d20be57d20b29b07f95477f05e637fc0f58a462",
+                "dialog-description.blade.php": "sha256:740fdd87352ef93693c7c574cfe63a510ba01a41d8bbaf4702c69da254470896",
+                "dialog-footer.blade.php": "sha256:ed976cef1321702950abd94c5fe5c0c870e32ad17ebe5ea8d7e3bb2637fab7f4",
+                "dialog-header.blade.php": "sha256:5c10a818655ce39b6f8736a380eb42d4c325852aed0401cc2f68ee908d422ba5",
+                "dialog-title.blade.php": "sha256:1725545e5e8665983bd0b2748799a9e17f489fd09a35c1ef927a90c85f767721",
+                "dialog-trigger.blade.php": "sha256:76ce249fc6c63ea267939bf1cb8064624309eea425127c89eafffaa72163cd93",
+                "dialog.blade.php": "sha256:05435bef45800b243294a02517e9f0f71ab7ed29f408fe4e189625a691a5cf7a",
+                "dialog.js": "sha256:0b3d8de9f1c7a2aa9bc047e92ff231cb6d870a20402bdfb14269430374a0c688"
+            },
+            "manifest": {
+                "name": "dialog",
+                "title": "Dialog",
+                "version": "1.0.0",
+                "category": "Overlays",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "alert-dialog": {
+            "version": "1.0.0",
+            "integrity": "sha256:63533427d6ecb6ffffc33e241b9fdbe6754c9f13c2bdb2c391b01c0ab3b9651b",
+            "files": {
+                "AlertDialog.php": "sha256:47c994be29d81d76f8b98198308df86f6f1a070e1f04c5e38ab6d0425e66a42e",
+                "AlertDialogAction.php": "sha256:4d5b3398da1e4cafe45389b2260e734ce4492e73d8482a7e65fdafe02650e0a9",
+                "AlertDialogCancel.php": "sha256:79e8576a579219adb7fba630d773809fb1051e7082db1c16cf9a67eadd16f4ce",
+                "AlertDialogContent.php": "sha256:d213acefa32dc735d0a29017183372dea1ca2bd96567c15e5c61e76956f06162",
+                "AlertDialogDescription.php": "sha256:9cf476783cffea0c851d41506d2f3a9a2c62130e0ef64ec2e5e9f926875c3f89",
+                "AlertDialogFooter.php": "sha256:994970e3df3a2662201d6a40a29a5eddf9fbc9eb9cadea39db8e1c38b94de988",
+                "AlertDialogHeader.php": "sha256:59c14e41709e768e9a01bf42e2c1aaaf7de4cb2958e73fa39543d5866fc09a55",
+                "AlertDialogTitle.php": "sha256:6e92e7fb67ee2023c6afaad5e316a77dfc5f14b10674b02f76f6a0386f56d4a1",
+                "AlertDialogTrigger.php": "sha256:95e8cfcf6bb4961da809d43044d3e1691816559d4d8b0999717f8915b3ca8c67",
+                "alert-dialog-action.blade.php": "sha256:4072d85c8de54fa1cde2240c271cee0eca1be0363a02a32e931ead7c0486b058",
+                "alert-dialog-cancel.blade.php": "sha256:4d2046ae67aec00d291732a0fd31d78e7b4bcb22dd1a7d86aed365ce6a840935",
+                "alert-dialog-content.blade.php": "sha256:4b63fb84a7948a34d6685db098a4e6f948950b63be06746972cabddd09846106",
+                "alert-dialog-description.blade.php": "sha256:ecf6707962d300838fc56bc5e619741add136c32d38cd116b5df4d9dd62d68d7",
+                "alert-dialog-footer.blade.php": "sha256:90323f4019ad2ac701dbbef13dbcc9ab8a6dba5967559a017cde2a0c534e4446",
+                "alert-dialog-header.blade.php": "sha256:090cfd6bc6dade077ce0dbe0177839d0e0df50e2eef9d26906370f6ee5c40b55",
+                "alert-dialog-title.blade.php": "sha256:6a3aa7168f8e0131dcc08b6e232e18f48e993479125a6216e19d77c39fea52c1",
+                "alert-dialog-trigger.blade.php": "sha256:f5afd6ce3fcdf7b459c5c2c2e08fedd28f96ca4468b5df3af7aea9ce5a05b2f5",
+                "alert-dialog.blade.php": "sha256:d2f3bdb0b7fb237540e8439941f63685b1d0d969891e7155fb3e08d0142e85b0",
+                "component.json": "sha256:76f867483b23472b31257c7224320f6a85024a1ea65f66b10e0ef9648c2c9f46"
+            },
+            "manifest": {
+                "name": "alert-dialog",
+                "title": "Alert Dialog",
+                "version": "1.0.0",
+                "category": "Overlays",
+                "dependencies": [
+                    "dialog"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "aspect-ratio": {
+            "version": "1.0.1",
+            "integrity": "sha256:4226563362fa8dfc0f352e17237c98a41cd8e53d555806849adb9960b4be0340",
+            "files": {
+                "AspectRatio.php": "sha256:46ad21ccb3adaaa3c485144fff152943142e5ade479417e587f9e8c407de0733",
+                "aspect-ratio.blade.php": "sha256:c0a89543cb29878d63fb37b71922fcb6d215b7dfd9a23d1a2e8d9d73916b37fe",
+                "component.json": "sha256:f1ec37fef56476804aac6f8f9adee1c24eaeefc219de0efee9ab8f1c201675d1"
+            },
+            "manifest": {
+                "name": "aspect-ratio",
+                "title": "Aspect Ratio",
+                "version": "1.0.1",
+                "category": "Layout",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "button": {
+            "version": "1.0.0",
+            "integrity": "sha256:07d2f82bf9535d01500805e90cf1cfe9db6b8bc34ae3e9f39c20619cd6ee72d8",
+            "files": {
+                "Button.php": "sha256:0af4a708b7b852dc6e4865b77c3c0daa6d537d2c3489d4d204b817473b4ac884",
+                "button.blade.php": "sha256:5b86cabbaa87a8fc7bca33ba408680a70a42efc82789ea21583ebe50d82eef3b",
+                "component.json": "sha256:e7d6e5d8cb2ceb09d7fd4ec95df49b7b6dbef1bd53a9e910e5b0f97ba36d428d"
+            },
+            "manifest": {
+                "name": "button",
+                "title": "Button",
+                "version": "1.0.0",
+                "category": "Actions",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "attachment": {
+            "version": "1.0.0",
+            "integrity": "sha256:3fb00a0417ec8a36c98588231fe4833180b782662c53d1668c9f8988aa3b29d7",
+            "files": {
+                "Attachment.php": "sha256:db11e0098f6679a0d44a9d8e0e8c0f4598125a57702115fc8a0d7ee1864d795f",
+                "AttachmentAction.php": "sha256:36a45383accb9a99405881b4e59bfe2823a75a106df6306bb844bc5a2264ccff",
+                "AttachmentActions.php": "sha256:ba8a60da603eceae08cbac36b2b29823e5b0e54d695a4af1a496122da414daff",
+                "AttachmentContent.php": "sha256:73d9fdb2e1ed454b07e36be58deb14d9e74feff9f401afbfc3686c10008f5f03",
+                "AttachmentDescription.php": "sha256:4ccab6f70bd44bd0795b60c1030b0d3a0a1d54607023070d256f05eb42770787",
+                "AttachmentGroup.php": "sha256:aa786f4ace422317215185b5c80b9b592bc82d54b645aa4d128680b8da78a354",
+                "AttachmentMedia.php": "sha256:613e02c331e684d8ea996bd5cd7e6d852a86b0db0561f43105137a041f9dbc87",
+                "AttachmentTitle.php": "sha256:8437bbf77e4380edcf8bb281d6d384ed464a8ee3d2087fbb39ca2fad1e0e788c",
+                "AttachmentTrigger.php": "sha256:33a10bae359b8af3def2e9d7e519284c568278822e17bf26a2e141dc0d8fd07a",
+                "attachment-action.blade.php": "sha256:e057717cf8493f4d1f07632d9c891f4d921a9284d0ba68b516d942afd3862ed5",
+                "attachment-actions.blade.php": "sha256:5c040bcf7ff07356c017626d4742401c1fecf8f6835e448e1ade29a27e2d28a9",
+                "attachment-content.blade.php": "sha256:947304bb6687865a2d34f8eefdd8393ce3e9eb6051453b7631201553d36879b0",
+                "attachment-description.blade.php": "sha256:e26ae0d38b2b04a342082d9cb602f83cf8cb75d6250ec08e8a3076243c6a84df",
+                "attachment-group.blade.php": "sha256:a12a84a43687a88220bf6e9c8b2e669007a8402ddcdcd7095999df440a839489",
+                "attachment-media.blade.php": "sha256:6162e3e96364774a7f547e458c52c1a3c77e4c5ef6cb9f63055b5440a0ea67b8",
+                "attachment-title.blade.php": "sha256:461954a964adb67e8d7f556e04488041f3e6bbadbfa00ec741ce446436da3469",
+                "attachment-trigger.blade.php": "sha256:57fb462d6ada23f364c375950a101722bc6a374609be74dc6884380c67960eff",
+                "attachment.blade.php": "sha256:c7917463e5dd539fe18ad84871698ce41fcda776ff8965ecc8b2532409b05b9e",
+                "attachment.js": "sha256:1af6f76503b453a6ff4c70303ff6940a169e28bb4e195ceea154611404346e37",
+                "component.json": "sha256:6397bbb3a417daa0d237a4dac6930e24872d0b7ec5d054df13f6faa9733d4bfa"
+            },
+            "manifest": {
+                "name": "attachment",
+                "title": "Attachment",
+                "version": "1.0.0",
+                "category": "Chat",
+                "dependencies": [
+                    "button"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "avatar": {
+            "version": "1.0.0",
+            "integrity": "sha256:638c7c2e6a5e305c9ea34304820e4cbea0440088faca617edb76bdd2caab8262",
+            "files": {
+                "Avatar.php": "sha256:e901bf7931acad0e9852e171c38c0a59ee5ba0cc59755fabd0398a21b350a876",
+                "AvatarFallback.php": "sha256:c4540934218074cd35c01213354d4ae3a2ae647758f1e5a6b015662aa5e16f10",
+                "AvatarImage.php": "sha256:5ef2742a9b2badbf377d73abd3a79795315d217c628ae62e4aca0847d5adf293",
+                "avatar-fallback.blade.php": "sha256:5f4d86eac6547d27d8fcf21e7cf0d718e0cacc18377f8a85600ff307801ddfa7",
+                "avatar-image.blade.php": "sha256:c2020e9f71c26165586fe01f5602c54a066e75c1de246dd7be53d08ef4974229",
+                "avatar.blade.php": "sha256:e289b603a61f4e57fc564dd4d5aff6d9c2487dfdc6d5f06c967e5e8dc0aff671",
+                "avatar.js": "sha256:33de90863e28e4e9ea745ec3bdf88bd208921f852dbd989ddffe7ea4faf12836",
+                "component.json": "sha256:b6326e4c2abac9ff34bba0e256decb8fbf28fe25fc82d41d9619ee2634a6e2a1"
+            },
+            "manifest": {
+                "name": "avatar",
+                "title": "Avatar",
+                "version": "1.0.0",
+                "category": "Data Display",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "badge": {
+            "version": "1.0.0",
+            "integrity": "sha256:9f5da9caafe7fdd39a21aad634ab539abab155d867b56493495db2e045533d34",
+            "files": {
+                "Badge.php": "sha256:3ed55ad468643c74680161049e2844e635864c3676e893d05ae883f8cf4a62cf",
+                "badge.blade.php": "sha256:dcbcc839f4d35f304cd8617c52f2e0fc7acd974c6c57b34ba77721ed45310a60",
+                "component.json": "sha256:9d743a027ac56c07b37ca10815909184df403f783b709d2ccd78906bd48026da"
+            },
+            "manifest": {
+                "name": "badge",
+                "title": "Badge",
+                "version": "1.0.0",
+                "category": "Actions",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "before-after-slider": {
+            "version": "1.0.0",
+            "integrity": "sha256:0f3bad7f8e514eab029c1293f2f1baf1a168e2fd52df3617ba7f3b9fcfd45e18",
+            "files": {
+                "BeforeAfterSlider.php": "sha256:89657d8c2d83775af415edc813b704d96f9cb64c309c3783213805c18c04063f",
+                "before-after-slider.blade.php": "sha256:561d1fd5ff41945aeb1c4a440b85d159db5d2db49b170b6b1752b5dd29466517",
+                "before-after-slider.js": "sha256:ab3190a22e0fd1d57858d38eeeae9d56c19520fa004373dab628f071454f8253",
+                "component.json": "sha256:8bb85add655997cde95dc6028aa50ce8b758a538c683427b6fc4656678647eda"
+            },
+            "manifest": {
+                "name": "before-after-slider",
+                "title": "Before / After Slider",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "breadcrumb": {
+            "version": "1.0.0",
+            "integrity": "sha256:9f46aea944e3df8679872ff38ba4cdb1956498b12ee8c1b2354fb18e717d2156",
+            "files": {
+                "Breadcrumb.php": "sha256:57638b52737b2e7a744b74cd04d43f5445831548cef04e6a0bde0a7d1aaa09a3",
+                "BreadcrumbEllipsis.php": "sha256:6ac42c8ff57b8189bb72b54548c2e8c72683cca9d0614c4a6601ba393a1f151e",
+                "BreadcrumbItem.php": "sha256:847c684b0eb0e6ae551030074a38a1821213e198901dc0c11eb9375ffbf7090c",
+                "BreadcrumbLink.php": "sha256:101b0162a0a0b3e922c10055ebf19d248297fcb15c13d8513ca83357075409b3",
+                "BreadcrumbList.php": "sha256:0be2bb6a40309b71a9343c1db3e2c10256c72b0af842e4f819fcf0ef1baf8ceb",
+                "BreadcrumbPage.php": "sha256:77a02e9ec3b97850a20e59e41fdc36811ba72dd5e8472b1e99c90aed31d15395",
+                "BreadcrumbSeparator.php": "sha256:c7b2b9b55779e10456c22d2d0c639820e59bb5509d00b6eb40631dde7614a4b1",
+                "breadcrumb-ellipsis.blade.php": "sha256:f195e7405e05b6ef8ff9517d23e6e8ca48fde11def26a3febd3891480a130ff4",
+                "breadcrumb-item.blade.php": "sha256:91333c7a79d2f1b4ea95195cb44ac29459a5d2929015334988e3c83f20b02211",
+                "breadcrumb-link.blade.php": "sha256:a9c5d2d788faf205d74296db972d474d7d6fe90e80e70f36113b2d34d40d48d6",
+                "breadcrumb-list.blade.php": "sha256:b5c776a424cc9775a021488bd0c1f1b425ed05f2ec73eb9bdd483a478b59f728",
+                "breadcrumb-page.blade.php": "sha256:90ac6415c8ad5077487022a281100e260f9f666ccf4ed54b1aa21ed126e40e48",
+                "breadcrumb-separator.blade.php": "sha256:1dab0884d59791b247586209039b39877d37d99e55d90b6428b7b1fe13a82883",
+                "breadcrumb.blade.php": "sha256:d9c5bb97abb30b5ab76f8541388706db79500ed956fda3ad899586bfbce80fe6",
+                "component.json": "sha256:9619a014f9b91f1df93ec5cc2c33d0d909e1111fee2e96a2dc376082b21c8774"
+            },
+            "manifest": {
+                "name": "breadcrumb",
+                "title": "Breadcrumb",
+                "version": "1.0.0",
+                "category": "Navigation",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "bubble": {
+            "version": "1.0.0",
+            "integrity": "sha256:e37b5e3fd7aecf99eca1c42fe99a60947f0d3e24f50e326a1c58a17dcd5ea185",
+            "files": {
+                "Bubble.php": "sha256:6cd0ab2a15934e3a497ad0074ec7164ca0814b8be1ceaf4962667664ebb33bc5",
+                "BubbleContent.php": "sha256:25fd173450fea86333efbde515a55b4955f3c9927559de00dce1d4f0d5ab7419",
+                "BubbleGroup.php": "sha256:c35f0258cdb98ce30b15c37961c0758526041a758b1ca6b5d81bdcf5b4370783",
+                "BubbleReactions.php": "sha256:2c092344db28af899b4d507c250e2ef66717ab476b4edcded61ff0074902ed70",
+                "bubble-content.blade.php": "sha256:663b3904f81b08f024eb776e9a2ba2874bdbd9b3739becee2f1c87aec4940f00",
+                "bubble-group.blade.php": "sha256:811231525594ce806bf884e13da25e943f32456e6537041ba1c7e226c84121d0",
+                "bubble-reactions.blade.php": "sha256:7457a0ae0c1fbe58bbad4ebcc1e021ce0ba085b0103b35ad26c121fd7208b621",
+                "bubble.blade.php": "sha256:66a44d348f5eeead843215cc452e93b5a865c6d8ddcb8b10b396c5ce365a58d0",
+                "component.json": "sha256:5b3503fc25fb35a7cbfb3cfe71bc5d58d5071b9b3163b57c578adfbcd0e6de53"
+            },
+            "manifest": {
+                "name": "bubble",
+                "title": "Bubble",
+                "version": "1.0.0",
+                "category": "Chat",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "button-group": {
+            "version": "1.0.0",
+            "integrity": "sha256:05ddc6b4c4ea8957a09d6a1e34263b593d6487a58cfcaff588b37e1aa68ac8fa",
+            "files": {
+                "ButtonGroup.php": "sha256:863da8ef97b05fe3fb28123a108ed93f678b612a0d0d77605f8ea92e4ce1a889",
+                "ButtonGroupSeparator.php": "sha256:e639036b487c25b6851c66d2e6f451aa5143e602e53275ae1278e7bba3ee0f2f",
+                "ButtonGroupText.php": "sha256:ee8e3ca895f548b58ac1c3accc72f7d36807e43471f4a67124adcdf1f2e3f5da",
+                "button-group-separator.blade.php": "sha256:6afb7d73312edb15ccc114e0cf1a30b8342a8c4237ff7f40ec6965c3ebc6840e",
+                "button-group-text.blade.php": "sha256:17adf725470a4225d707b4c213fcb4eebed56c8f3d08ccbc12e7d7890e03749f",
+                "button-group.blade.php": "sha256:1a8187833c9e616dd010084815efe96f77d98a8cae848020a8379b89315db113",
+                "component.json": "sha256:b2806a1c562397489e2c05c6f7e7869dc050504e11688648ed90577c388b5a20"
+            },
+            "manifest": {
+                "name": "button-group",
+                "title": "Button Group",
+                "version": "1.0.0",
+                "category": "Actions",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "calendar": {
+            "version": "1.0.0",
+            "integrity": "sha256:3b44b450364ac8657eb911a9d0d719004abf17e02c70d3adbf2dc185cf02c9c6",
+            "files": {
+                "Calendar.php": "sha256:8ac7771869be596c8e26bb05cbe59e5a42ec3f1e255191a5eee9ac319ef644b9",
+                "calendar.blade.php": "sha256:653b1a0e5b9fabe7f66f298c282d09f536a2a23e8d601df5209108c64054d736",
+                "calendar.js": "sha256:c59c693399d5e811a8c409066c8908414f07cdc30015818891a8e2dde99bc9d7",
+                "component.json": "sha256:636773014318b371a557cb97bfde3030bfb88483fc16490bf1ca4faceb89773b"
+            },
+            "manifest": {
+                "name": "calendar",
+                "title": "Calendar",
+                "version": "1.0.0",
+                "category": "Forms",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "card": {
+            "version": "1.0.0",
+            "integrity": "sha256:3e338357e6515a0eae71414e3b4200fd8278703865d71552087c3f4b340e66cf",
+            "files": {
+                "Card.php": "sha256:97b78f0fae56200447ab70831778593cdd9f895a3d9b5e208a16401340aa0a71",
+                "CardAction.php": "sha256:1e391f395a7bca11a8dccafa97d3a6864c06e436dad93d009b09635574030586",
+                "CardContent.php": "sha256:ff936c4a4ad829713367ca4fe85c09d2a62224a53d2cc09ba7eae8de2ad17b74",
+                "CardDescription.php": "sha256:dfd47a1a6405d54e2f379f361b32afd2458f226af2e8186149bbd895244b40cc",
+                "CardFooter.php": "sha256:de32ccd48a3e3a866a1624a2512a144d5290ef96f3a18e9bebbb7ae83161cbfb",
+                "CardHeader.php": "sha256:5ede22ad113f20157fd0955aea75794f08bb5f242d003a042a72c229ff7f181f",
+                "CardTitle.php": "sha256:79f8e8bd251854e56b5afa19706468ddc84f6096c9fd3762db87c412bfd2977b",
+                "card-action.blade.php": "sha256:dde3acc2ddb87722b6c1d93fbc647cf90db285d5a74bcbc65582292487760e83",
+                "card-content.blade.php": "sha256:c024f344be8288b299181529bf28bf7788d7e570df4674053d367ce5dc2ceb6a",
+                "card-description.blade.php": "sha256:310dba3d3c7b8cdf6a00d0262726e738c90b64c4f7cfb32f7c7d46b1fd2975e5",
+                "card-footer.blade.php": "sha256:5ddb5e1b0a8d731533b4736521590849654b4f26019ea526d0d68ec1d913dbf9",
+                "card-header.blade.php": "sha256:1835bbe3cf3a7c083b4473426d3a174f4858645ded5e154bf0338954d00db5d4",
+                "card-title.blade.php": "sha256:ef2cf441a7ec01c36f34a7d40758d04de4d7fa4dc8e07d11a3eb14a0e6e73b9a",
+                "card.blade.php": "sha256:9a0ec74b1a7f2fa4eea80247f921587e22fa18e3a175871a7ce4eb8e5fa2aadc",
+                "component.json": "sha256:b604acfd9379be7f247f423737552f13e77ced586ad4083add205da051765bf6"
+            },
+            "manifest": {
+                "name": "card",
+                "title": "Card",
+                "version": "1.0.0",
+                "category": "Layout",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "carousel": {
+            "version": "1.0.0",
+            "integrity": "sha256:cc0d44bb9f21767a52e81acf4401558bbe41fac815fe19675381f8938f8d6608",
+            "files": {
+                "Carousel.php": "sha256:fcba65ef6acbf56f96c01f4805721d25c9858492468eaa163b1680ec8961307f",
+                "CarouselContent.php": "sha256:efb501491b38f73a4feaf56f1d75249a8d6223d87ebb8a4420c6ca15e40756e9",
+                "CarouselItem.php": "sha256:dba0feb4b01c54c7e2216fad2d7238c1478430ee6e8f6cecfe66f4487c2c1422",
+                "CarouselNext.php": "sha256:2f2e495f6603dd9793d6ab4563f8567ae5e3d942b14bd91affa1ce74843a311d",
+                "CarouselPrevious.php": "sha256:ae781aded4415ae55d70027f7afc63e3a58fd33bef1f4e632b8af18580e69686",
+                "carousel-content.blade.php": "sha256:20fb55a92fe47a79d39c8672305b86d00d10083fb30b742c596910208842bf82",
+                "carousel-item.blade.php": "sha256:5a78722271efe0f7732a52b4f484ad333d0c90db900076f7babd00cfa60f8401",
+                "carousel-next.blade.php": "sha256:de2eaba30074f621d62c14c2a1b71d821ba484cc181fe4de71a65dfaab74dfe1",
+                "carousel-previous.blade.php": "sha256:3f3d87e27f75958598107d8d7da47af8733f11ae24dbbf6990701be8f802093f",
+                "carousel.blade.php": "sha256:8503074129e671298a1a5e60638dfd18abad2fe04d64b016fce56ba5c9e3e23a",
+                "carousel.js": "sha256:0d21cf8cf513cb080c58f535960dfb07d2ffb8f50f22b0f4a1f84dd6605c1919",
+                "component.json": "sha256:4a7e8fd5e1e75dd097edeb7e0d8009c6cf59d95254c689035403d0fd33370967"
+            },
+            "manifest": {
+                "name": "carousel",
+                "title": "Carousel",
+                "version": "1.0.0",
+                "category": "Layout",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "chart": {
+            "version": "1.0.0",
+            "integrity": "sha256:f0fbd7551313006d9b35962606d0d01a6f25c4c4d0cbcd9a180a215c6caef9e1",
+            "files": {
+                "Chart.php": "sha256:eeefa11e9116c7d1fd059b1620dc0df8114194e0e4340eebdcc42ccd2205ba56",
+                "ChartLegend.php": "sha256:813dc282db460c3e6187fdc9f4b7fb0ced30391abf2bbd601708c642fd586ff4",
+                "ChartLegendItem.php": "sha256:507765bcc1aaf3f0cc2cb3925cd9ed7ba19fd05c991136cca01c40fb58ddb5c9",
+                "ChartTooltip.php": "sha256:d039a8e48d60527cfe346c6eca3fc1e11716ccd7a3bbb2c474edb72ef6df7ec2",
+                "chart-legend-item.blade.php": "sha256:e91788a8202cfa1888e25b0be4e2646bf165d2c0a4695278d6ac35567faee869",
+                "chart-legend.blade.php": "sha256:8c2b571c745a317e258a391887164d3a88621676a9e9aa8cb353bb6a43e404c4",
+                "chart-tooltip.blade.php": "sha256:0d82cebf275bb6673c39bb3b0e2c05efdf216119bd3daa56ae59566b6a6d08cb",
+                "chart.blade.php": "sha256:514b4aa1de9d697830af458a786cf6b4583edabb130860bb0eca6e880c620346",
+                "chart.js": "sha256:703346943fd8b854fc7a6467a80472bbf16149e976fe5f5259978c64f59d0231",
+                "component.json": "sha256:a5c4a9ad17416c45b20df0910410783b77a4c978d5098aba11c9ea2a5be1bc89"
+            },
+            "manifest": {
+                "name": "chart",
+                "title": "Chart",
+                "version": "1.0.0",
+                "category": "Data Display",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "checkbox": {
+            "version": "1.0.0",
+            "integrity": "sha256:63ac923e9a007a2c282635b29cdb300844f9b3f4d66839892ef7a106724be2ce",
+            "files": {
+                "Checkbox.php": "sha256:cb94a50df0411e1c1cfb7630f25648d6d771938360b6434be3d12dc85ac0f75d",
+                "checkbox.blade.php": "sha256:870e7d5928b420a5dc47da1af3c41f73b81e01ae657cf9212a3bbaf19da9e65a",
+                "checkbox.js": "sha256:192e3e48b44398285eead391663bdb310d814417f19551f7c8a7e22cd96a29b5",
+                "component.json": "sha256:18e71aaba4b4b4739c728e3b39c1d254f7ef97f13d4524a7559fcd5a0890aab3"
+            },
+            "manifest": {
+                "name": "checkbox",
+                "title": "Checkbox",
+                "version": "1.0.0",
+                "category": "Forms",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "code-block": {
+            "version": "1.0.0",
+            "integrity": "sha256:6996e9b061adc8232696071dec148d00f7c2c0adfc7a9f299d976785f506e9fe",
+            "files": {
+                "CodeBlock.php": "sha256:af7c1f8b524c1c3b990fea5a26c757c28bc2e0543ac333f91df15fee42ec10cc",
+                "CodeBlockActions.php": "sha256:4781e2e1049380ab53e9675b4027183d892ddbcc30e3e25c9d20f95199c21f1e",
+                "CodeBlockContent.php": "sha256:b1339b7b491512da8ee01ffea4bc2c45c8e2d7ebdc6b0b8f92dfb8208ee520f4",
+                "CodeBlockCopyButton.php": "sha256:cb58b6b18043cfb678805144c6151490ecd7d7896e837edcb27e3979e1d38d7b",
+                "CodeBlockFooter.php": "sha256:c8474519f3f6674108ca87ed1f9f88f7c0069098756eccda5a17775e8f3cee08",
+                "CodeBlockHeader.php": "sha256:ba34cbdc26f612590ea8831d246f8f84e4de0be7080bda5705ec027ccb50b033",
+                "CodeBlockLine.php": "sha256:2657624389b9289ea34846805ad156ba7f95f0829a597a6125e771fef6f7c71d",
+                "CodeBlockTitle.php": "sha256:e98c8f96b00a16a9f8631667d075722b547162778560563b09d1f8d7e692c3d2",
+                "code-block-actions.blade.php": "sha256:ee3b77ce144ed62095115d844d83dd8b13afd7ec81889efc53519faff3933826",
+                "code-block-content.blade.php": "sha256:5df3cae1c11a4b53f9ebbc40483d4259f63ce157ef7cc549ff93bf67ae4abe5b",
+                "code-block-copy-button.blade.php": "sha256:0176c817230c8aa2351a33126fba24acd7a85394ed3f1fb241162cec0ea3d235",
+                "code-block-footer.blade.php": "sha256:7271fbbb248601db7458e2812a1d71cfa698eab7bc2b7dd9f13a5aede0f901be",
+                "code-block-header.blade.php": "sha256:459e6ddd80262383b35fd5afb3ad0f648ddf3c48704aaf24d7513f16a444f20c",
+                "code-block-line.blade.php": "sha256:c00c87ab569a753af95684d401eddd1ce3d721e60cdab626939a1e65a1bee0e6",
+                "code-block-title.blade.php": "sha256:334c76e37718ec55f40d879ed4635c5d4895f54ec556b9c7b446ab115f561082",
+                "code-block.blade.php": "sha256:b9c295f7ef07924e8b648a0a3c23d3675585da3600b9d27412fd8597916b5548",
+                "code-block.js": "sha256:8a543f5b77bc84f6ea5d31f0e91d5822e560bfc5d98c7b49cc9f7cea1c94e6fb",
+                "component.json": "sha256:5c000db3968e71dcfb4d3a62c0364bb6ea575c22ecb3c85ce964fb3b8d16621d"
+            },
+            "manifest": {
+                "name": "code-block",
+                "title": "Code Block",
+                "version": "1.0.0",
+                "category": "Data Display",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "collapsible": {
+            "version": "1.0.0",
+            "integrity": "sha256:2444f695a2e3fc930417bced80753e15ad97af1a80d60b7cdade369b0ab52d50",
+            "files": {
+                "Collapsible.php": "sha256:b982e85776b4a8c42f84866f17ea86455450eb15b577ca69ddc5f90be69cd297",
+                "CollapsibleContent.php": "sha256:a2a25c232bf0517f1ea8a5d53362c18b7b436f768dbefba0979d6ba4691026cc",
+                "CollapsibleTrigger.php": "sha256:46bfc6277519b586e2f4d4e9778708e376d97928006b4f21eafc567744bc1494",
+                "collapsible-content.blade.php": "sha256:4509534b838fea34a95f57b54ac0bb1c90b8cfceb4bd50f8503d57c65e31d97b",
+                "collapsible-trigger.blade.php": "sha256:6f218bdbc8fa73513da83fecf1ede9c1cdfd1461dbb14f4bcc3fb820eca75b93",
+                "collapsible.blade.php": "sha256:a24e3ad0c8f2752f966050c374d6b815bba26b3928a52707a9ac1e22ffa34042",
+                "collapsible.js": "sha256:d11624790b660327536e01c109e06f0f7ea0db1bb9569428f5c77aee22a0e9fc",
+                "component.json": "sha256:b000a0037ba8728050a134ff63a4adc79bdc2d54e567d68eb2f054a683a600ac"
+            },
+            "manifest": {
+                "name": "collapsible",
+                "title": "Collapsible",
+                "version": "1.0.0",
+                "category": "Navigation",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "color-swatches": {
+            "version": "1.0.0",
+            "integrity": "sha256:70aceb438ae90d0e721b27d7aff8f855f8d4ddd9b211f291b3be2fc5668241d9",
+            "files": {
+                "ColorSwatches.php": "sha256:862929774c00b9d1db1e9877bc3079b4b4a7097481b454b34e2724cc30047126",
+                "color-swatches.blade.php": "sha256:a6a0679e854d71b456d1a43d60ed7a53f9f664f66b83ee26bf7e02a936a0e039",
+                "color-swatches.js": "sha256:07390bf5e4a275044cd89540e9b81e33b54f5af0f73ab4a336946a80c1b11201",
+                "component.json": "sha256:8450e20d1a1651df0ce980e131a897f3d5d055b1179796ada9a5d391da9d500d"
+            },
+            "manifest": {
+                "name": "color-swatches",
+                "title": "Color Swatches",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "combobox": {
+            "version": "1.0.0",
+            "integrity": "sha256:0c87a68b300c01346b3db416361a85b4be5d087b3defc8e39d23084f04c0a1bc",
+            "files": {
+                "Combobox.php": "sha256:4d134733cb15829bfa491dc3454c411fb8b8decef5c4dc277a71e9c0bb009ccd",
+                "ComboboxClear.php": "sha256:d6b2b292486ba571b80e3ef68b128e3195320b590e5996c0ccaa9d3697f93922",
+                "ComboboxContent.php": "sha256:0d2dcc5e654bdc3c66da98b4496e9c99ce5fc7a6e5b0a9c0f6b071cba7578863",
+                "ComboboxEmpty.php": "sha256:8eba09b3d97bd923f569a53437d7c1cf41a03e62e6469fd29b7d3f2bdaf1aa68",
+                "ComboboxGroup.php": "sha256:8a8cf583c264a79cf55dfa2d9d56ab0cf46da4af4d06ff4734fadfd919ff913c",
+                "ComboboxInput.php": "sha256:76db549b76dea7349d6b1ae990adeb9de0a7d1aa83a6be450a7442eb92f73693",
+                "ComboboxItem.php": "sha256:c47279e85e4db7e72851404c8d13034e6c182f211e4c863f89cabd4b9bd4e9c9",
+                "ComboboxLabel.php": "sha256:7c785a709ffe0f2aacfbd1985eed7c7fc923983b30d1e936e57446b9b9741e84",
+                "ComboboxList.php": "sha256:2d79d4b0e8b0d1dd122b549a912e7ef5a0673062539bcd79b4df16c02046b113",
+                "ComboboxSeparator.php": "sha256:4bed134b596b7cf8bb77dc118e7b1d224844d101ceca05b5eb9e92564f63a90d",
+                "ComboboxTrigger.php": "sha256:2e9c2fa02abfc2bf260831c95c8cd0ba301d09f1dcf27e35b8cd3485bf562bf4",
+                "ComboboxValue.php": "sha256:f36b5f73378959343ef3cb8d63feda2a853e6e3b452ae6bab6fda050dba52f5c",
+                "combobox-clear.blade.php": "sha256:5364e7f24d79eb63f85f51abc96d6e0e55fe6f0e940f647df702c8ced2b0c9a0",
+                "combobox-content.blade.php": "sha256:2cbba6853a971c00ab228c0c15877d9ae92fcd06baf67b99fa5d2784c4948ee9",
+                "combobox-empty.blade.php": "sha256:eb637797db8fbd44f2be965276eb8139275c113c6fe6440e3462b7f9bfda3273",
+                "combobox-group.blade.php": "sha256:fe9ee11ddfabdee010423b6f71dc1d2575eb0df79cb122aa96975038f5f69be3",
+                "combobox-input.blade.php": "sha256:18e44c66ff6fe1cfa0ed1b61aa1cc63eba9752c158b1822c52cde4072d646234",
+                "combobox-item.blade.php": "sha256:bc2ead7bace87021c45573ae411efd97868bd185a91c6cbe42c0df8aa58ccf37",
+                "combobox-label.blade.php": "sha256:0d75ca8db8840718cf7c915c5f59d1f6a8b15be663beec8d36633c6db89bd7ba",
+                "combobox-list.blade.php": "sha256:992224453ac02b8d581acd439e4f340b5daea71d6bd00b1bdf8740cafdbf236f",
+                "combobox-separator.blade.php": "sha256:c822abf1b94e94255554453bb26c5bd1008bfa28b1b1b08498476df0ec54e54d",
+                "combobox-trigger.blade.php": "sha256:8340b3e9ee2029dfb9f19af4bea51a3239810bb28ff1d0d0e080f034b4163213",
+                "combobox-value.blade.php": "sha256:2eeee879917942b9a11ec16f71efaf089cedf81cc380689e26c2c874f4851dc7",
+                "combobox.blade.php": "sha256:7a915f065c273480662801aba3e7b4364909898da1363b8463085f33bc6910bc",
+                "combobox.js": "sha256:8ce4417becdd1518da76a0b375a9aee93e385a17b843bea3b92d91802996b61f",
+                "component.json": "sha256:735ad5936ee5af384b93728a6746a66bdabc638b25340df47fec33c28274083b"
+            },
+            "manifest": {
+                "name": "combobox",
+                "title": "Combobox",
+                "version": "1.0.0",
+                "category": "Forms",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "spinner": {
+            "version": "1.0.0",
+            "integrity": "sha256:ec764564d42717d4a7adb729996f518e0371a9c2e34f87c1f5faff3674686842",
+            "files": {
+                "Spinner.php": "sha256:f21c20e6cacedcc2928537ebbb2d07294bd9c36bdaf045080163748c6e7e2e88",
+                "component.json": "sha256:759595e323206fb31067be10de9a1a05e792227f3e010a8265a2cf527509d1cd",
+                "spinner.blade.php": "sha256:fd6aa9ad1525101e0c3a68eccc91de1af7d64999a662bc8b990ee20146ae3971"
+            },
+            "manifest": {
+                "name": "spinner",
+                "title": "Spinner",
+                "version": "1.0.0",
+                "category": "Feedback",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "command": {
+            "version": "1.0.0",
+            "integrity": "sha256:70ad05dcd85454f9c27eaa67f86d3e22e45eb76c10c39370f2532a1a94c06ed4",
+            "files": {
+                "Command.php": "sha256:b0a52460d5797da7c0839930546259786ded2702efebb553c4975b84bbd24084",
+                "CommandDialog.php": "sha256:6ff103afb6a88df170a96fad5c59b77d597cc69c13b4e534fbd1489a4d5ded68",
+                "CommandEmpty.php": "sha256:d10e34fc94016cd20847bcdbfd7ecaa4c3400b22d6d7b990d161f8dbc34ed254",
+                "CommandGroup.php": "sha256:81565fd99a6a401b4e6bf7493d4f1285cec4d7f2ffad5933a2b4ea99615658ec",
+                "CommandInput.php": "sha256:c8c75309e8935ff04fe134533a514fd9366a56e1dba367d28bc0b1bbd6a88e19",
+                "CommandItem.php": "sha256:99b4db7f9c1543721e451a8fe166e86e910bb15678f7e715374649048e882947",
+                "CommandList.php": "sha256:d628f4ad49eff62b93e191767714ae54cf966abc64e00af54245562a12d642d0",
+                "CommandLoading.php": "sha256:5a83d472529d2e3a331085abfcf263f4ef9d30bf764bd99b1b0e4499f8fc4d68",
+                "CommandSeparator.php": "sha256:93f726a4936c8caa49077b7872fd6de588f53a049d743fa8e8b8d969e397fb33",
+                "CommandShortcut.php": "sha256:0c63845948ccbac1aebe41eed6b4f034e9bb0567344ea22275050a9cd18a4383",
+                "command-dialog.blade.php": "sha256:dbff0b73456f9b5214b0f3deefcbd18101fb65c49ff91166f31be39f76eb9eb4",
+                "command-empty.blade.php": "sha256:21a09c01a433b44de818a9cf02ff440d802d4d297523ee4e904e3d2e38dd936d",
+                "command-group.blade.php": "sha256:6011d195026ce21bb7d75b4a443439dfa9caaab7e5c6038faad6733146323f8a",
+                "command-input.blade.php": "sha256:d8089caab6d5d160e09cd369be1163defa84324a7ed8a76ab2bc76f955274f97",
+                "command-item.blade.php": "sha256:72209835df1a422d2d4d56a5f5a2b13513cb4222d26fa725029c0431b3a023b1",
+                "command-list.blade.php": "sha256:1eced365757ff5ac9b9d3d3593f1e7b97319991f3efe38b4c9080e2f046122f8",
+                "command-loading.blade.php": "sha256:a73f1d1f7c0c8fdcfa64c8d5362506cef61ee7ab24b42a35d2d3d3ef39d50e0d",
+                "command-separator.blade.php": "sha256:d2d413c8da803a94943175373670cb4ae43e6d0e2b50c66386b56b02e2c377b2",
+                "command-shortcut.blade.php": "sha256:902728d6f2425ccf41a41fd2e68d9c76aa4ecc1411e8dea86a54ee733e49f5e7",
+                "command.blade.php": "sha256:57b950ad31fd904d92ac5446d3993bc49bbb3a96d883dccfcb7053b2cf60055e",
+                "command.js": "sha256:cef0277b82cc8e395060e14392b7337027b7c58ca2f13bdfe7c4eff0df13a84c",
+                "component.json": "sha256:de18299c426f57e00bdfe98777d24d340f1fad814bba3537881cd48c94debde5"
+            },
+            "manifest": {
+                "name": "command",
+                "title": "Command",
+                "version": "1.0.0",
+                "category": "Menus",
+                "dependencies": [
+                    "dialog",
+                    "icon",
+                    "spinner"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "dropdown-menu": {
+            "version": "1.0.0",
+            "integrity": "sha256:b9edf1d81939d53a7a8afa2aa01363fc14c5ad49d584d9429294e9d6ed5abb72",
+            "files": {
+                "DropdownMenu.php": "sha256:e740f6c9621422f93d7627b334129c6d5641cbc5e00cf1f4a5589384e3b39276",
+                "DropdownMenuContent.php": "sha256:0809878da3b4fa12ff908a7579a6d27d857f9aaab2c3ff4e7f9e969fff8514f8",
+                "DropdownMenuGroup.php": "sha256:9e680405cd372f070bf463c6680424922bf63b3a73fe33c1b1b58fa89880434c",
+                "DropdownMenuItem.php": "sha256:b8c943c7b189c24d118b5e06a9d1a14fa5d8d2190da3f8ece2899ab9749e2482",
+                "DropdownMenuLabel.php": "sha256:2301e3538e038ce898d3fc14265fc3056bc7c8421458114eed6a4a9802de6807",
+                "DropdownMenuSeparator.php": "sha256:1f9ee02f73fc7ab87e6472800ed68d121ce7a0b08d4474ddc65acbf2ea05d9df",
+                "DropdownMenuShortcut.php": "sha256:15343752c451175feefa398b87b5b65588801fd1cd61f277b60037151325ca90",
+                "DropdownMenuTrigger.php": "sha256:265d282cc685c0600de35c28656e3010e37b549d955450694d6e74e9bed9fae2",
+                "component.json": "sha256:c02d1861be7b23a654d5a4d62f145b6e099a6e4ce44f762df237a87b9ce3781c",
+                "dropdown-menu-content.blade.php": "sha256:36f44966f73e5c95f6c371808c0c898d8e192370fd15181aebd82fc92287791c",
+                "dropdown-menu-group.blade.php": "sha256:3cb70a35baa3d82e34b2d4e80e79ade764839a21c38ce01c871d27045ceb459e",
+                "dropdown-menu-item.blade.php": "sha256:711e571ffdf98b7c5e9d4add00fadfc764d5102f8f3083c274e17a099f28b0cd",
+                "dropdown-menu-label.blade.php": "sha256:02912146985447ac45bf747dd6227a3b2e2f7216e34f44483de8f0bcccfc542c",
+                "dropdown-menu-separator.blade.php": "sha256:045c9602e631c0c50aec15388d4dbd70c5b0c530585bee76a352a5d492561036",
+                "dropdown-menu-shortcut.blade.php": "sha256:f40722e2171a01e639ab1a7eadb08ee73ec8ee84c2363bf42a4e0ec7ea051d49",
+                "dropdown-menu-trigger.blade.php": "sha256:1390be7b8ceea42f24d3e52fede71f375ab508bda8776c5b31e128588ab351a9",
+                "dropdown-menu.blade.php": "sha256:210362eceaa253c2fded3734061f0e6d17c35854d9f3dbcf34a36f20fba5de39",
+                "dropdown-menu.js": "sha256:78ef269e06044d24028c3efdd8a6bffbcba58932139f5897de5bb3e8ec65d769"
+            },
+            "manifest": {
+                "name": "dropdown-menu",
+                "title": "Dropdown Menu",
+                "version": "1.0.0",
+                "category": "Menus",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "context-menu": {
+            "version": "1.0.0",
+            "integrity": "sha256:037b99b4344b5a79386797e24f712c3dad28a299d308842b5fde302b89d0c912",
+            "files": {
+                "ContextMenu.php": "sha256:91e7ed49fe11ee10332b6d235b0092178f3d48b6a8f7f908d5b650ac64c5c6ac",
+                "ContextMenuContent.php": "sha256:3994ee70c21bcaddf551c471d7af941df312b8551ab8edb62fcc50266fb86745",
+                "ContextMenuItem.php": "sha256:ec9a2a35548ff11db60a2d7a024ab30269a006b1838d891cfda1326f3fc470b9",
+                "ContextMenuLabel.php": "sha256:24334d5c92fd6cdc7874be234f56dd1fca19a881d82fbfe4bf05bd6762db679a",
+                "ContextMenuSeparator.php": "sha256:cc81821e419d28d6257a891ba69b5ee1ca4a4d3ab94807f777b5d597f8a3aff8",
+                "ContextMenuShortcut.php": "sha256:dc9586be40b6a500f6a748f5f18ac687e3277a18cb1808a9b00cfeb38b3237ef",
+                "ContextMenuTrigger.php": "sha256:ba7802b0584b63116fc34e7495fde9f2f01ff687c735c92bc6d0b2b23ca20d62",
+                "component.json": "sha256:80d4ceda38b4b5b7c3a1d2ba6eeddf40fc77fb1bf2f126b90ed2d73200ec4608",
+                "context-menu-content.blade.php": "sha256:d70d2d675dfad129f5384183f942cf4a26eb63ebb8499e8b691149f306ab135f",
+                "context-menu-item.blade.php": "sha256:4e7669b2d353f790797dd3058457ca54971ea3cbab3446ab0e8d1d48a706bbf0",
+                "context-menu-label.blade.php": "sha256:2b894cbe57c5f1546d671a4c340638faad7ff9ec1aa503431f09d9881fbaa4ac",
+                "context-menu-separator.blade.php": "sha256:a4eeae947dc393574a2a713cc039bbec7596cc1adafac86b76efbd66d7f11a2e",
+                "context-menu-shortcut.blade.php": "sha256:e707652144b6cdd6953fd0eb033d8c312da571fec55078fe3af7c6efe32f83ea",
+                "context-menu-trigger.blade.php": "sha256:6684a6b374630ce1ff52cb5f64f06e31415ab76d5828216d15ded816834f0fe1",
+                "context-menu.blade.php": "sha256:5d5a37d0a595580c0b2912a3673707dc08b0d434563d33d9372e528a48a9161b",
+                "context-menu.js": "sha256:4632a7e0b743d200a091a60e87a147be1c9d5e36f09fa47bce13eea4c7770cf1"
+            },
+            "manifest": {
+                "name": "context-menu",
+                "title": "Context Menu",
+                "version": "1.0.0",
+                "category": "Menus",
+                "dependencies": [
+                    "dropdown-menu"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "cookie-consent": {
+            "version": "1.0.0",
+            "integrity": "sha256:24f48b25f3e47a7912156d644b4c062936a9c4163a0d125927b48fcf7cd8b424",
+            "files": {
+                "CookieConsent.php": "sha256:92a9267f6c75212e9be8a57d03c833bf3ce35abb7fb175af7c1b86236d53a3aa",
+                "component.json": "sha256:690c98ab4337ac6e00ddb0bc162459bef68e74df40ba1dedd2f30da4d2cbe338",
+                "cookie-consent.blade.php": "sha256:fc775487281e06206945808c4906f89a6e8a890c1123d0657b526ad32d47714d",
+                "cookie-consent.js": "sha256:8e9fbce30360e91fbd973c2c6fd9f1c5611fcb1d827aab465832aa24f4312292"
+            },
+            "manifest": {
+                "name": "cookie-consent",
+                "title": "Cookie Consent",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "button"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "copy-to-clipboard": {
+            "version": "1.0.0",
+            "integrity": "sha256:abf51446c0d630dc0b39b2287af2086572823e56a5b63d290d86aa431c10f070",
+            "files": {
+                "CopyToClipboard.php": "sha256:9c890593fa4a5df31d0d3d32ed7b4dcd190e8ced9a5ca96747403634f2153dec",
+                "component.json": "sha256:74db9adfd64a41ba00e6b2c07ddf5fa8ceab80e4a5aa5ae50513f747337f24bb",
+                "copy-to-clipboard.blade.php": "sha256:e546e6472cda59461fae946326493b1b8fd7226d7f80a19e6f3798b97e798076",
+                "copy-to-clipboard.js": "sha256:ffc06128a39a4ee994e7f327955532a1fc1b03834adf98655cc4fc82f896695b"
+            },
+            "manifest": {
+                "name": "copy-to-clipboard",
+                "title": "Copy to Clipboard",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "button",
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "countdown": {
+            "version": "1.0.0",
+            "integrity": "sha256:f8e18d0c8148078e433a3427a2b0cd3ec47de5f0dd624a0a7034614bf8c5cac2",
+            "files": {
+                "Countdown.php": "sha256:44cf547efbbdc1695947ca7695ea405ba091817e26a454abb7a0e496a1901863",
+                "component.json": "sha256:11078f039e0e044aadbad4ccbfa8194ba2c09b6a425faebe477d57f98e238557",
+                "countdown.blade.php": "sha256:6ad646c73c798293549e946a63fbea63bcfdf787fc9ef1bae56f757cbfd6d217",
+                "countdown.js": "sha256:d0481d78ab054e8ff145a98a879a94041c417478971e371df2535cc0a9e78c31"
+            },
+            "manifest": {
+                "name": "countdown",
+                "title": "Countdown",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "date-picker": {
+            "version": "1.0.0",
+            "integrity": "sha256:69b62b77c6731009ed6f930baf0fffa6c86584f99e7b990782762d6ceaf3ebc6",
+            "files": {
+                "DatePicker.php": "sha256:bb585296a4dfa5f14d3731866db570aa2cd0facb09be216525520b09f3af14ed",
+                "component.json": "sha256:881acafe032c9d66f2c6381fd8247d3c006fd71871dd4caf42d82235a536599d",
+                "date-picker.blade.php": "sha256:23f4e9194b19622b3469f288f0a1a116e41f9e98f1a388803dc92cd33cf57e37",
+                "date-picker.js": "sha256:8d168fb9de0f8374fe7139925246faa58dd073f35cb03ca4f6f5260a6475daa2"
+            },
+            "manifest": {
+                "name": "date-picker",
+                "title": "Date Picker",
+                "version": "1.0.0",
+                "category": "Forms",
+                "dependencies": [
+                    "calendar",
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "date-time-picker": {
+            "version": "1.0.0",
+            "integrity": "sha256:c773703601b4d43150617b0c01814df54397ffd924bfb6a1ae89b49935fcaf67",
+            "files": {
+                "DateTimePicker.php": "sha256:1aada1fa19cfdce1b74c5ff72d4a93023a75b95bfdfdcc1724d3de1eb7445e9a",
+                "component.json": "sha256:fc2f1447366235abe771d3d2f29073edd31d864ac82d2ef2cf4f53f474da2fa4",
+                "date-time-picker.blade.php": "sha256:0e62b4f44eee40226f5aba4811daab37bb7b1f05e832e8aa931068f9bf7658ca",
+                "date-time-picker.css": "sha256:c5b4f56e234d0fd03dc3181eed5a570ee7b8da6a45c03423e1e33cfc91492bdd",
+                "date-time-picker.js": "sha256:b36ebe010a306ef8dfa78cb68b36604568427528af7529d380abd3603ff6fe1d"
+            },
+            "manifest": {
+                "name": "date-time-picker",
+                "title": "Date Time Picker",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "button",
+                    "calendar",
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "direction": {
+            "version": "1.0.0",
+            "integrity": "sha256:e8c8036c20c67aeb6886858e1125260cae3a4ece31c42ca030be764270d559ab",
+            "files": {
+                "Direction.php": "sha256:8510d366a70f621a8fae7ac5d1fd6a23d40da0231d3f440dc924da91c892c621",
+                "component.json": "sha256:1e0a3e55cfc4ee20174f32e212c77ff38abd01e1d15502bd5f4ddec5bd7ba203",
+                "direction.blade.php": "sha256:87895b99fccf8538a84a17cebc52dd37fa268a7a3257ea27b1ab40ccb588ab6d"
+            },
+            "manifest": {
+                "name": "direction",
+                "title": "Direction",
+                "version": "1.0.0",
+                "category": "Layout",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "drawer": {
+            "version": "1.0.0",
+            "integrity": "sha256:95b86668b0883c232ec0f42c447e627da1ee0008aa1a6c7ab10ea241100adf3c",
+            "files": {
+                "Drawer.php": "sha256:e3482cbd8fce4aca35ea55d8e4d800909bd043b4aee24346999f480d6bc4f0e5",
+                "DrawerClose.php": "sha256:a21113550f0f7f97a742ece28def64172e09abe3d05bcf562ebb7c37e93541c9",
+                "DrawerContent.php": "sha256:f207e5ad3dc6e1e05346ab7fa9bb43036edc9b728acb34e086fb4b94a8c0eda8",
+                "DrawerDescription.php": "sha256:b1b3eec51ca26fba0d1a280a165f051b5fec725d89bfd0cf403da3f9154ae32e",
+                "DrawerFooter.php": "sha256:eecfb867e979be8ec8d9af95907be70eb2eb58416f0ed15e858e7add5ce4039d",
+                "DrawerHeader.php": "sha256:78ba14704e4591f81ca9c5b313dd366d2ee605b63926b408e452c0e85b5224d7",
+                "DrawerTitle.php": "sha256:3b57f61d071f00cd4db627ff089be6bda3fe8867d7fe58059fdf73ffb0672561",
+                "DrawerTrigger.php": "sha256:85e5e72d0bcc7825886dd95dd2ed0725ac49f50b8ff39960e7568dc7183afcb5",
+                "component.json": "sha256:ed9c606ad0d241281cb5d77a01bcf2053ec513ec659840fa463eb5ce829129b3",
+                "drawer-close.blade.php": "sha256:cf89aca2af568ae717abbff0f455ce75110ed5f70fcf846eb6eeef009a4b0ea5",
+                "drawer-content.blade.php": "sha256:08a4ba1fb740a6ee04e32b9b3964fa39401627dc964bb83f00d015a812989b4a",
+                "drawer-description.blade.php": "sha256:7061ee190df688cc9dd11b015680ab6fefa5c3da148c76176cd86c16972f0eb3",
+                "drawer-footer.blade.php": "sha256:f3fdb20ae77ed85a6aaafd6a314cfc1eb27a3834ea8644d18860bd5d2eaa4a37",
+                "drawer-header.blade.php": "sha256:1d7b980be1ef1996fb029bbbb5a785d92304e7f67e308f5ad75c1cd69c987a55",
+                "drawer-title.blade.php": "sha256:e83696b651bf049d8318b4c75c458b59272f50b1c0d1ea6190400cb536c838c1",
+                "drawer-trigger.blade.php": "sha256:e1307e52523bf95334c55826bf69b213ea143a4ba0e44cb7bb721082d6f187a6",
+                "drawer.blade.php": "sha256:407001200ddc400e4877a15c6818fcd2d60500acbc339f8926e4dd6bbf155a0c",
+                "drawer.js": "sha256:d453cbac136142cdd6858344d341cb9de72638c3c9159df6812ae0b4f142ea66"
+            },
+            "manifest": {
+                "name": "drawer",
+                "title": "Drawer",
+                "version": "1.0.0",
+                "category": "Overlays",
+                "dependencies": [
+                    "dialog"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "dropzone": {
+            "version": "1.0.0",
+            "integrity": "sha256:91442e4861c1c70b606778fda8058983c08eb08a6f5860df6adf8f27dc51fbae",
+            "files": {
+                "Dropzone.php": "sha256:231b0d7d740d505275787abe8487475d33c9140249b30a268edd6bf90890bc66",
+                "component.json": "sha256:ee0ae851db3a268a065b51697f735b7994349852859c347073ef3d101c4134fe",
+                "dropzone.blade.php": "sha256:3c224e3f637737289e475b694329cb3b016dbf80dd7a60633dd8b8188d654bdb",
+                "dropzone.js": "sha256:1ca748b0704f47c98e062433088d243ee847fd806eab9c0fdddc64dfca444676"
+            },
+            "manifest": {
+                "name": "dropzone",
+                "title": "Dropzone",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "empty": {
+            "version": "1.0.0",
+            "integrity": "sha256:259d4d8e614cc3532bad7a53a9b156f50ff4c5720e8d5e854e2d8ab8557de1bb",
+            "files": {
+                "EmptyContent.php": "sha256:8bf2872b7dcabd7bdfed8af17096c10e73fa5e1860208b838ce03cc827a4a1e1",
+                "EmptyDescription.php": "sha256:67fafa757fd640adb790623996ca11d4087da02ddf3cf72d68ab57613678948b",
+                "EmptyHeader.php": "sha256:cfa67dd973ebc1b653a23d0539858308ca02410d38128413089d315bb78151fb",
+                "EmptyMedia.php": "sha256:82bb799fbcacfa35290e6ea28e2b587c14e0eaeb287fe6986d02f37f56ddccbc",
+                "EmptyState.php": "sha256:884992808d8c9dc305b2a19cd87937640258ea2c569e11c96d6e36da20280175",
+                "EmptyTitle.php": "sha256:453e9f76b7ec0f0d46eef901947ed0a7b60ddfb35e439123b3e409aa0de71eaa",
+                "component.json": "sha256:380d96808d3cab06c0044c37623b58b7fe99c36dce0e5cfb73098a84d7965631",
+                "empty-content.blade.php": "sha256:7fa9bf80e711eee7dda90acf5eb7803ba07f5875e1fa7720caae7c96adb65122",
+                "empty-description.blade.php": "sha256:7a0729032fa4c30ff5b0ff3f03aab696e3dbc73cd7d0c83d4ae3aab3af2cbf2a",
+                "empty-header.blade.php": "sha256:f08cd77229664daabf237070cb209dfb6aac37a14a5d51839e4b239ab865de55",
+                "empty-media.blade.php": "sha256:ff2776e78b164b5ede64668a4a2b9843a19b916e0901fea341c2a940c4328e98",
+                "empty-title.blade.php": "sha256:560b1675db0a87ec5b2b93f3bc332956c811ddfc4bb8f614ae539df4dcf82aba",
+                "empty.blade.php": "sha256:80fa773341d8d9eba0d49cf65239a6fbad399812a61d4f63ae065d755bda2f1e"
+            },
+            "manifest": {
+                "name": "empty",
+                "title": "Empty",
+                "version": "1.0.0",
+                "category": "Layout",
+                "dependencies": [],
+                "optional": [],
+                "aliases": {
+                    "empty": "EmptyState"
+                }
+            }
+        },
+        "separator": {
+            "version": "1.0.0",
+            "integrity": "sha256:547ecf65ddc5a07a2114729e7fe9acb9a402542c154bd2c4fdd3ba1d703de0a1",
+            "files": {
+                "Separator.php": "sha256:c2310db7da8934ecbc2e9e6f5c2df6bd9b140b74e94c8f68295a7fa221a7e9b1",
+                "component.json": "sha256:9c8ed1d01ef5c218fd57a9512d527295b5b51cfa41c1e4572c3406ff71752031",
+                "separator.blade.php": "sha256:febe71876d03f59ad2013d82523db42b02c4f7e56a9bcbd37d814b9fe382f6fe"
+            },
+            "manifest": {
+                "name": "separator",
+                "title": "Separator",
+                "version": "1.0.0",
+                "category": "Layout",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "field": {
+            "version": "1.0.0",
+            "integrity": "sha256:7da44113f533e370b2ee550a9f633bea7efc89293c004762dc37b00fae906285",
+            "files": {
+                "Field.php": "sha256:2c320b5d281edd3766c7b153c0788e2b022140851838a2890a25879a491a1420",
+                "FieldContent.php": "sha256:dcb49d2e10d0b8ffc0b40c151839904f8347ed10476df9490e3d4eac23dc96c6",
+                "FieldDescription.php": "sha256:ba3bc99215b167459db9fc5484640e367847db98cff1a9be06eec8be93030fd0",
+                "FieldError.php": "sha256:10b3e264ccd64fd936ae9f764904b151b040581a32c9d89f028b6e716ddef27b",
+                "FieldGroup.php": "sha256:b12b096dae0be4bdabc4990df2c727426cb7b68e390f920caed6940e111aed3e",
+                "FieldLabel.php": "sha256:931bae25fe38818625235398544360dcddfd6e65aa91745a8c3a57e1c04eef1b",
+                "FieldLegend.php": "sha256:ca67a512faacd7371938124b7fff9a2a70a3207f49c6ecd557946e21c7664e3e",
+                "FieldSeparator.php": "sha256:4b1559cc163f5862f7c7b262592efde30e58cc79a7795c0dd120f643f04d18f7",
+                "FieldSet.php": "sha256:0fcf33a9acf87d75f294ad46498fc74727e519c95ede0b80c8626c5b9849e576",
+                "FieldTitle.php": "sha256:3dd55a2dd87f5b03acd3d404ac002e17ac5dbc0fdfb9ce55c7d713887d5bd97a",
+                "component.json": "sha256:f7d33fd746503ee6e7a3fff88a1579a5a0f45a9a6f1d1f1c1452a030a5260d23",
+                "field-content.blade.php": "sha256:521146ea7c0e87da21e0c8afd8b549b58cc6fb317c77c13cb9f0e78c9b3422dc",
+                "field-description.blade.php": "sha256:bd7d59a651209e3e1fb340f650f9226642f425643c5be793a891414c775072b1",
+                "field-error.blade.php": "sha256:2a38950cb5d26e14c6106f2a27cfb8291c3e3feea9d523f815356a81ed07400a",
+                "field-group.blade.php": "sha256:09d45f0090827448a9be0b697a14c07212bfe459bd9ee869986057de92ed123c",
+                "field-label.blade.php": "sha256:23da9f2b7ef4d55845a57ef65eaa7e06f1e9b0d980c0c0fce44d3f34ac47ea14",
+                "field-legend.blade.php": "sha256:c16965357d730cecb1b310390e2fa8b43564bd30a28b254bb3d77c9e62170b57",
+                "field-separator.blade.php": "sha256:de6756e6e6b47e4a33684f4f2c9f593b257a3bb35c0562ffecaa6c4541997355",
+                "field-set.blade.php": "sha256:9cb4ddb72cc9af584bc7d19f74f9e65de8b69dc31753fdff2e1074bd417b5d19",
+                "field-title.blade.php": "sha256:a02f2bce25eecbbae664320f8c9be59c1d877e4e0298c170c3e2ad54822b6ef1",
+                "field.blade.php": "sha256:0550b7efd0aa96163176beba3a9345286d6a6ec2857eb7750dbdedd4d40d7511"
+            },
+            "manifest": {
+                "name": "field",
+                "title": "Field",
+                "version": "1.0.0",
+                "category": "Forms",
+                "dependencies": [
+                    "separator"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "file-preview": {
+            "version": "1.0.0",
+            "integrity": "sha256:7c923d7c489726e991c2b978ea9404971518eaef6c45161d36fc6e2031c2742c",
+            "files": {
+                "FilePreview.php": "sha256:12bb8f19ed27d81eb81f059573a222b90a8d45b4b4d47238b580cc31efa6d3ed",
+                "component.json": "sha256:d360001389362edda87cb5393060e369af482da3193d9e3d82b77537b1bda98b",
+                "file-preview.blade.php": "sha256:33273ec58b96aac8e04e3356e04f80aa741c6aee1c2e58027755ac71671670c6",
+                "file-preview.js": "sha256:6470facf1c9e9f6ac1ad082bd92dcdfb87e76b0d4b221a76661337d22afe18db"
+            },
+            "manifest": {
+                "name": "file-preview",
+                "title": "File Preview",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "input": {
+            "version": "1.0.0",
+            "integrity": "sha256:1978c3425fb0043a434dc1eda685403ed3bc32b2e5c8a9805a6625a4e3ea7b81",
+            "files": {
+                "Input.php": "sha256:3e718eb6866ee75739c6cb750485ac1502ad545542503f3dd5a4a8cb417f2777",
+                "component.json": "sha256:da57d595c6f5ad4d67c3bfdf740501f7692d87d775d56dc816d7720f1fe0ef00",
+                "input.blade.php": "sha256:297317d88da01d7b985c54cd5a451144c4488e7ab5ebe399680b539854c7c73b",
+                "input.css": "sha256:606bb8581652406c0e93e5c044fc50356a723086789bf4079fa67eb4b377a3f8"
+            },
+            "manifest": {
+                "name": "input",
+                "title": "Input",
+                "version": "1.0.0",
+                "category": "Forms",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "progress": {
+            "version": "1.0.0",
+            "integrity": "sha256:b3fff759768760661d85aee3edb7a511d9a2632057aa554aee65b15bcc331d19",
+            "files": {
+                "Progress.php": "sha256:7f217fd2a4606b2e70b25d5cd8b3e547e7df47a862ae5c50c091289e330fe4ed",
+                "component.json": "sha256:fb20e0968523a1ac72f910d47b065b8e36934fd530ff23542958ddf49caf1ca5",
+                "progress.blade.php": "sha256:f3873b00d38873e086de05b2c32ab74e4f0eeb2719f976baf57f4a18a20ee7d9",
+                "progress.js": "sha256:e6d26601d8c2f35c2fb479f64ad5000d02aafa58a596de76fdd2d77fdcd4942a"
+            },
+            "manifest": {
+                "name": "progress",
+                "title": "Progress",
+                "version": "1.0.0",
+                "category": "Feedback",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "file-upload": {
+            "version": "1.0.0",
+            "integrity": "sha256:10eaf4f83e2693a70e985c1778848a48716511abb462602fd48f06848a697bed",
+            "files": {
+                "FileUpload.php": "sha256:a73c5b5911e7a577f27d47e7d02fc93764c5fbf206d08b02eb4a47cf2cf05ec5",
+                "component.json": "sha256:fd3d017b2813c941a1c0d9a257d5d42e6190706b48534c5539bdb0747ea0333f",
+                "file-upload.blade.php": "sha256:38b85c4755ff86cfe604ae10711acc3ed4aab2a9d6cc957362d0a031a8766ed6",
+                "file-upload.js": "sha256:350f7516708704f4df7b5f64b4a28daed941d889372002151d3cf3132ce29a8a"
+            },
+            "manifest": {
+                "name": "file-upload",
+                "title": "File Upload",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "button",
+                    "field",
+                    "file-preview",
+                    "icon",
+                    "input",
+                    "progress"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "native-select": {
+            "version": "1.0.0",
+            "integrity": "sha256:0e8244f6448e910d1ec19c9b93ea0585a8209b84c69d3458cec89ebbd525276a",
+            "files": {
+                "NativeSelect.php": "sha256:003d0afa84981d15575f911c5992ed8710ed264d8dbd0972636db6bea49553fb",
+                "NativeSelectOptGroup.php": "sha256:a16daf6f59eb79f78dc19c6a95158b1662df1bd6f3e3de8d34ba46fe2529916d",
+                "NativeSelectOption.php": "sha256:bbc45a81ff668025a0a72ea1db0e9e1076ff8df9f533460a34644997b80a3181",
+                "component.json": "sha256:29f5b9c42c2cb4ee5b14a10f0025877180cb20fee7ace040cedfa71b53076232",
+                "native-select-optgroup.blade.php": "sha256:ea7ea305087fc2734cbb0a184bdd4d0510b55fb1ef852639fdab3120ec1b9780",
+                "native-select-option.blade.php": "sha256:27860166aec24ffd99367ce2645ae59fc5b21d79824205d89345ed50fb2b069f",
+                "native-select.blade.php": "sha256:ecffbaab30b93d2f1d45e38dddf433a057ddd00d8158b355d36cdd8606bac07d"
+            },
+            "manifest": {
+                "name": "native-select",
+                "title": "Native Select",
+                "version": "1.0.0",
+                "category": "Forms",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": {
+                    "native-select-optgroup": "NativeSelectOptGroup"
+                }
+            }
+        },
+        "textarea": {
+            "version": "1.0.0",
+            "integrity": "sha256:fae92da80bf457d4ecc7d92b6cdd0cc9d72e166db6619ce87c2151ee52a18e12",
+            "files": {
+                "Textarea.php": "sha256:a45805fa92e1c5c05f03d68c26bf680cf8ea063f0c3a8ae34d915b5db8140988",
+                "component.json": "sha256:5651974b207a4ff04281d762334207609505f423e8d8e6b310b55299b2fe89d7",
+                "textarea.blade.php": "sha256:33681719a3e196d5c4486668a15500e5422c4128482e3fde0d08f07be1c27153"
+            },
+            "manifest": {
+                "name": "textarea",
+                "title": "Textarea",
+                "version": "1.0.0",
+                "category": "Forms",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "form-wizard": {
+            "version": "1.0.0",
+            "integrity": "sha256:f94855a8e43e8d6840280516b041f1020c54c7855e87ae0fc3094c138a6379ca",
+            "files": {
+                "FormWizard.php": "sha256:b60f1267f7be591ee166244ed2eb0d10cd1df4ca71b7d23f253009e95826563f",
+                "component.json": "sha256:33973cddd917062d2da0537cff071dedfd5ba35425dac5d9ca53223e0fe76864",
+                "form-wizard.blade.php": "sha256:783d7139d8f75d0c368488e1696aa0e24c1a4adcb2f7015c9a513c0f353cde18",
+                "form-wizard.js": "sha256:170223f6a221eb9f206e941eccbf0ce5c2442ab3b7b7ea056039c3e8383822d1"
+            },
+            "manifest": {
+                "name": "form-wizard",
+                "title": "Form Wizard",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "button",
+                    "checkbox",
+                    "field",
+                    "icon",
+                    "input",
+                    "native-select",
+                    "progress",
+                    "textarea"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "gallery": {
+            "version": "1.0.0",
+            "integrity": "sha256:4a38abe2355092af43af027ef0b8774a06fba761de2c8088bc7551a1b9c0dd6a",
+            "files": {
+                "Gallery.php": "sha256:c7987439162825253eb203bddef61e26d443e9861700b14b320f90575dbf11c4",
+                "component.json": "sha256:6a761234f975293d68a72f492e8ed106f016a452c1f5bace8aadfa19ede5b1a3",
+                "gallery.blade.php": "sha256:d84f43dd1682b4af1de9d2738665d24e3104b2ae86aee961b549187ece34472f",
+                "gallery.js": "sha256:0bd852f88768080e2f7266c661022a59b2a22b26ed91a1262741273085942873"
+            },
+            "manifest": {
+                "name": "gallery",
+                "title": "Gallery",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "hover-card": {
+            "version": "1.0.0",
+            "integrity": "sha256:3411e12db8874161a05ce334fd15104f022a2c652004177cc9a2e5601c7d1c0b",
+            "files": {
+                "HoverCard.php": "sha256:2256e2bfb884498a11085fea9f86ac49032db535b283acf8ed6993858447d366",
+                "HoverCardContent.php": "sha256:e79bd3e8ddacb6ec6a7d6bc28682587caa95b9dce1b1fd04a30d81772bbfc7cf",
+                "HoverCardTrigger.php": "sha256:3c09d3e19a3d325c5f8e75a9c2f9e7917b1098c985d0b986deac8678feed2bcf",
+                "component.json": "sha256:56537106f893fab892d1f79eebbd9182116005ab7032701fcf3db70003761677",
+                "hover-card-content.blade.php": "sha256:ca41702c214636407172daf7f4cdf214c8a7e2a7bedfcce91905a87ac111607c",
+                "hover-card-trigger.blade.php": "sha256:faf1cc204e154433e73ecdb20b9bbfd8daacbfb1965c8c64148d43829ab0a18e",
+                "hover-card.blade.php": "sha256:827815b40b609a2080f942bae554d4a29801b6aec7424568fece9ee3a099960d",
+                "hover-card.js": "sha256:bc2a3f3c56544479274b8f0012dddbf07f21db0539ce8760edab34b343ea3b22"
+            },
+            "manifest": {
+                "name": "hover-card",
+                "title": "Hover Card",
+                "version": "1.0.0",
+                "category": "Overlays",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "image-cropper": {
+            "version": "1.0.0",
+            "integrity": "sha256:d17cebcf873614e710a18f969a3a8e2c16e1a3d62572c1ff2f71417f89c65c29",
+            "files": {
+                "ImageCropper.php": "sha256:da2744a8dd1b5873ee0c5b90aaa9b075a0f2b08406897dadd9ffca5b2fb5ce1e",
+                "component.json": "sha256:5ccfa9363ae2c3b9c6d8dbd965c4c61f486b7ce04f15a4a8442188197ffed7f8",
+                "image-cropper.blade.php": "sha256:32edf61705dda8feac7226dbe5fa1f5367bc64e9209d4cae6fc99566f86e0353",
+                "image-cropper.js": "sha256:628bc26e673592e2c8912b531ef10c3e57b345ac684444a8587b62103d0b65af"
+            },
+            "manifest": {
+                "name": "image-cropper",
+                "title": "Image Cropper",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "input-group": {
+            "version": "1.0.0",
+            "integrity": "sha256:2f080d5c895842ee1748219f219979ffd5f7a1339f2578f03987e5afd484f530",
+            "files": {
+                "InputGroup.php": "sha256:53e6b0f1007411c3779b31f296f6a52676b12b5caa180e4954d551e7418f8ed7",
+                "InputGroupAddon.php": "sha256:e7ccc0984d20f81fb38a85a1aae129d6ffddf15b3c6138120ce1a708708fa4d7",
+                "InputGroupButton.php": "sha256:2aa52d9f0f1daf229a685f97a7b2b3817d9081e8e9b690c9084130ee91fc7504",
+                "InputGroupInput.php": "sha256:4673a3dad7c5955a612e438c9066986309c40e01995e97460aad80c2df9cd8e9",
+                "InputGroupText.php": "sha256:104dba46c9aca60312053f896987ba8dec17788d81e717ceb41989eec063d05e",
+                "InputGroupTextarea.php": "sha256:b2361b07fa6fba71d5adf82424858f1bee05e61d240c89242867b6b4a92e5c77",
+                "component.json": "sha256:332545b7b145665b3b046c61e68e1365060bd94b4427a1e044590e85923f72fd",
+                "input-group-addon.blade.php": "sha256:61d829ee0e6e7324381fdcbcd1abe8e184a883c46cf58bb21d54c3d224732bb1",
+                "input-group-button.blade.php": "sha256:0eab7e8385ad042c0b0cfaf831e5a91cd5fa1d0362ae5088bd868fd88e62c8b1",
+                "input-group-input.blade.php": "sha256:45053c92f2efcfd97f493b69d3933ad67db5c99f7a229b3c8375f8de89b4a272",
+                "input-group-text.blade.php": "sha256:d98e8edb15a9b067adf550bf615c14521f106f59f2bde374af7d180cc2190cef",
+                "input-group-textarea.blade.php": "sha256:4405693e586118229a0cd3a1df511700bda57d0778949517c99e4a82a25259a3",
+                "input-group.blade.php": "sha256:1909154c7db2331a0f082b9f2174b9c090b1cfd706391ecb78a475b151dda2d5",
+                "input-group.js": "sha256:5eef600af7177bcb7a107cfc48f2116d8a47784268f6a93c265cf63bd3477055"
+            },
+            "manifest": {
+                "name": "input-group",
+                "title": "Input Group",
+                "version": "1.0.0",
+                "category": "Forms",
+                "dependencies": [
+                    "button"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "input-otp": {
+            "version": "1.0.0",
+            "integrity": "sha256:2e61547ce60ad637cc5cf0fb436134e0fe8eb137395827634e31a6678cf94cdd",
+            "files": {
+                "InputOtp.php": "sha256:2489203c6cc072606532cf5e3aeea8332f7374ca7c61629ac62933a9b1be6b1f",
+                "InputOtpGroup.php": "sha256:ff82f36facd4aa9a9e2d9845409d7ed33aaeb569a004d229b0aa1f771eb6d1db",
+                "InputOtpSeparator.php": "sha256:68274434948f7089e57d22a214406dbb0492b337e820f3e36ca38566863cf863",
+                "InputOtpSlot.php": "sha256:3215897330072378908826d1697d4c0f091c4f72ba0790f75fbd7365460cf9b1",
+                "component.json": "sha256:4c85e5dbef0f6613fdd8088e83c6072b9c724a08ca0470f17651737708d55f57",
+                "input-otp-group.blade.php": "sha256:98d10cca521dfc4fcdfac8098ededa900181a10b5f19eb1a00060785987f2f03",
+                "input-otp-separator.blade.php": "sha256:3687bc32640cb13b8e8e5d2f97d808b30c337ee3a721bdc95cd7b95593e0c056",
+                "input-otp-slot.blade.php": "sha256:c461de1f77e0beadce1ad0ee2292f9c6943c981056605278552cfe3cd2da0129",
+                "input-otp.blade.php": "sha256:30a686494f078a2ed659440037b5090e76cce5b3dce3b1bf080d1702b9649c8b",
+                "input-otp.css": "sha256:99cba7687acc6c9a8f8d0c88e59047d434221323f550cde5651b6dba4394570a",
+                "input-otp.js": "sha256:27aa9b7debf05899160a7dfac0aca07590b359cf4c84c75201a425d73c0f50be"
+            },
+            "manifest": {
+                "name": "input-otp",
+                "title": "Input OTP",
+                "version": "1.0.0",
+                "category": "Forms",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "item": {
+            "version": "1.0.0",
+            "integrity": "sha256:0e3237e290be129d1ce3a05f668f37020f7badfd495c0d8e8234e5434a89a119",
+            "files": {
+                "Item.php": "sha256:9571ecf84efef2b0b135f23b6b14d9c71cca7c89145b501f91d1eefbb756ce96",
+                "ItemActions.php": "sha256:e524c3506e7a99897a2c828ea6c9a74a1374a118541891426c1bbd590093b522",
+                "ItemContent.php": "sha256:ddf227bb17aca30b57f75fcf8e269e9b9fff98b961c7d42dba005e29b3c969ea",
+                "ItemDescription.php": "sha256:6be7ae2541c9f019815d2902c0789991408dde74f26284913f2f47fe84645222",
+                "ItemFooter.php": "sha256:bc357b603f6f498775bde4b9ea52249189f23760c6fa8ecdac0bd8925ae4cd41",
+                "ItemGroup.php": "sha256:1b26336104bf0bdd7aa317fcab1604596d08d63cb986bbcd221151a541f6c986",
+                "ItemHeader.php": "sha256:4eceab1636969ae8d777c832424bbcd843eb5fb20d46f6956873c8a73aad2963",
+                "ItemMedia.php": "sha256:270577732a96b98980235a72d793123d446b263324a0ea905581bdec43ce9715",
+                "ItemSeparator.php": "sha256:b1c84134cbcbc2f9fd27980a32130f3143b1ea55f83e63060632928c22629cfe",
+                "ItemTitle.php": "sha256:49569dcbe77b20ffd27bec76bdd190fd9be6c09df7a71feafbb7e1be239afe81",
+                "component.json": "sha256:0c46ff351c3b4f431c169ff41ccd791fcca458a031dd5d84c410059c437c9744",
+                "item-actions.blade.php": "sha256:521502b18f06fb00ae10d011ffbdd1e2d6b3237f7c1f252789581aac5dda7832",
+                "item-content.blade.php": "sha256:5d77e10e6a8b1486ff072f9d349155b0333fef6add41f7a5d85b15de7fefb389",
+                "item-description.blade.php": "sha256:ca992fb74c9aa394f7fdfcdbbee02a055c003dd4883f0ea9e31b06b245963ef1",
+                "item-footer.blade.php": "sha256:fd7c03c576d69fddee76d089bf62fcc9ba8896a7797c4fd85cb8a51868b2b205",
+                "item-group.blade.php": "sha256:0e484729a34793f79c6217cc567fc6cf085332ed7a4d578c2588dbb18ba8c51a",
+                "item-header.blade.php": "sha256:2e51c8b38ce1c59231264ff15d982014afdcca870d96e56c539ba4142b14ab92",
+                "item-media.blade.php": "sha256:383578a16248d0655339c0b91ce9efe96b02a073db0d3c86b1b57d60114d11d9",
+                "item-separator.blade.php": "sha256:d37671d4d730391ad5c3ab0a3ff540fd0bd98ebe202602ba06294f390107aa81",
+                "item-title.blade.php": "sha256:2d25eef2459c4b39a12e88560a0b1a0f22eb9d125ae019e676fea609a4b07a35",
+                "item.blade.php": "sha256:393acd356883e9929ff9262fd2c94518ad2e1e30a9a927286155e0b040034926"
+            },
+            "manifest": {
+                "name": "item",
+                "title": "Item",
+                "version": "1.0.0",
+                "category": "Data Display",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "kbd": {
+            "version": "1.0.0",
+            "integrity": "sha256:1762d87799df4c2f71b5dd7d38d2f06f7fa4543987a8874614c993144358c751",
+            "files": {
+                "Kbd.php": "sha256:80818434d5065c7f13d51577a07a59a0568d21caeb92af7fb8b4f41e1280e9af",
+                "KbdGroup.php": "sha256:a74dcf6b859e284ea7007796c8dac46ed2c456f7091276abe545190c060925cc",
+                "component.json": "sha256:ea7b406a62b009306bed4791b7104550f92c77f9038c4c1b37b44aa328c34288",
+                "kbd-group.blade.php": "sha256:8ff68761d8605b04e780478d4faf1e6d2a423d55b6b13b387558618ccb3b7fab",
+                "kbd.blade.php": "sha256:95a73b90f4b9f51e01de2996460be7ea5f281e4ec9d8fd40cf43fde57a6507e9"
+            },
+            "manifest": {
+                "name": "kbd",
+                "title": "Kbd",
+                "version": "1.0.0",
+                "category": "Actions",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "label": {
+            "version": "1.0.0",
+            "integrity": "sha256:1dc001d549ad2fff51bae0673c80e0ddf5a655789965997018a1a0b1758467c6",
+            "files": {
+                "Label.php": "sha256:444b40c3bc7ddc02f4dc7b55d6a30d112dd8b06d4d02ac32d9bec97593ba36d2",
+                "component.json": "sha256:26e5b3e0dd910d5f51e74e902e95d9d65723b61ceb1867d351bac637e356bc29",
+                "label.blade.php": "sha256:0c595ecb0123296166b08c0ac538dcd4695d6757f4d76f1f2a251d97a4008950"
+            },
+            "manifest": {
+                "name": "label",
+                "title": "Label",
+                "version": "1.0.0",
+                "category": "Forms",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "lightbox": {
+            "version": "1.0.0",
+            "integrity": "sha256:4c2bd267e3d083a6f21f984c3015972a3130fcfa2ff093b5d70994ced45c889e",
+            "files": {
+                "Lightbox.php": "sha256:769b26882f40825d01afdeebdb4e43029c87fc93bf50933a16f32efd81650b3c",
+                "component.json": "sha256:b87ec6125292581eef33a5307adf24718fc22043b939ba62574fc71a01e35c81",
+                "lightbox.blade.php": "sha256:7996768bb08a93f95e148d57ab3aa20e4b9a57551562386682823699b5146522",
+                "lightbox.js": "sha256:b8cefae14c9744c5212d936d6ae95d31df37b35d82162388a4b565b2acb04ee6"
+            },
+            "manifest": {
+                "name": "lightbox",
+                "title": "Lightbox",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "marker": {
+            "version": "1.0.0",
+            "integrity": "sha256:c44f7919eb2e04d5d30d289cff7d1eadc3bb608fe96016ecf084342fe2fa7bf2",
+            "files": {
+                "Marker.php": "sha256:7c53287768d9e39cf78f0665e551ea89eb315a612c330bd8b835d6e699b22c1a",
+                "MarkerContent.php": "sha256:f885fec542bb41f650dc5c3697d7f90936b86166c8c69596e693db979b84eecd",
+                "MarkerIcon.php": "sha256:3c88b32dcfa4e847df2225f12d2b5d476a0f0970d23ec16ee675e0acd29de954",
+                "component.json": "sha256:ba38be6c0d5b52f4288ba999eb1c940b287623e3d8aa73aee66974aa100cd6f1",
+                "marker-content.blade.php": "sha256:10650ac13d41a1692db8049185df8fd4d4bb43efa6d343aa03608ee32a28878e",
+                "marker-icon.blade.php": "sha256:0d40c5f618166542e782d417883f1dbde38b67d94c9a4f940b15e7d51b24a306",
+                "marker.blade.php": "sha256:20d85895d805a812ca22df4a99f022e0d9bab00775fe638b107e803618b328a3"
+            },
+            "manifest": {
+                "name": "marker",
+                "title": "Marker",
+                "version": "1.0.0",
+                "category": "Chat",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "menubar": {
+            "version": "1.0.0",
+            "integrity": "sha256:a1fbdc5cbd77788116af7b76c7b6aedbeeaa10aa8e0d20dc01d7baabae02dc64",
+            "files": {
+                "Menubar.php": "sha256:c19e7137593a81fc5da32310836263feef49643505e97238fab727c7a4e9d8be",
+                "MenubarCheckboxItem.php": "sha256:49ec361fbc87c2a978b774f8d6aa8ffe5405117a6646d559b31f65fc47adcb64",
+                "MenubarContent.php": "sha256:e9dd79040da113ede076cd64be5fdcb5f721e4cebcb8dc623d2418b8305e1cb5",
+                "MenubarGroup.php": "sha256:a362e7d86afb784c138a19a369759d7f93600070b3d967b56b371d02c0a7ca91",
+                "MenubarItem.php": "sha256:400a27f22a552b37fbcc272b8077cd339cf9e656a7fc5ee4bb7a54e89a4a3bac",
+                "MenubarLabel.php": "sha256:67d86f58c4ee4ff124ca59e64fdadf17bbb3825123168996effabc4aaa700ee6",
+                "MenubarMenu.php": "sha256:95b63b3db8a73c269ea9573973a5ecc0689fea0fc95c7191dd3b42809c7546f0",
+                "MenubarRadioGroup.php": "sha256:c52dc7e3b41c697be65bc4b3405bf88ded4324d4806f1a5b9fa474448b31bf42",
+                "MenubarRadioItem.php": "sha256:f393bcccd46cbbd065de7ee8a6941c9bcd20c3479526ce28bf5830296d95167f",
+                "MenubarSeparator.php": "sha256:f2cca285e9ae374a663a1f600d9ac628b93f84b7490ab6eeb24fca84862d2f5e",
+                "MenubarShortcut.php": "sha256:1a6d11b19229090cddbb1c6c85f0dc367b11e695ffcf8a97c34f527622ae203d",
+                "MenubarSub.php": "sha256:8d29e0534173c698eb3f80633fd86ac7120fd93571cf4bbad941b5ba1c92c0f5",
+                "MenubarSubContent.php": "sha256:bf246645bb7be7491407f2533fc7c4a7e74705d4f10621b9b93fa024586f175c",
+                "MenubarSubTrigger.php": "sha256:8c280b6ea7d47f6e7f574cdbbee005edf15674dc83db111271077b08c1bb3604",
+                "MenubarTrigger.php": "sha256:bd7a1d81900ca200fa7330f22d2a0081b632333361fa6fdcb5cf1142ea6397af",
+                "component.json": "sha256:20c3e224dd4beb68dad29facfdaa9cc684211fe9078e35d3aad1a2461e46df4b",
+                "menubar-checkbox-item.blade.php": "sha256:56139aa20efa96025e2e23764af6d814cdf42acb872a85d80e91aeb08143b40e",
+                "menubar-content.blade.php": "sha256:edc7281725f3d71c1e581b16512ba8182ce09978c81cdbbeea0abb5c5003b30b",
+                "menubar-group.blade.php": "sha256:bd0994cfa320abc06c2a9634011ded02b95ca24c9f012218f4968cf2afc4c49b",
+                "menubar-item.blade.php": "sha256:f8f2424e8a91151931c31d5184e88c17e2c9ca17ed5ab7f9839d893b2a8055aa",
+                "menubar-label.blade.php": "sha256:c449f51a0f5a1b9d8c51092122db112719678f2f50d8712b2cbb577a07aaa77b",
+                "menubar-menu.blade.php": "sha256:34726c991224f431965bdbf5f7ad0cd69daf57215ebaa5547e5c088045741f64",
+                "menubar-radio-group.blade.php": "sha256:9848e5509b1125899d21659a131544776b267f8871492b3ddedc3a28f6df8808",
+                "menubar-radio-item.blade.php": "sha256:36fb4474e53a0b10187d25aa6e1486ef592bca13c9d655448d88f3b9f48356ab",
+                "menubar-separator.blade.php": "sha256:93b85b15894fdf817267465ba8a7c01a1dc404956249634573ec04d29fce1be5",
+                "menubar-shortcut.blade.php": "sha256:5b0446ffb4706cbdb16a48eb38f6aa11d2653743e414fb26cd638f577fadde60",
+                "menubar-sub-content.blade.php": "sha256:db0deb3a7c0709f9982e88ae0edb232085332124fa76323f16f63e1c18511093",
+                "menubar-sub-trigger.blade.php": "sha256:2938b6b9fd2547e63991b85524bd655dbf9e3046f7adaa21e200dd638ab59022",
+                "menubar-sub.blade.php": "sha256:d3bd5f6ca3cd9ea49599370db942d83aa9467e7545d3ddb8d153c4da057f6bd0",
+                "menubar-trigger.blade.php": "sha256:d299ea67e47ce8ff659ea4fb0378ef35b8777d1d8b511dc36aa20459e2db85de",
+                "menubar.blade.php": "sha256:78950c6b2a4aa647b9f509fa722e835d8d7379541d42059eb4fab53923f0859b",
+                "menubar.js": "sha256:7d8977a84092a315e01bebbbbc5922275c13d0b4af8d2b65ea20e0698cc0af15"
+            },
+            "manifest": {
+                "name": "menubar",
+                "title": "Menubar",
+                "version": "1.0.0",
+                "category": "Menus",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "message": {
+            "version": "1.0.0",
+            "integrity": "sha256:4687b4045640e8d1773f9aa507bf9fe11bfd3b669d55bb6dbe17d1cd9e811892",
+            "files": {
+                "Message.php": "sha256:f18365f4cab5f37ca3b7d899fa1f06ca243196bd68d0660992cc610999f1b1d4",
+                "MessageAvatar.php": "sha256:5114cf0b3b2f722b7f927370d711b6d32847082cf644c490ce51903ac543f685",
+                "MessageContent.php": "sha256:772b6043656e81272e91122e5b917f41764a4a02b6059fff7dfde164116a332b",
+                "MessageFooter.php": "sha256:b185bb52a9bcde8fc393dbd5a5bd36f15a53613357b5cea029f373ecef320a2c",
+                "MessageGroup.php": "sha256:1b4715d0163d68684bbc2c881f02a36c9e82bf44ff69ca7e688408db9d7280b6",
+                "MessageHeader.php": "sha256:94ae5b2d37a3fd528538f1583f6ba76d5829aaa6fe55311165b267eceae1c342",
+                "component.json": "sha256:7dd4de8e7731f3a5dd2e9fe1e68059853984855bac7314b00d73eedcf733668a",
+                "message-avatar.blade.php": "sha256:8f3eebd52b7cc119c88640c32c31fec692741a1d60b8097109c5ba6eb1d2a2a7",
+                "message-content.blade.php": "sha256:6fdb04648347c3b641e8fb96994e353d953422250f159df132523ee8344d10e3",
+                "message-footer.blade.php": "sha256:d51ce37c9142b1b2d107977c7b8488f4edd1a9854639bff02aa827b4d56dbbfc",
+                "message-group.blade.php": "sha256:991b214266d9ea048b386437657a96736ba5a5461951fd8cd624204b5852298e",
+                "message-header.blade.php": "sha256:c22f22e0151ec9c1b0fd08b09a11996671ff60074129012eecba19cf101c9771",
+                "message.blade.php": "sha256:2e0be3baa7ebfc8e9bae7b8197e3f436f72f86d57c70dfd570cb89e935e795d9"
+            },
+            "manifest": {
+                "name": "message",
+                "title": "Message",
+                "version": "1.0.0",
+                "category": "Chat",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "message-scroller": {
+            "version": "1.0.0",
+            "integrity": "sha256:b659a4d558157860c902f431d0af95842eed9e56b65da252e43408989900788e",
+            "files": {
+                "MessageScroller.php": "sha256:071e31ff98afd0d92ca617b960fdfb79beab50ab8bd1464730098ce93a455fdc",
+                "MessageScrollerButton.php": "sha256:7a829afbfcc8cc38153d00d550ac6016ce458a3c3d342aa5124c9ed8ceedda2e",
+                "MessageScrollerContent.php": "sha256:932f0eb25826cd2d9f5453bd5be5650fc70c74574681ac4097f92ad045f9dc26",
+                "MessageScrollerItem.php": "sha256:06127c6b57f05705b9511e1098a487fa6bea1ac5e51eaf14cd8993c22f3571a0",
+                "MessageScrollerProvider.php": "sha256:a1e74fb06c9b991ec3f336674feecf70496113370db7407f32fe0b43784d7764",
+                "MessageScrollerViewport.php": "sha256:5c72d869d3a01c6038c04afd3473684519d1691dfeee6449fac691710bb10d63",
+                "component.json": "sha256:e146c2c772ec90dc2ff26807cb4ca3e7539b5e439cb7f180f7a53d661552a132",
+                "message-scroller-button.blade.php": "sha256:eba966450175b52edc163a7d1bf5dd298ce450fd9a6ba73aad39d728a80cc1f2",
+                "message-scroller-content.blade.php": "sha256:6c893c7a2751b05c2c54073f272bcde7c30b897ffbaf6e750f30cb02d424a770",
+                "message-scroller-item.blade.php": "sha256:da5c44b2e40968255c9fced1674938d5adb89f6b3900e8992f9dacedfc532bc2",
+                "message-scroller-provider.blade.php": "sha256:52f39f5e5bcf6ad35158a0798cbdaa6a561cb7aa84e1348d66c335cdd7bf775a",
+                "message-scroller-viewport.blade.php": "sha256:e205431327da60ea4beef1c5d1a7cb2362e23fa6cd4f2b90ed41ffbe051fc23d",
+                "message-scroller.blade.php": "sha256:d1d5e1e0cfdaa8c4d0a5372613192078ffa0a464d7d3c397abb4ed5858dacf10",
+                "message-scroller.js": "sha256:2de4478848cfa25a0d16f31b99ee2d2f4c72cea9bb333aa891586ccf3a47d011"
+            },
+            "manifest": {
+                "name": "message-scroller",
+                "title": "Message Scroller",
+                "version": "1.0.0",
+                "category": "Chat",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "navigation-menu": {
+            "version": "1.0.0",
+            "integrity": "sha256:29a890aca4e4f62e302f9c32354a50a3c368bdf8cefd54ee596ecce438f79de4",
+            "files": {
+                "NavigationMenu.php": "sha256:e4f66dfdd2cc57a253af14652d94660ef8a630c8f056ba656e27f4ff55ff8dcd",
+                "NavigationMenuContent.php": "sha256:a836085f5a2b021bdcff5e2d33293d0253f9b0b3005a10fb5459a547b4e952bc",
+                "NavigationMenuItem.php": "sha256:ec3c66e85c085ad3fda3698b7f3ad4a0c3e6f2d5b67fc07432adf9e726dbbab0",
+                "NavigationMenuLink.php": "sha256:973b12c2a052a447c580a48a037d3ec47344e8f408fd4b5ca2ff7dd02a103712",
+                "NavigationMenuList.php": "sha256:07ff2a78c0f4a5c23d50a8ca4dc16d67a5877910743d0c57fad1046aba710b40",
+                "NavigationMenuTrigger.php": "sha256:706f6616e25f90d9b0949a68b95b7360d0f948305b8e76f9daf361771e94018a",
+                "component.json": "sha256:76a433e877feca2c471a1a9ce2fce2bbfd5f2f9cc0ed0092c65be872fed02c82",
+                "navigation-menu-content.blade.php": "sha256:b69ed0403aac987ac2c64e6fc683e81d6991fdfa58d9ee0dff6217cdfec4d512",
+                "navigation-menu-item.blade.php": "sha256:b640dd4bba8869e8350b8c04a45db0bd0830aca43fbf517120f50e0a6073ce56",
+                "navigation-menu-link.blade.php": "sha256:5031a5a4d0f69140cbff75210d3dcca1ccd6926fa7bbda3bf01c7446f0a6bec7",
+                "navigation-menu-list.blade.php": "sha256:c1c5082dc5f8898aed276e9571c049a8618e46eb2fc9c1d39532cbf985781565",
+                "navigation-menu-trigger.blade.php": "sha256:ac57ed6664c5643d0cefd439f230bc4d404b3b6ccb22c5c045f7a41bb145ff5a",
+                "navigation-menu.blade.php": "sha256:0da009de60be926ba01734f737140b0b8cd0645f9fab49bf481f18b44c1d5004",
+                "navigation-menu.js": "sha256:ad316d82c2dc74d18519ed84ec90f6264ac344dd2c5ba28fa5b6d42f653a4bf8"
+            },
+            "manifest": {
+                "name": "navigation-menu",
+                "title": "Navigation Menu",
+                "version": "1.0.0",
+                "category": "Navigation",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "pagination": {
+            "version": "1.0.0",
+            "integrity": "sha256:01e70cd61543cfc60bd1cf6d965f9e2413b46c11f91b2e7ccfe2d3b5e09c3ae6",
+            "files": {
+                "Pagination.php": "sha256:f086a9a1b721f86e9dbc95e2137491a8cb4bb411cf40f2851de41fd14e714ad2",
+                "PaginationContent.php": "sha256:bc47662bd9df5c8f00ed2c02106fdeb37fef1c2c434147908c305284ff17a22b",
+                "PaginationEllipsis.php": "sha256:1cab18a9add99ad7784711d039ea2c297f3ef31a8a4ebeaed8166e272644fac1",
+                "PaginationItem.php": "sha256:4bf6caa7125d54dc7fcc89d40beb7e8e91acdfe736832c8041fd6b06a3729218",
+                "PaginationLink.php": "sha256:5df967fa6383e2d0d43eb06810507524ce9122d9739e7dac0c3c36643701bd79",
+                "PaginationNext.php": "sha256:dfcf31d400ea1dfea5596235a16ce5b34fc0deafdf236a0ee4b6c30eb491368e",
+                "PaginationPrevious.php": "sha256:f30588a1089cccef67161246abac6ed089d1667876cadaa178c74b9dfabd5259",
+                "component.json": "sha256:1e5c369028f14bb516d7b306c6612a010abbec26d0ee04107d515aa4fb2e6377",
+                "pagination-content.blade.php": "sha256:3570d30b21ab2463142a8a9912ad19ede043fa348b809d43a722bc102a0c2277",
+                "pagination-ellipsis.blade.php": "sha256:b4dc98162dfd2373884e83b2ce58f40419e65b65f04b282fd93c8c930a92b8e5",
+                "pagination-item.blade.php": "sha256:6c714b0a2d2a036b96ce619f870aa9fb7a5b0b0f7bf960aeef4ba24349bd374a",
+                "pagination-link.blade.php": "sha256:01a1166be4ba91d282efbb4764b9fc8640bf29b1e3979949494f887d9fd48d7d",
+                "pagination-next.blade.php": "sha256:c0c1d4cf4fbf8207ae29e7d360d830a0da550e1aa41160b22db78953816805d4",
+                "pagination-previous.blade.php": "sha256:13b71a2fc257b986eda137bb90e5c038855c51cb3074e949bf0c82569e03405b",
+                "pagination.blade.php": "sha256:6d57ed7c832b7e2dc2da35fadc903c6568ede982c28021f5cb16805e4f94ff4a"
+            },
+            "manifest": {
+                "name": "pagination",
+                "title": "Pagination",
+                "version": "1.0.0",
+                "category": "Navigation",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "password-strength": {
+            "version": "1.0.0",
+            "integrity": "sha256:e644c123a42ff1aaffecbd5355a0efe68a66b6cd4973ce9254221972521fe60b",
+            "files": {
+                "PasswordStrength.php": "sha256:53c7fef8db2bd55b543cd6d38c4e1ba2f856b88f7ceece71d1929d7bfc11651c",
+                "component.json": "sha256:2619bd1aed7f3f128e6121e613b32fa80b61e52a7c52b6eb4986aece84adf802",
+                "password-strength.blade.php": "sha256:431489918d1e73aab24d1cbeb85756cbf62560dec8b04993cfd04780d1f9ec26",
+                "password-strength.js": "sha256:0c1ddc0e84466421163c93d22854864d6c1f632a6b8fbf38be45efadf42fda39"
+            },
+            "manifest": {
+                "name": "password-strength",
+                "title": "Password Strength",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "field",
+                    "icon",
+                    "input",
+                    "progress"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "phone-input": {
+            "version": "1.0.0",
+            "integrity": "sha256:017cee034868fe9b88386f1c70d5c961c08b74bbdad8959d5a2d549c68f21fd7",
+            "files": {
+                "PhoneInput.php": "sha256:324a75cd78b66344806d0b10aa223f31da8b7be0cdc9c60a3ff784733507c6fb",
+                "component.json": "sha256:eb8d7e36d8e0b1a55ed3509d4e346eaf5ffa9de1e1a78bc3e5d81d6f2b1373c6",
+                "helpers/Countries.php": "sha256:a1f10b2028a870725cfb604f8918c5dd25491d5b9fe5fc904b763fa0805fcbba",
+                "phone-input.blade.php": "sha256:6a939b626dacdfa5c82262fcbb4a7d19230a41c37b5fee5e4a207480e48091d6",
+                "phone-input.js": "sha256:a6af663aa35c12b17dbbd5504b53c994286a59d0d86772a33924d5599ee56461"
+            },
+            "manifest": {
+                "name": "phone-input",
+                "title": "Phone Input",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "field",
+                    "input",
+                    "native-select"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "popover": {
+            "version": "1.0.0",
+            "integrity": "sha256:f47ce1b1f84600ab889919790f79e62b1dd94ce074e1430011de63aed2f1347f",
+            "files": {
+                "Popover.php": "sha256:0007f987cb46024771e895915d329d0db52b36b106cfc5b890bd333b6b0c744c",
+                "PopoverContent.php": "sha256:3aba198c1cd7baa548e77cb9c0e6e324b8fab6fb6c050ab351158a0051d5b2aa",
+                "PopoverDescription.php": "sha256:5604e9fc8c5a789c5615ec95ec0fb8909a12e65aff715af0ccd26e2cea17b2af",
+                "PopoverHeader.php": "sha256:f717b4aada42c2068ce9548145e17e99dbcb6513d6997095cd0593d68fbb6a44",
+                "PopoverTitle.php": "sha256:49bf52b0b9171db63b41eecd5fc1827f18c7ea88ab82d54c706561d3572a5575",
+                "PopoverTrigger.php": "sha256:43851be1b03ef52fddfc079e745e5bcc11bb8715793c43198c5dd5a21054a336",
+                "component.json": "sha256:72f3767b70f472420df61d4cfa5bd317bcf97b0db3c3902889663b4e99019a96",
+                "popover-content.blade.php": "sha256:34404a2d2eaf911f0a4feba24cc1dd9dc4b74ed473948639877226f76360dba4",
+                "popover-description.blade.php": "sha256:cb5efee33652e7483d44522f4175dbe4071f194cd6a18a89a50c03e0cd832218",
+                "popover-header.blade.php": "sha256:85f8893aaa9b70c52c3c24fc375c41616b414d82b3b1f262738c3c7e27a490d5",
+                "popover-title.blade.php": "sha256:3ec61ed8eb02d371134b441507f85db78f824a23ee99328b75f10901a9cd40bb",
+                "popover-trigger.blade.php": "sha256:cf3956f4a4baa56c6d62961a7ee1aab857058beb4dd950b0699e43bd3b599c06",
+                "popover.blade.php": "sha256:84e7b3f02f53ab300291fa73d7e51b41b59e0d0f8ce2b73c5bd3a22ff73cf310",
+                "popover.js": "sha256:c4700a10d62683c68a8face3b20c036cafc83d8d325c97467cc210af1ba8e276"
+            },
+            "manifest": {
+                "name": "popover",
+                "title": "Popover",
+                "version": "1.0.0",
+                "category": "Overlays",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "price-display": {
+            "version": "1.0.0",
+            "integrity": "sha256:3bdf41ce12160fc3887d22288398722e2cb65485442ad1e18699ba2e2a05d181",
+            "files": {
+                "PriceDisplay.php": "sha256:bc526d9537488de3ded2f2363b90797f0697646bc57aac48b81b61fe0ef33c94",
+                "component.json": "sha256:5b166a7ab21ab149cf9a18161cbf4df2f111ad2f5b9f483fc6ac01ebf8f40c6a",
+                "price-display.blade.php": "sha256:08ec35f3b17ccb0ff17304dc1494af4af4b6c41b376835b603fe6571fb271eed"
+            },
+            "manifest": {
+                "name": "price-display",
+                "title": "Price Display",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "product-badge": {
+            "version": "1.0.0",
+            "integrity": "sha256:1d9f725e690feccec5c1a31d761563d2b56bfed144efabfcaafede8b65a7c88a",
+            "files": {
+                "ProductBadge.php": "sha256:0123a0ff36405e6d7a27462c41c5f5801f59f825a400b15bf2a0f5492fc1a086",
+                "component.json": "sha256:0e8ac574c2091907c1a680501b2dbf8573e827dffb6c9442493ba90a0ffe3662",
+                "product-badge.blade.php": "sha256:95e595e28064d1629ba87045470867ff3405faf56ef94a255b8176b3d77c25e5"
+            },
+            "manifest": {
+                "name": "product-badge",
+                "title": "Product Badge",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "star-rating": {
+            "version": "1.0.0",
+            "integrity": "sha256:64d91f634de79aa69c20b2f8cb2d91a43f1d55586b9cac689963d50cc01058af",
+            "files": {
+                "StarRating.php": "sha256:e34a3d56a5626450e34771deb4b744576fd247ce167bc8e70f5abd107314ebfb",
+                "component.json": "sha256:a844ad729c583b5242fea57228170d614d4997dd2897b30968e5cb3cf6abc0f0",
+                "star-rating.blade.php": "sha256:7fd20de07ee380dd2addb1f81bb9279f75ed03e6eb846a02f50a291cb83ae1b3"
+            },
+            "manifest": {
+                "name": "star-rating",
+                "title": "Star Rating",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "stock-indicator": {
+            "version": "1.0.0",
+            "integrity": "sha256:484ef63d0a694d879f8d756db13fc56e9a7d174d8592ff89fc36fb2d48e63eb5",
+            "files": {
+                "StockIndicator.php": "sha256:aa3e11d6738798ff3dfc62cc0fbafe41e2c798459c1ab9c195ed7f84e92946ce",
+                "component.json": "sha256:df6ee4cbbd0e7bb35b4156710f2cac5657d997cd6b567b0c1683ae26a391f573",
+                "stock-indicator.blade.php": "sha256:8f52567f292ce6f8a1df4e20b9d31be7c3559fc0d3e26c586afd04e5c7cf1b01"
+            },
+            "manifest": {
+                "name": "stock-indicator",
+                "title": "Stock Indicator",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "product-card": {
+            "version": "1.0.0",
+            "integrity": "sha256:8ddb62f5e1a829d76594608f14d43a99aacd2726e99bb3481ce9da80753e030a",
+            "files": {
+                "ProductCard.php": "sha256:ff59d5d5b05f761eeacaea003bf4049086f692a6de37200f40f39b2da892fd97",
+                "component.json": "sha256:a874a0c040a24d9abcc8b3afc64fa87c09d008c54792323ef7e6bcb0d43feda9",
+                "product-card.blade.php": "sha256:0b86ea84351f0235bf697f943871c1e0094c34967653bbea1fb688c17149655d"
+            },
+            "manifest": {
+                "name": "product-card",
+                "title": "Product Card",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "gallery",
+                    "icon",
+                    "price-display",
+                    "product-badge",
+                    "star-rating",
+                    "stock-indicator"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "product-comparison": {
+            "version": "1.0.0",
+            "integrity": "sha256:435985fad8d953af46d234628da27ca51d00f18c22b8a6ea0874d595f7e8b8ae",
+            "files": {
+                "ProductComparison.php": "sha256:64682c17da97bf0d6d80d03a330523a2f440d299d480ceaac6a9c45d4bd2e310",
+                "component.json": "sha256:4bae1c73d787d7b87bd567612f5c062c1faecaf5f7c70449204ffd83a35e7a22",
+                "product-comparison.blade.php": "sha256:30b736ce4b533eaab68da446b29659f2e814e4e37acb54a278b7438a908c5462",
+                "product-comparison.js": "sha256:4a77280f7a01f2c8de9fb9e90b919baf2ceee8a2ca41abaea56cc6de76c944b3"
+            },
+            "manifest": {
+                "name": "product-comparison",
+                "title": "Product Comparison",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "icon",
+                    "price-display",
+                    "star-rating",
+                    "stock-indicator"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "product-variants": {
+            "version": "1.0.0",
+            "integrity": "sha256:40f5aa805792d801e5aad9f162d5a9e126f51a11652bd25b7ce29f4a014ee5b9",
+            "files": {
+                "ProductVariants.php": "sha256:10a8911d46bfbbc6bd91efbf8d6841a2245a0b6dd1b0ad6a3e0dac42b1ed1d99",
+                "component.json": "sha256:99976fc20079b2d85c8eb87bf0e788b9868d639c40f146d359fac2d032f8bad8",
+                "product-variants.blade.php": "sha256:e5d5b5db898716e52a9d5809cf52031dc581d8145bd4fa730a9a4e004223d020",
+                "product-variants.js": "sha256:6711f9ecd893e8b71d687bb7e514a727d30d4cb38a3983b84a736c7b1c32004b"
+            },
+            "manifest": {
+                "name": "product-variants",
+                "title": "Product Variants",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "quantity-selector": {
+            "version": "1.0.0",
+            "integrity": "sha256:3da0f058c2e35b2347760e8fdfb15b016beaa455f0a956f2fa0f339cfa35b025",
+            "files": {
+                "QuantitySelector.php": "sha256:f73f0ce457b267409a02c6f7725275710dcbaf30ec088b0f2ec918f8cc15beec",
+                "component.json": "sha256:7ba4105126b7194874740b456bf3f4e9ee8ca56ae2908502cca492e57bdd591e",
+                "quantity-selector.blade.php": "sha256:dc926e5d2f929b3f6ffc3a15b81cd8250ff55e0fedff1ade51654dfdf064ce5e",
+                "quantity-selector.js": "sha256:3cead22c483b1c62517fe89e83afdeddd2b605c036a62b8887716bf1604415c1"
+            },
+            "manifest": {
+                "name": "quantity-selector",
+                "title": "Quantity Selector",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "questionnaire": {
+            "version": "1.0.0",
+            "integrity": "sha256:18068747db4e391e76748037bc98f61f89c5a13ff4ee28f8e25c2806ce4724af",
+            "files": {
+                "Questionnaire.php": "sha256:beaf9f5ad4a6af41198363cfb96e1eb870cf754c11982ecd20c2bb3deef49e67",
+                "QuestionnaireActions.php": "sha256:bbb996646579f34665e319c7d45aca5a9c47ddd53457016f74b2bc6645294ff0",
+                "QuestionnaireChoice.php": "sha256:4fc9ee33b5a2d0cbabb35ba0cc5e00bcdef15849daaa3969c06122358ef28257",
+                "QuestionnaireChoiceDescription.php": "sha256:883c50d6408dbcbc06fa658512dcc376e2a730e0cfde88a4da7babe1134e426d",
+                "QuestionnaireChoices.php": "sha256:8b7d3109c1dccfcf2659b8bcdf86fd3617f85a346f7e9efdcd2cbacaaa63a41d",
+                "QuestionnaireDescription.php": "sha256:a4527cd818b37617f9e642ac75db20e5899ce9b0f013bc3a668a4711a802445b",
+                "QuestionnaireError.php": "sha256:66a06b7918c20b9cc1d1a95bf02de767c463b78ae4b82b2abe5cb12e25442af0",
+                "QuestionnaireInput.php": "sha256:47566bdc29f6766a97ad7068b1d9cc02c68ca50ea1127ad477c831b950251236",
+                "QuestionnaireItem.php": "sha256:ffb5942a9153b0fbafecf80f74a1d544e06538f17fd64d2faae60292e78ce047",
+                "QuestionnaireNext.php": "sha256:c0a9be262ef41b34999e57a436de5ace100f00278e0fd6a5a2964d8231a7e53c",
+                "QuestionnairePrevious.php": "sha256:280d2edf48718f2602a617538b2aa26b0bb2827642ee283e38a0227cddadad1d",
+                "QuestionnaireProgress.php": "sha256:3eb6f13a4ebc356b76e5913e27a13a419d5abb778a4e1f50520812d9bb812f0f",
+                "QuestionnaireSkip.php": "sha256:fc0fd78a481ecad082202522e6037097478ae543383ec4dffda22661c68f2dc5",
+                "QuestionnaireSubmit.php": "sha256:af8c3464c5dc30f81716158678fb0f87c2f841f7e7d7b2425c589b2ff5f34f04",
+                "QuestionnaireTitle.php": "sha256:e15506239e4fdc2d6ca431e39b304ee70ea63c16e59cd1fabc50aefdb08b3ffa",
+                "component.json": "sha256:30a1cc8298deb4e5afb0653e848489e4be06beb777b30e7479658a2afe42765e",
+                "questionnaire-actions.blade.php": "sha256:cd850e9ca6796fc7d8156d5fb1c616b25cc105748c701cc88ba6e729abdfec21",
+                "questionnaire-choice-description.blade.php": "sha256:4ab921e4bfaad9c7357ec5a826706c50e3e7c4839d04d3b4ecdd0ce7db528d6a",
+                "questionnaire-choice.blade.php": "sha256:b5389d3238517304d37b2a68acbba70200fced502da2418225d6e0ebbe1cfa5d",
+                "questionnaire-choices.blade.php": "sha256:f61d70c8628bb9dea12ab880f05521f5a3f7ad7b8160bed25558afe386ac64cc",
+                "questionnaire-description.blade.php": "sha256:0f5bdb161c5b4aeb7455e64c34c68903ab19fa9b0384fd567c89c19dd52dbaa7",
+                "questionnaire-error.blade.php": "sha256:c795ec96848b7354bb8d4107a700fb1b3ae02733b4d7f631a2ad605de6ea19ff",
+                "questionnaire-input.blade.php": "sha256:f3e3ad54853f98093e1493c551afbde4259e7e5b552ec5921f78ba619c0dad62",
+                "questionnaire-item.blade.php": "sha256:4c464db07307ace819180ba78d18fded87b9c5d37d457167b21c0cd3ff4c09fa",
+                "questionnaire-next.blade.php": "sha256:854379302dbbdb9886abb3eb43df175585ca347961d6200a7c13f04d4aea0221",
+                "questionnaire-previous.blade.php": "sha256:a21db3daf4e60c03c94526c6f55e3b84b059d50be9de55bb71198e7a9b908a13",
+                "questionnaire-progress.blade.php": "sha256:648408cd9ce3cf48e079c4b8de4308403ab06e4e2cb475008a6fbf099b2d96bf",
+                "questionnaire-skip.blade.php": "sha256:023b16ab6911efe164710da908ec943d94682ec4205c1a755a22ee569f17d12d",
+                "questionnaire-submit.blade.php": "sha256:13437987fb72a1b977ec8dfa1790024db40c9da6410ba28f4f95f5a0847d4fc2",
+                "questionnaire-title.blade.php": "sha256:e49a5595316121f24415172f18f78c909a7c6fa4643c8dd3edc8e3fc3af68d54",
+                "questionnaire.blade.php": "sha256:ae5ce85429d65c7c3946c6a624cf1dbefac69c48bcea6c52489ef286690b90a5",
+                "questionnaire.js": "sha256:51a5eddc2ea0f27d102ffcdc6f2a32331adc9babea74972c68f8582f3c1d2dba"
+            },
+            "manifest": {
+                "name": "questionnaire",
+                "title": "Questionnaire",
+                "version": "1.0.0",
+                "category": "Forms",
+                "dependencies": [
+                    "button",
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "radio-group": {
+            "version": "1.0.0",
+            "integrity": "sha256:2ff1b7e28bff72760dcdaf8f50de730aee252dceefe9ab6c177682f18da04fdf",
+            "files": {
+                "RadioGroup.php": "sha256:ae1dc1cc1120a3aefede67775235c4642ac40190ce282ef304023a0236f9a02b",
+                "RadioGroupItem.php": "sha256:d7f201744d7c247e34f16db8f16d4ff2939376233be50adb208521a10654596a",
+                "component.json": "sha256:a80a37e179dace304c705c0b63a911ea40d30fbac0029af460dbfc5f4d1790d7",
+                "radio-group-item.blade.php": "sha256:52582c188ed433d111350da3fbe56683c85b4372a19a98c83b3b254527eb3e8d",
+                "radio-group.blade.php": "sha256:44fb7d0ad73bd64fbb6d172eeb03f1f69d2a315b79daa956df886369593ba656",
+                "radio-group.js": "sha256:00cdc9f38324b3a72c90416c93fef13f0bd868433f41312d9466838ec6ce17e3"
+            },
+            "manifest": {
+                "name": "radio-group",
+                "title": "Radio Group",
+                "version": "1.0.0",
+                "category": "Forms",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "rating-input": {
+            "version": "1.0.0",
+            "integrity": "sha256:b9d08d1695af199b1673444dc8d6299ae22fcc39c2bbee848fd894fbb9d3667b",
+            "files": {
+                "RatingInput.php": "sha256:31edb9efde760d3be2fe1690845a96126896715fb67bb05994e23e6da6997d36",
+                "component.json": "sha256:6d9241eff00741854ef7871a6ab6ce1d74732e2b8c6a2f57a9470b84d1001730",
+                "rating-input.blade.php": "sha256:2af949f72f63fc2f8f414e87abdb7030b6d9e48189bd903a5c9a1ebe07d3ae3e",
+                "rating-input.js": "sha256:b97c2d1b5499baef186c5ae2ffc9055b88921ffeeab797dfd7e33bb1a5468522"
+            },
+            "manifest": {
+                "name": "rating-input",
+                "title": "Rating Input",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "resizable": {
+            "version": "1.0.0",
+            "integrity": "sha256:7593b5cbb5aeaf2dabea8cc22063b7458c6a5927cd622920b00341461b00c811",
+            "files": {
+                "ResizableHandle.php": "sha256:116908d21d1e9a3a9b7382ce00e53cbe8a7ac160b63891aa5b2247db041d4af4",
+                "ResizablePanel.php": "sha256:732f32eb0f79f69c3b669ed5608f37236955d19005399aa411d8f6c8fec068af",
+                "ResizablePanelGroup.php": "sha256:d864106fcf925e4f1bc346477b6b58f5b1c406d6c070fe779c666ff2c456e6df",
+                "component.json": "sha256:cc55b894a83780e5b0768c69d897817c93483f7f11806b34b765a55a86785a66",
+                "resizable-handle.blade.php": "sha256:50b3e9c34ddfd1460299d4e8cda31ce9917f9a594a1bcbc77b5391d00c799c5f",
+                "resizable-panel-group.blade.php": "sha256:3b1c06f2ec6207fce6338f245fa1fb4cbbc8c182cdd3e3d10dd100f08c22ee70",
+                "resizable-panel.blade.php": "sha256:77dbd51fbb1a452194f2b77962126457cf872d6e5a1c8cc52fe9b3bedef83871",
+                "resizable.css": "sha256:8d28515eb3b5fd9711cfa8ef637329036f5ee27cec47c5743a56ca1a21060038",
+                "resizable.js": "sha256:13ef7bb7d45abe42c8b503ae35a39d3d1d124507d8cc6f72e557f49a1ccd8b5b"
+            },
+            "manifest": {
+                "name": "resizable",
+                "title": "Resizable",
+                "version": "1.0.0",
+                "category": "Layout",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "review-card": {
+            "version": "1.0.0",
+            "integrity": "sha256:37bf6f07e5bbda2b405b0b83ddd405af6084cfa7cb0ab4e307c7e20971432ad0",
+            "files": {
+                "ReviewCard.php": "sha256:ae66ce4c320d6c6ba9c25714f30167ecf5a586ee903551e198f54f540ba086ea",
+                "component.json": "sha256:27b354ad182adc3261db739644df555572fc7fbf6083e1e080294375c2d6bd32",
+                "review-card.blade.php": "sha256:3da61bc1692434fbe9286176b4d7a60f47adc482a213ea84a75fab1d5ade4d4a"
+            },
+            "manifest": {
+                "name": "review-card",
+                "title": "Review Card",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "icon",
+                    "product-badge",
+                    "star-rating"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "review-summary": {
+            "version": "1.0.0",
+            "integrity": "sha256:c077dfef3277a4633538ce131b01722d03ba14b6fa22f80f9e2191e1d3258602",
+            "files": {
+                "ReviewSummary.php": "sha256:55dc91d5be924b53a78c7c5be983ba8f4018b2ac81402e0f9e27e74c1a64dc5d",
+                "component.json": "sha256:4f6669e7db7cb2fcf8f5473276d2eeb6d98b3eea98cf2f9fc7dd136641210e3b",
+                "review-summary.blade.php": "sha256:9d628496ec2ac472393c38277dd508aa875041b241432c24238822e72fc51abf"
+            },
+            "manifest": {
+                "name": "review-summary",
+                "title": "Review Summary",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "star-rating"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "scroll-area": {
+            "version": "1.0.0",
+            "integrity": "sha256:54cc860b4580b83f3024836b8e1a2cb85d990b8e56de364772b1510809726257",
+            "files": {
+                "ScrollArea.php": "sha256:9ae07e5b5c084e7addb8edc8c6b0625d758215c104d8a9ceefb4e293fd78e23c",
+                "component.json": "sha256:2ab905bae428513d20c5abea1e13a3c123b70f79264907bc9c3758c674fc2b8c",
+                "scroll-area.blade.php": "sha256:2ffecd0bc8d6c061350bbdbbc7decbc96b539eef4e5c2772ea97c71f3cef695a",
+                "scroll-area.css": "sha256:f856a9ca25bc3e3a0ff5dd3b5527a4f35841fe6d11c748d612106abf2733f142",
+                "scroll-area.js": "sha256:f1ccf1e3c80a6bdb5ab171f63846e1e95b3669a84dabcf2289581c6c93efe443"
+            },
+            "manifest": {
+                "name": "scroll-area",
+                "title": "Scroll Area",
+                "version": "1.0.0",
+                "category": "Layout",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "select": {
+            "version": "1.0.0",
+            "integrity": "sha256:eb682aa68f20566a9c549f2c3bdfe03e9d3ffcf3d6d917a77aef5c1976c1553f",
+            "files": {
+                "Select.php": "sha256:9fbe37f51895fe8efc3fe78f75af5a82c11d2523ab1893720cf1529ea84fdcb7",
+                "SelectContent.php": "sha256:37e43dfa17b0d73f1713dffff727c2c6f12eff2983967afbf0ce64c868825f24",
+                "SelectGroup.php": "sha256:55b306e9fd8c14a66f6a5a2fdd8d0ec78726fd3fb767ec3cbf6c048a1a71c080",
+                "SelectItem.php": "sha256:30047a470f5b3a67d3cec5f6148eda925468d204d615e1dc70da58413dde845f",
+                "SelectLabel.php": "sha256:10298426331274d40b66044db0bc1b8837a3085532e7c34ebf9c49a56a6f7e52",
+                "SelectSeparator.php": "sha256:3ceb098149fafc11fab3b7e1370dd76ce09111cc5db163a8966756b1d6129aff",
+                "SelectTrigger.php": "sha256:1dc01e68df1030a689af8439c6af6e34d31ab1557dd11de7407ab9f4f49e277b",
+                "component.json": "sha256:16c7e562a8e20e3a830459e93b5ef31619be27bf14b847cde2ee4affba9637e7",
+                "select-content.blade.php": "sha256:59ff123332a1a7b47dae468a9dd5e7672b32abf956178eedaab082ef7dc975fd",
+                "select-group.blade.php": "sha256:39a54fdf8e92319e4b728b0e1a4901ae37b3003918ff2c72a48ebaac61d3a5a0",
+                "select-item.blade.php": "sha256:743a3c65f154be460dca8cbffe15240cc269a054d7da1946003470de165d475e",
+                "select-label.blade.php": "sha256:117b2c4ed98b4866ef36d5881daab6879d74393472889e398df6e39139d2ec13",
+                "select-separator.blade.php": "sha256:25bd2159fed49f3137e784865ef2e675948a4e94f8b004c5968771d47162c074",
+                "select-trigger.blade.php": "sha256:8a330f60ba4b09d33dfc0391b5cf520a07e64155f6ba55fc68447534010f1ac9",
+                "select.blade.php": "sha256:699f7db9771a90403a3f5f11db4c57e60dc23133395c22ae5468112dbe059782",
+                "select.js": "sha256:8652b54daf8a0a10edd921a8a713c0cce388d26cd5bac20d726460dec132216d"
+            },
+            "manifest": {
+                "name": "select",
+                "title": "Select",
+                "version": "1.0.0",
+                "category": "Forms",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "sheet": {
+            "version": "1.0.0",
+            "integrity": "sha256:15e27b6768220817e58c6b62d52eda343fef452b38066d7152424a118cb2661a",
+            "files": {
+                "Sheet.php": "sha256:cd96dd5d992ffaefad4619ec060866b40a3230668c40a44323097378d1061a87",
+                "SheetClose.php": "sha256:18711d840fbbb75084d0badcb41093a096393edeebc33e92aa8128dfc01c75fd",
+                "SheetContent.php": "sha256:18b84219f52f0ef0eb88f193fbc109a557699b7dc98fe51a969ad1a80ce5cf2b",
+                "SheetDescription.php": "sha256:11034c0a8df96f6587cc5dd961f74ba888c51e62cd16d616d8a8a6d6e202b27f",
+                "SheetFooter.php": "sha256:46d13c48d936756caa80eace5dd7f7b2102ef88e62e5a4078cd81d20c26fc7b9",
+                "SheetHeader.php": "sha256:9cf584bb4ce4c5e6097f2225489e78edc96d169db6bf68df2875f1a9654b4bb1",
+                "SheetTitle.php": "sha256:3ff048623c16f0aee65d7703827d464e9f1ffb9665af995e3800228242058783",
+                "SheetTrigger.php": "sha256:2a68501c5ec4655f17c51d656820fe3d4f7cc561ba14ee7213a034b71a8cf37e",
+                "component.json": "sha256:c711306973ea39ec3c1dfee47f73f7df55a0d2e39c4dd75f61fcae95f6a46223",
+                "sheet-close.blade.php": "sha256:1c1684e6184e4a183035620495784e26c995532449e126fe22ca971598fb1e3a",
+                "sheet-content.blade.php": "sha256:f944cfc09f97422105dbb69a0c35cc9fab14ea05676f22a3faa2f697d3c1cb3b",
+                "sheet-description.blade.php": "sha256:325c157f58f46d252ce9c7caf5dfd6fa36cd2f93690b5c81f6dec1f09bea21b9",
+                "sheet-footer.blade.php": "sha256:5f424e07c4c41b671dffb04a7b08fbaf58a78c577e6f63807783ef4b3cbc67c1",
+                "sheet-header.blade.php": "sha256:e51b70224555139651f3fd962baf9f2c767bc6adf12edf5272c2ea3e7d413fe3",
+                "sheet-title.blade.php": "sha256:3b3c2024a12c944517094c9ef6e14980091f09856e4b9c739a64250d5db530e4",
+                "sheet-trigger.blade.php": "sha256:befaeeaaaa120e3f9f8e43e12eaca99336a064dcfdc49e0877e197d7cd3319ea",
+                "sheet.blade.php": "sha256:5327452d9164445060caf842671407bff304fc94834d37fcdb862b57d4124aab"
+            },
+            "manifest": {
+                "name": "sheet",
+                "title": "Sheet",
+                "version": "1.0.0",
+                "category": "Overlays",
+                "dependencies": [
+                    "dialog",
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "skeleton": {
+            "version": "1.0.0",
+            "integrity": "sha256:08a10576684a70319abb3a1c354678af019bd7ef12bc008c6801d34ce5dbae26",
+            "files": {
+                "Skeleton.php": "sha256:1c4e07d891bd904363dd139d1071e5b9319fa97ef5b2222024b800a78ac87624",
+                "component.json": "sha256:8d000eba9c8e5be1731e1ff28e35fbc69386ea155f976fb562e05c5d6ef0ce47",
+                "skeleton.blade.php": "sha256:a3a077180225717d6c4247ea29c80f285fb68fe2ce50691e24780a6bc5f315ab"
+            },
+            "manifest": {
+                "name": "skeleton",
+                "title": "Skeleton",
+                "version": "1.0.0",
+                "category": "Feedback",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "sidebar": {
+            "version": "1.0.0",
+            "integrity": "sha256:6f92c2ff93582d607633284ea9c8f3c2b61b16cc18f29a483373f67f4e41df9c",
+            "files": {
+                "Sidebar.php": "sha256:65ea36e54c59277019340225e478aa33bf8f291eb6f1d974a2a6991baef9cec8",
+                "SidebarContent.php": "sha256:9abaa70b84f9917281de8c8637c5e29286fc125c4013d29c4bc329683903c5b2",
+                "SidebarFooter.php": "sha256:4c17438dc792babd6b29d8da06ea0282daf971d870a98416a6f149696b4650dc",
+                "SidebarGroup.php": "sha256:2dda961cd5f09f116dcb0c352e34e9a4683dd5e9145c9d14c656336abf18ba95",
+                "SidebarGroupAction.php": "sha256:504dca89e8dfa45ae1264f66e77cf029d6153ceec144d5bef171322b26fca1c9",
+                "SidebarGroupContent.php": "sha256:d3bcf812e343eed0806623c0b35ba41c10c0c58bbfbbe16c6aeaeb0896820277",
+                "SidebarGroupLabel.php": "sha256:c4f6806702b0ec5f257d31093ff47b24f7e8692839a7d7bbe56424850bf07ce6",
+                "SidebarHeader.php": "sha256:9d6266104f323bce1b8cb2a37b208c0a727ee6d1ba2140ecc7c241c847f8d2e6",
+                "SidebarInput.php": "sha256:bec4078682efd9b65fcfce404898c808358e2c779d330cee7391057de0c9fb9f",
+                "SidebarInset.php": "sha256:ccf073bf2325a26200ca1642a4a50d493625d41f599f7b631a786bf9b166513f",
+                "SidebarMenu.php": "sha256:a546b051df39a2894080d3577af1d8c43b6d73d194f4a779d276c50c0a924fb1",
+                "SidebarMenuAction.php": "sha256:c4da9325b09dd2df6fc57a9b2ca16fdb37415e6d30d1ad71c5f62444f197b80c",
+                "SidebarMenuBadge.php": "sha256:2d776ee2a59f8bf8f3ebc8ca609d5b332e25ae4769839730881f72a8255187b8",
+                "SidebarMenuButton.php": "sha256:4abbf0ca4bd2bde2ac7da4d18b8894b690b2ee62480f9af346857efaff9f53d9",
+                "SidebarMenuItem.php": "sha256:195f9d7101c9ca61178420774c6ea9a37a3cc851ce000427f289cae3843decd5",
+                "SidebarMenuSkeleton.php": "sha256:247eb42dcd10582da6232935422b798662e3fece679b8e5b1e4b4a5857940a53",
+                "SidebarMenuSub.php": "sha256:18df5c50c92e22a65ae271cfb36f2568c9143cc9a7a51714c4ab12464ee908af",
+                "SidebarMenuSubButton.php": "sha256:77acc620e96174cf54630d69e3be7e9c4c58f5d68bff0068fedd10eed8852fcb",
+                "SidebarMenuSubItem.php": "sha256:b5e78fa720b5bd79b77fda92ba848a6f2f978fa025321882e05ae82ef2745d07",
+                "SidebarProvider.php": "sha256:db7b27f96664526e581e4949058b966d9fe203a98cafd9239b888ebff8a7a8d3",
+                "SidebarRail.php": "sha256:cd6f05f27989e13425677320db86873aeeeafd2ec4629c0372d176882e623742",
+                "SidebarSeparator.php": "sha256:51e2fc8bbfb4cb3c9f65aca9b26414c511412cb09f2de453d179fced396dbd07",
+                "SidebarTrigger.php": "sha256:0132d382f168eb08e9d3225c0d513c07c443e65fb8ea34650dbe1a914682da09",
+                "component.json": "sha256:b88931b4ed3fe9557e32572a8dde270b5397814b960af275adbbac29b16f76b6",
+                "sidebar-content.blade.php": "sha256:3240031791f1bb047023405975ca7fb764d8cca060ba34754bc9fa61b5da5793",
+                "sidebar-footer.blade.php": "sha256:678c3b8915fad22a28cd44fbe2695b77aee47801dae6243784fd7ce4af6ce354",
+                "sidebar-group-action.blade.php": "sha256:16c236f8fac4c8bdcbbce12b09da0245c24fa8230a52ffc4b37264e9f9babfa7",
+                "sidebar-group-content.blade.php": "sha256:e1ce51e48585014433eaab2b0aa013856276327214a66f37a473f2771b545f57",
+                "sidebar-group-label.blade.php": "sha256:bec70c5b71c0e25cb35726e8fd5523d33dce31a7434522581665b0134f645118",
+                "sidebar-group.blade.php": "sha256:13113b9cb7ff7ce308b64a59fa6381f30b1c3ff8c259dba1b2b74bd422f86cf1",
+                "sidebar-header.blade.php": "sha256:3bbffc380b096dc89949500cdfa2ba26fe746b7b01cd2664e8e7d79b0e51a195",
+                "sidebar-input.blade.php": "sha256:c6df4c5ce75963abe3c562d3e4a71788aca2a6c355318265f9b045a177eeb15e",
+                "sidebar-inset.blade.php": "sha256:bdf64b824f5c808ac53d0616f415bb6cda90219f587586effa4ac8ef0e9bd69b",
+                "sidebar-menu-action.blade.php": "sha256:1ad60fa0c7530c8572be11aca2f4c03ef0991c177579926fc63bb7fc8c919a0e",
+                "sidebar-menu-badge.blade.php": "sha256:e388ea02e9f28e1543a94cc39b0123a6035414505845cc9e9aa2625d3bacefc6",
+                "sidebar-menu-button.blade.php": "sha256:330622f2f50406ca53b2e959f377f9cc87c117073eaf889ecb6b441569aa6fec",
+                "sidebar-menu-item.blade.php": "sha256:ba93814ea3e9a9f94972b6d31f2b60bc6ab8ab80ea2aa30203e2cc5a12be99ca",
+                "sidebar-menu-skeleton.blade.php": "sha256:69233fc114f525c2d149f626453a2d47f538b4303ac409cd3465cf085fc845d3",
+                "sidebar-menu-sub-button.blade.php": "sha256:95a06a1f00d1e270fcba897799dae11c36e4900ff8bc25056c77161348cf414f",
+                "sidebar-menu-sub-item.blade.php": "sha256:7f701add2892f6a1d126e0e57f6a93a5eca327a5845a4557ef87ea1aeb2ab60c",
+                "sidebar-menu-sub.blade.php": "sha256:8f16e52de8d95ebf87ce2940b1146a1d091b7916dcfa87a1adae9d63fb2dd35f",
+                "sidebar-menu.blade.php": "sha256:071d3b62a1295ec32b4ba101088e267c6959d6bc13c84c57db969ced040b5267",
+                "sidebar-provider.blade.php": "sha256:14e3c5f987e7c3f861ed1cac3dba4c9ae240a6605a3be1f2619664e13258ea67",
+                "sidebar-rail.blade.php": "sha256:1c77e69a95f5c6919b562453b9d95a2733cb067868e1498d4e32992e81164dd1",
+                "sidebar-separator.blade.php": "sha256:5cd75ee2dd375fcaf28b62483b89c66a1bd70f083c34f9a8f6a32b16869fba70",
+                "sidebar-trigger.blade.php": "sha256:9a0cc100b48225e908ae9d0a3236a10a0bc92d47f7ed3d9d88821c89c47ac14e",
+                "sidebar.blade.php": "sha256:690e5022cbb00613ce02e51f61189ed669113d90effcdfb6444834cd527b3b1e",
+                "sidebar.css": "sha256:c406c8107e025f445183f959302fbaab12621b2ed63953baf5a8f6c2654f9700",
+                "sidebar.js": "sha256:1162951118935ecd69c1e774c53724eba8391988296f24f44ea1d9ee662d2757"
+            },
+            "manifest": {
+                "name": "sidebar",
+                "title": "Sidebar",
+                "version": "1.0.0",
+                "category": "Navigation",
+                "dependencies": [
+                    "icon",
+                    "skeleton"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "signature-pad": {
+            "version": "1.0.0",
+            "integrity": "sha256:d7a7eaf851d13f047e9f65781cffda1399f78c5f25e5c7a177c8672bbe946061",
+            "files": {
+                "SignaturePad.php": "sha256:9359463faeae3cfa935d967744451048997e70613332b3423d4ec76216ed9127",
+                "component.json": "sha256:653d4259955629d9716596c83ba8d5632bb53586ce75f71e7b2f3ca6830bd5dd",
+                "signature-pad.blade.php": "sha256:ff22975a8a6bf62630a538374cef2df3a592261556aad0134e0cda9ffd35c0c4",
+                "signature-pad.js": "sha256:d3af05c0c79a9757b04419fdbd0ff5ef004f4d62bf43922f96aad391c21b2123"
+            },
+            "manifest": {
+                "name": "signature-pad",
+                "title": "Signature Pad",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "button",
+                    "field",
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "slider": {
+            "version": "1.0.0",
+            "integrity": "sha256:85fcc865cdea9df7fc6175b4a0ebaf8380cbc1b7b7cca8762a2e0b23dcd41cdd",
+            "files": {
+                "Slider.php": "sha256:a19614c25d4034946e4b10cae7db5951eb039a5c37b293a2632d31cc64c5b881",
+                "component.json": "sha256:c727ca5510e03fac09ae18e25e440eaf577ab700b51033243b57f8b3c2a04f97",
+                "slider.blade.php": "sha256:68a5b8920e286b96813a1cc7e03db233be7cc0ec2fc538798d87553f466d95f1",
+                "slider.js": "sha256:5df9fd5c823c6439afc27a3d55fabd5989739b80fc153a133172e8cbc71c2284"
+            },
+            "manifest": {
+                "name": "slider",
+                "title": "Slider",
+                "version": "1.0.0",
+                "category": "Forms",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "sonner": {
+            "version": "1.0.0",
+            "integrity": "sha256:0c4f08c61f96e24fde78d9a6740065f06a1c1ff8f18c5b69fa9f01d6d85fbb39",
+            "files": {
+                "Sonner.php": "sha256:8db7db660fe1391c76b81d8640aad2860a2e89cfd351d37948a798dff6adb9ee",
+                "Toaster.php": "sha256:c01a950a982fa13cbe479133db933aa178d273e2cbe69f4fc1f4413a34a3c739",
+                "component.json": "sha256:a2711a232b8697cc03abc367c19afb6e3e4c782a49d27b19302a1a47362557b0",
+                "sonner.blade.php": "sha256:1a8bec55c7701fd24443919726cd6d69b540b1ffe65168d8e3c4ff6fc189925c",
+                "sonner.js": "sha256:fd00eb57816d41a65412604d4be56dff912ff5a6dd72ec509107507de03d9804"
+            },
+            "manifest": {
+                "name": "sonner",
+                "title": "Sonner",
+                "version": "1.0.0",
+                "category": "Feedback",
+                "dependencies": [
+                    "icon",
+                    "spinner"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "stats-counter": {
+            "version": "1.0.0",
+            "integrity": "sha256:7e34079687778315371472ee7e89b95f561b9e9b3eff9355dea74874773f750d",
+            "files": {
+                "StatsCounter.php": "sha256:05102b0b1c53274ed2278dec49d800f5bf23c4637fb4b859764300190593e870",
+                "component.json": "sha256:219bf4cc3bb7884418b812c78e1217251da1387edc7419dc3f612768f25ff5fc",
+                "stats-counter.blade.php": "sha256:0925a3aaa1a699607592d8a6660cac5bb12c12809b98f96b455e4b4520e744a8",
+                "stats-counter.js": "sha256:922106c83c6d763090a2a31c38d049e8d13c65ecaf6b425582b4779ff36b6490"
+            },
+            "manifest": {
+                "name": "stats-counter",
+                "title": "Stats Counter",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "switch": {
+            "version": "1.0.0",
+            "integrity": "sha256:cac14532c0774190c0ce4b9f7d970ed5f24a93b05c1cf37ec99e539a08dcb8db",
+            "files": {
+                "SwitchControl.php": "sha256:df56ccd48dc5bc4beb7e02354dc05c5b0ef45d8846f2fd95203a454eddcf1cef",
+                "component.json": "sha256:ad490b2bf701ced4c86990f9f82e55cf33aed966f1ca88599ae10ac2d77381c9",
+                "switch.blade.php": "sha256:e4ecbf88dd1d10efe25525d36c7e29cbd60d46519182251ebeddc40d7578b6e3",
+                "switch.js": "sha256:358532dc685f2b107106beec068ea69c2bd88184378507d2d5f331da19b2dc9c"
+            },
+            "manifest": {
+                "name": "switch",
+                "title": "Switch",
+                "version": "1.0.0",
+                "category": "Forms",
+                "dependencies": [],
+                "optional": [],
+                "aliases": {
+                    "switch": "SwitchControl"
+                }
+            }
+        },
+        "table": {
+            "version": "1.0.0",
+            "integrity": "sha256:94e4b7242a5088caeae2ae8cd26186f5099a2e1e10452d9760170eee2aea13a8",
+            "files": {
+                "Table.php": "sha256:f6b01666e60fc0f09adbd95ab6d290e6607e0e81a4a5ae7dc6f84c9139fefafa",
+                "TableBody.php": "sha256:a0caec78095601ce0fa2ceebd75bcd785a8f27a3b340220dded2bbf19b84a1ef",
+                "TableCaption.php": "sha256:1ff0470b7478c8cff386f9c22f9efe2bb306488cf2950adf904403e64ed4ee38",
+                "TableCell.php": "sha256:2fd224152a3c169e79d43b5e2c5fbc1d2a626776f9335589ada9cd5bcef9600b",
+                "TableFooter.php": "sha256:bb71050ff23cae4b91587a282ea632606333669fd360e2cdad3579eaae72c5fe",
+                "TableHead.php": "sha256:507e03cb58ac1eb16a036e1ce52040486abfa1f431be5be9c85b955bfb4ba60a",
+                "TableHeader.php": "sha256:6251a58a440851b8733b5b531ba46ef5ac8b267070b87e932d86fabc92821eb9",
+                "TableRow.php": "sha256:a22d4de0b57c95dcf000eed163ef1b95e69490e88017ef056d1d4160ef54e999",
+                "component.json": "sha256:e3321a5ee955cb49b365b9fbdcab0f67a2b76a96a928934edd0dc239d6e4d58c",
+                "table-body.blade.php": "sha256:2ba2d784925cc8c4070ee8435423045bc7e462bac510af45b81194141aa38ab9",
+                "table-caption.blade.php": "sha256:0567cc56c49bab2c52258175644347dee2a78c887f3a2dc47e4ab95197ddd1d2",
+                "table-cell.blade.php": "sha256:632aca93993bf03573e2aa91e9170623d9b7cb5494f86e1491dc4bebefd63e42",
+                "table-footer.blade.php": "sha256:d09bdbb5da987fd0092adc1f566cb8c06495da52ac8e8d370f28853ae862db33",
+                "table-head.blade.php": "sha256:9f6e0450cfeb72e69ae13a4855ccbd54b546b62bc240681dea674bf78313c4c3",
+                "table-header.blade.php": "sha256:e53fbd387c71e878504acca61643aec92940393dc79cf90cf2dad1ed47a8b725",
+                "table-row.blade.php": "sha256:ee1f00cacc32efe5fcf8993a5eb1a5003c700137a019572742138819331e7b8d",
+                "table.blade.php": "sha256:c7340d032168f9a1e76c7607cf5ca6476344a373cce58e29b52542894a69fe8c"
+            },
+            "manifest": {
+                "name": "table",
+                "title": "Table",
+                "version": "1.0.0",
+                "category": "Data Display",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "tabs": {
+            "version": "1.0.0",
+            "integrity": "sha256:dd42495b651f6bdad8e8a830054d126f8d404435fdb1f20628e75aa0dbf92a6a",
+            "files": {
+                "Tabs.php": "sha256:43ad84accb18f5fb20bb6f2da7ab475f0b8fd557ec3cc1e1f459b614ec7a4730",
+                "TabsContent.php": "sha256:30efb9765aaeeaeb7449e04e82e394d07f599d8d5dff8124d2aaddb9a67694ae",
+                "TabsList.php": "sha256:6d597e9a847a6425b07ecf20819295d83d68ce0b3567302af4afbc033db7dc90",
+                "TabsTrigger.php": "sha256:85157d7b297ca1fd6cedefe96707f402d5435b85bd1b5ccef44bd76be5bbaea0",
+                "component.json": "sha256:2253a62c47280d3b8b7262a9f1b8f6d4e167f3e62eed7556bbf9c4e5d92b4b96",
+                "tabs-content.blade.php": "sha256:97b2a0b4488694d7ae63418e68c15432f1f7e93f807f345c50aa93337e296975",
+                "tabs-list.blade.php": "sha256:a2ab057df210a0916108cd259f70e0f3b1fdf3900138fd398e33c0bba0323474",
+                "tabs-trigger.blade.php": "sha256:d0fadbf38f280766eea065d9e661f29a429fe4ff791fcb3684d422d753d0c6a4",
+                "tabs.blade.php": "sha256:397ef0f701b3c2b4357f8b87994cea999e4425b6763fbf5793d32b33280eed42",
+                "tabs.css": "sha256:d886949a061c91f22f4a5fa3d81e32f64d9713b692558191df0fc86ea2ec2a9a",
+                "tabs.js": "sha256:4d5ef12b4aa262d35a89a71dc79abd2e5aa001b3d73e1c4f057ad3c3352f9345"
+            },
+            "manifest": {
+                "name": "tabs",
+                "title": "Tabs",
+                "version": "1.0.0",
+                "category": "Navigation",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "time-picker": {
+            "version": "1.0.0",
+            "integrity": "sha256:32ce0bb09df53d6e06fbb25c0ebbeb0c5adb430f82d3455c97de2636cca982da",
+            "files": {
+                "TimePicker.php": "sha256:f6198343d9ab6d62fbfd008e47b09a63a05ced67595e55aa4bcd71e658685480",
+                "component.json": "sha256:a0cf3edfc463905ec40407bd733464e83ee92570966cf8ed6ad2b2270f7ae6b3",
+                "time-picker.blade.php": "sha256:23ce60d7c31b0fa692199d48928edc4fc1ffea35b1a8fed2dc6653f63e4c39b6",
+                "time-picker.css": "sha256:fc735d5321c30dc0c8ddb3cb9c6cbeff7881cda23e813f884edae48c29c61d98",
+                "time-picker.js": "sha256:34fc992ed0da51e9f3a7d6696518c1979ffbbbb781db9543310261c91011dce5"
+            },
+            "manifest": {
+                "name": "time-picker",
+                "title": "Time Picker",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "button",
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "timeline": {
+            "version": "1.0.0",
+            "integrity": "sha256:cd413eec6d2e5cbbfe0a9ca171037b7393d63e04b09b65957e9537c6f9fa4d64",
+            "files": {
+                "Timeline.php": "sha256:dad40579a2f8ef7cde72151fea30a0fa69621c3615d6ed1e878a50d0af8092c2",
+                "component.json": "sha256:65d282213511229abd2d586ce2d67a7b773787fed3585ede8a5938295ab31433",
+                "timeline.blade.php": "sha256:69c08da955e0ff1e9543468162f5d11e5b04fd1aa5b9456a6b76776d87caab18"
+            },
+            "manifest": {
+                "name": "timeline",
+                "title": "Timeline",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "toggle": {
+            "version": "1.0.0",
+            "integrity": "sha256:1981cb0417930b36b8094fcc5adf6b36df70f3a7326b92ce1d27e2e3d275366d",
+            "files": {
+                "Toggle.php": "sha256:06cbc2a645bfa139fa2df644051166d1beeefbf314b2fe4508c110f9b7fbaddc",
+                "component.json": "sha256:6c47e29d4d197a85d7306fccc9707a437977d5d9b98400cbfe4523dbbf5a0581",
+                "toggle.blade.php": "sha256:7d0d794942a28398bc1d048f7abc4900d5c2f16da029a9b58b7a2e376d724e0e",
+                "toggle.js": "sha256:ee8535a302ea14810f9a7be8d1b86765db5f8689b0d384aefa2bb60f23e2c59f"
+            },
+            "manifest": {
+                "name": "toggle",
+                "title": "Toggle",
+                "version": "1.0.0",
+                "category": "Actions",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "toggle-group": {
+            "version": "1.0.0",
+            "integrity": "sha256:d6b26c17d323abf8c89c8e231322712c74ee6b73fcb62748e1085ac319c1e061",
+            "files": {
+                "ToggleGroup.php": "sha256:c9dec235f2e7ae4d7941fd8db9b238e1fa9e4f3d6a3b91efa07220d142500d59",
+                "ToggleGroupItem.php": "sha256:006e21fdf932a7c9062ea7c0b9d88089587623cd4bde06a8c8422f5fe11f223e",
+                "component.json": "sha256:76a3995afbc51499c12ec7b8b57160689768e0d5803f682219da71a6cc5e6c7f",
+                "toggle-group-item.blade.php": "sha256:6978c9c1f1bc617d649233c76fc28ccb7b7a6032db6451b3bc8608ffe023f5e5",
+                "toggle-group.blade.php": "sha256:4d948f0c0457e9aa6f01c92ca35e1ece798d9b5c0cab8f2422ac9738413026ca",
+                "toggle-group.js": "sha256:08ebdaf9b9de6a03693f0e81f5d10fe1b18c847d38293d71229b9dabd33eeac7"
+            },
+            "manifest": {
+                "name": "toggle-group",
+                "title": "Toggle Group",
+                "version": "1.0.0",
+                "category": "Actions",
+                "dependencies": [
+                    "toggle"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "tooltip": {
+            "version": "1.0.0",
+            "integrity": "sha256:90fd3d663cb41296be394bb9d6cfb56870bb8be3d9c70fd003dd3a6ff1448be2",
+            "files": {
+                "Tooltip.php": "sha256:1b14e829d9e9a066e4aa0e70575e4cc65d1c5a0e823560264ae12347c43c5187",
+                "TooltipContent.php": "sha256:fdd86e433881ea7c031002532d522becc36dcf228a892851843ec6c9f2c0504f",
+                "TooltipTrigger.php": "sha256:6eb64b39471774fed55c6fb9f1eb7230072462a5b6a646adc159f44a386ec958",
+                "component.json": "sha256:68a757ae5e823a0d6809113057ba90668203d1b82634276d3961f764bfa9c09b",
+                "tooltip-content.blade.php": "sha256:196c4747d3b66f683d6ebfa16761ee5b31afd74273abf92ad87f9fa436994871",
+                "tooltip-trigger.blade.php": "sha256:8d1c06736c974fad0dcf2f83bb0650400a13e9c679a6932a7dd0ac013e0ed6d7",
+                "tooltip.blade.php": "sha256:a323c7243715f9093d1b8bf1e2545a613a1c88ea972f812fabb99c3e4dd03c82",
+                "tooltip.css": "sha256:914c490a5a8fa813eb6eaa487b53da9b5e322782af79d15cc93b7003d51d7e92",
+                "tooltip.js": "sha256:bc78dd8779b098ea4608ac8438b1cd97b8d5bf5777ff1243828ecb4661d4e46d"
+            },
+            "manifest": {
+                "name": "tooltip",
+                "title": "Tooltip",
+                "version": "1.0.0",
+                "category": "Overlays",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "trace": {
+            "version": "1.0.0",
+            "integrity": "sha256:1a98d39c7f95fd6fb9567ae8d5814007bbcf8055ae27c0590c81921b60e6926e",
+            "files": {
+                "Trace.php": "sha256:446f735ba4ff0c93f6c1ddd56dba86e392a7baf00b65d4f0d3c929c421f8fe96",
+                "TraceCollapsible.php": "sha256:e14f7a7aefa0bbf9b411ffc51ec959def15a2cdc041b7938efc7bb80f24ae136",
+                "TraceCollapsibleContent.php": "sha256:bb9c18456a771eaa5d3263f0a7f4959b52dacd30053b2d177bb9eaae24ab440a",
+                "TraceCollapsibleTrigger.php": "sha256:d703f1d879ecaf7b5f16a698ea007abdbffc8e8b2f551cda48aab351c0317fb7",
+                "TraceDescription.php": "sha256:e4acdf8bd349387055aae5a594f60457c4dca7939301d02050be77167681f80e",
+                "TraceIcon.php": "sha256:c7b59dd3447ea1c634d5fb89fed711f979e1b3145ff14e56d39e4c63da68ee58",
+                "TraceLine.php": "sha256:e38a3ebb299a55045d63d3ac59c7f0396a82b89b3159a58a08874fb1be874286",
+                "TraceTitle.php": "sha256:b086bfa2074391e4b4e5b5d754c91974f6bd6f1b4b0f2fe7c39b941599f3cec0",
+                "component.json": "sha256:c0e2d7ff38412b58da87cef28828caa8a5369b1fa2da2ece246bc2dc1f88da6d",
+                "trace-collapsible-content.blade.php": "sha256:b83b5a657e596c9550dbe60e4b3139f292eb857ec8c53699a81ad67f716daaa7",
+                "trace-collapsible-trigger.blade.php": "sha256:c30f911b0e624580d87a9c65c2eed2961033034511127a2118ac62f77432e0b1",
+                "trace-collapsible.blade.php": "sha256:4a9a435d5acd709e49a4c1a4bcc6b8a6b54fd88c842eca12937c791f3ce57731",
+                "trace-description.blade.php": "sha256:ffc67724d9a9815768995342b2b5d4b12a71a5302ed648f5895ca32188ccbcb0",
+                "trace-icon.blade.php": "sha256:74481832a4fbf415a1728a49a21e1407834859b70d2adc5e3ac962f460e4ebe9",
+                "trace-line.blade.php": "sha256:677b2300ad21ff7977373a8d581a8a57ae81cbf539fe09ec405f0bd3e38fa292",
+                "trace-title.blade.php": "sha256:5d40d3b44a3bcb5ea3109584c16a8ec70b001e4172d76d9d192cd53730f819e2",
+                "trace.blade.php": "sha256:f2699731da16c22b7701381b7681dbec458376b8abc2448294ee1aae186318a0"
+            },
+            "manifest": {
+                "name": "trace",
+                "title": "Trace",
+                "version": "1.0.0",
+                "category": "Chat",
+                "dependencies": [
+                    "collapsible",
+                    "icon"
+                ],
+                "optional": [],
+                "aliases": []
+            }
+        },
+        "video-player": {
+            "version": "1.0.0",
+            "integrity": "sha256:1b6dd733012f95f69f770bab723469cbb509da6d1daec5461cb6d7460818cefc",
+            "files": {
+                "VideoPlayer.php": "sha256:b6c4750188030d2f5069b5d78960943bb9c1094859a7080509809ab3b5e31141",
+                "component.json": "sha256:2ffb834f08559039355af81ac5c6f172a0b234a6bc99def89d0746b57be844d6",
+                "video-player.blade.php": "sha256:62d7d7ff033bb09757b4c0466b934aef267cd0c9d9995931548b577f614642bd",
+                "video-player.js": "sha256:813dc0558f4d75f7615523ff903469f548e9814b63771ef8e1f4b5d4c3aae412"
+            },
+            "manifest": {
+                "name": "video-player",
+                "title": "Video Player",
+                "version": "1.0.0",
+                "category": "Weblegko Addons",
+                "dependencies": [],
+                "optional": [],
+                "aliases": []
+            }
+        }
+    }
+}

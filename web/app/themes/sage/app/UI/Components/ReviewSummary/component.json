@@ -1,0 +1,11 @@
+{
+    "name": "review-summary",
+    "title": "Review Summary",
+    "version": "1.0.0",
+    "category": "Weblegko Addons",
+    "dependencies": [
+        "star-rating"
+    ],
+    "optional": [],
+    "aliases": []
+}

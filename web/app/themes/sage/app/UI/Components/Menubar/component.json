@@ -1,0 +1,11 @@
+{
+    "name": "menubar",
+    "title": "Menubar",
+    "version": "1.0.0",
+    "category": "Menus",
+    "dependencies": [
+        "icon"
+    ],
+    "optional": [],
+    "aliases": []
+}

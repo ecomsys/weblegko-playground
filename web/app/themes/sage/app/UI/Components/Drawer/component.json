@@ -1,0 +1,11 @@
+{
+    "name": "drawer",
+    "title": "Drawer",
+    "version": "1.0.0",
+    "category": "Overlays",
+    "dependencies": [
+        "dialog"
+    ],
+    "optional": [],
+    "aliases": []
+}

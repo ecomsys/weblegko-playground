@@ -1,0 +1,12 @@
+{
+    "name": "trace",
+    "title": "Trace",
+    "version": "1.0.0",
+    "category": "Chat",
+    "dependencies": [
+        "collapsible",
+        "icon"
+    ],
+    "optional": [],
+    "aliases": []
+}

@@ -76,11 +76,11 @@ return [
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
       В проекте уже должна быть рабочая тема WordPress + Roots Sage 11 с Acorn 6. В composer.json темы
       должен требоваться <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">roots/acorn</code>,
-      а в теме должны быть настроены Tailwind CSS 4, Alpine.js и Vite. Weblegko UI не устанавливает эти
-      зависимости темы.
+      а в теме должны быть настроены Tailwind CSS 4, Alpine.js и Vite. Weblegko UI Core не устанавливает эти
+      зависимости темы. Сами компоненты устанавливаются отдельно из Registry в <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/</code>.
     </p>
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Пакет требует следующие Composer-библиотеки, и Composer устанавливает их автоматически:
+      Core требует следующие Composer-библиотеки, и Composer устанавливает их автоматически:
     </p>
     <ul class="max-w-3xl list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
       <li><code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">illuminate/support ^12.0 || ^13.0</code> и <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">illuminate/view ^12.0 || ^13.0</code> — базовые классы, Blade-компоненты и представления.</li>
@@ -93,19 +93,28 @@ return [
   <section class="space-y-3">
     <h2 class="text-base font-semibold tracking-tight text-foreground">Установка пакета</h2>
     <x-playground.note title="Текущий способ установки">
-      Weblegko UI пока не опубликован в Packagist. Единственный рабочий источник Composer сегодня — локальный
-      path-репозиторий. Опубликованной версии и тега VCS-репозитория ещё нет, поэтому обычный
+      Weblegko UI пока не опубликован в Packagist. Composer-пакет <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">weblegko/ui</code>
+      содержит только Core: провайдер, runtime, CSS-токены, CLI и загрузчик Registry. Исходники компонентов
+      поставляются отдельным GitHub Registry. Registry компонентов опубликован и по умолчанию Core использует
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">github:ecomsys/weblegko-registry@main</code>;
+      локальный путь задаётся через
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">WEBLEGKO_UI_REGISTRY_URL</code>
+      только для разработки и проверок.
+      Опубликованной версии и тега VCS-репозитория Core ещё нет, поэтому обычный
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">composer require weblegko/ui</code>
       из Packagist не работает.
     </x-playground.note>
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Добавьте расположение пакета в раздел repositories composer.json темы. Используйте абсолютный путь
-      к папке, содержащей composer.json пакета (каталог <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">weblegko-ui</code>).
-      Опция symlink сохраняет связь пакета с исходным каталогом во время разработки.
+      Добавьте расположение Core в раздел repositories composer.json темы и classmap для локальных
+      компонентов <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/</code>.
+      Используйте абсолютный путь к папке, содержащей composer.json пакета (каталог
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">weblegko-ui</code>).
+      Опция symlink сохраняет связь Core с исходным каталогом во время разработки. Исходники компонентов
+      в Composer-пакет не входят: их устанавливает CLI из Registry.
     </p>
     <x-playground.doc-code :title="$codeTitles[\'installation.1\']" :code="$snippets[\'installation.1\']" />
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Запустите команду Composer внутри каталога темы Sage:
+      Запустите Composer внутри каталога темы Sage, затем установите нужные компоненты из Registry:
     </p>
     <x-playground.doc-code :title="$codeTitles[\'installation.2\']" :code="$snippets[\'installation.2\']" />
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
@@ -113,22 +122,30 @@ return [
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">"minimum-stability": "dev"</code>
       и <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">"prefer-stable": true</code>.
       Явное ограничение <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">&#64;dev</code>
-      позволяет dev-версию этого пакета. Если позже вы установите пакет из VCS-репозитория с тегом версии,
-      замените path-репозиторий и используйте ограничение выпущенной версии.
+      позволяет dev-версию этого пакета. Если позже вы установите Core из VCS-репозитория с тегом версии,
+      замените path-репозиторий и используйте ограничение выпущенной версии. Команда
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">weblegko:add dialog</code>
+      сама установит зависимости (<code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">button</code>,
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">icon</code>) в
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/</code>,
+      запишет lock и пересоберёт generated-файлы. Локальные файлы компонентов можно править; обновление Core
+      через Composer их не перезаписывает.
     </p>
     <x-playground.note title="DDEV и symlink">
       Если проект работает в DDEV и тема использует symlinked path-репозиторий, смонтируйте каталог пакета
       в web-контейнер по тому же абсолютному пути. Иначе symlink внутри контейнера указывает на путь,
-      которого не существует. Playground использует
-      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">.ddev/docker-compose.weblegko-ui.yaml</code>
-      для этого.
+      которого не существует. Если используется локальный Registry, смонтируйте и его каталог.
+      Playground использует для этого
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">.ddev/docker-compose.weblegko-ui.yaml</code>.
     </x-playground.note>
   </section>
 
   <section class="space-y-3">
     <h2 class="text-base font-semibold tracking-tight text-foreground">Проверка установки</h2>
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Проверьте, что Composer установил пакет и что Acorn видит приложение. Используйте
+      Проверьте, что Composer установил Core, локальные компоненты лежат в
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/</code>,
+      а generated-файлы соответствуют lock-файлу. Используйте
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">wp acorn</code> через WP-CLI;
       в DDEV добавьте префикс <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">ddev</code>.
     </p>
@@ -139,8 +156,9 @@ return [
     </p>
     <x-playground.doc-code :title="$codeTitles[\'installation.4\']" :code="$snippets[\'installation.4\']" />
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Затем подключите CSS и JavaScript в сборку Vite вашей темы. Руководство Setup показывает точные
-      импорты и поведение service provider.
+      Затем подключите CSS Core, generated CSS и JavaScript в сборку Vite вашей темы. Руководство Setup
+      показывает точные импорты, alias <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">@weblegko-ui</code>
+      и поведение service provider.
     </p>
     <div class="flex flex-wrap gap-2">
       <x-ui::button as="a" href="{{ \\App\\Support\\PlaygroundUrls::docs(\'setup\') }}" variant="outline">

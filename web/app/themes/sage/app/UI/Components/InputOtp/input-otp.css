@@ -1,0 +1,9 @@
+/* Input OTP caret blink. */
+.ui-caret > span {
+    animation: ui-caret-blink 1s steps(1) infinite;
+}
+
+@keyframes ui-caret-blink {
+    0%, 50% { opacity: 1; }
+    50.01%, 100% { opacity: 0; }
+}
