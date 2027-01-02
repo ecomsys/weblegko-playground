@@ -1,0 +1,22 @@
+name: Update Known Hosts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  secrets: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scan and update BEGET_SSH_KNOWN_HOSTS
+        env:
+          SSH_HOST: ${{ secrets.BEGET_SSH_HOST }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          SCAN="$(ssh-keyscan -H "$SSH_HOST")"
+          printf '%s\n' "$SCAN"
+          printf '%s\n' "$SCAN" | gh secret set BEGET_SSH_KNOWN_HOSTS --repo ecomsys/weblegko-playground
+          echo "Secret updated."
