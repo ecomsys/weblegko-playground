@@ -88,6 +88,18 @@ jobs:
           COMPOSER_MIRROR_PATH_REPOS: '1'
         run: composer install --no-dev --prefer-dist --no-interaction --no-progress
 
+      - name: Materialize Weblegko UI package
+        working-directory: weblegko-playground
+        run: |
+          set -euo pipefail
+
+          rm -rf web/app/themes/sage/vendor/weblegko/ui
+          cp -a ../weblegko-ui web/app/themes/sage/vendor/weblegko/ui
+
+          test -d web/app/themes/sage/vendor/weblegko/ui
+          test ! -L web/app/themes/sage/vendor/weblegko/ui
+          echo "Weblegko UI package materialized as a real directory."
+
       - name: Verify production package
         working-directory: weblegko-playground
         run: |
