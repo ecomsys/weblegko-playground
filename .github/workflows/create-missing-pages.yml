@@ -37,8 +37,9 @@ jobs:
             echo "DB backup: $HOME/backups/weblegko-playground-$STAMP.sql"
             PID="$("$PHP_BIN" "$WP_PHAR" post list --post_type=page --name=components --field=ID)"
             echo "Components parent ID: $PID"
+            printf "%s" "YWNjb3JkaW9uCUFjY29yZGlvbgphbGVydAlBbGVydAphbGVydC1kaWFsb2cJQWxlcnQgRGlhbG9nCmFzcGVjdC1yYXRpbwlBc3BlY3QgUmF0aW8KYXR0YWNobWVudAlBdHRhY2htZW50CmF2YXRhcglBdmF0YXIKYmFkZ2UJQmFkZ2UKYmVmb3JlLWFmdGVyLXNsaWRlcglCZWZvcmUgLyBBZnRlciBTbGlkZXIKYnJlYWRjcnVtYglCcmVhZGNydW1iCmJ1YmJsZQlCdWJibGUKYnV0dG9uCUJ1dHRvbgpidXR0b24tZ3JvdXAJQnV0dG9uIEdyb3VwCmNhbGVuZGFyCUNhbGVuZGFyCmNhcmQJQ2FyZApjYXJvdXNlbAlDYXJvdXNlbApjaGFydAlDaGFydApjaGVja2JveAlDaGVja2JveApjb2RlLWJsb2NrCUNvZGUgQmxvY2sKY29sbGFwc2libGUJQ29sbGFwc2libGUKY29sb3Itc3dhdGNoZXMJQ29sb3IgU3dhdGNoZXMKY29tYm9ib3gJQ29tYm9ib3gKY29tbWFuZAlDb21tYW5kCmNvbnRleHQtbWVudQlDb250ZXh0IE1lbnUKY29va2llLWNvbnNlbnQJQ29va2llIENvbnNlbnQKY29weS10by1jbGlwYm9hcmQJQ29weSB0byBDbGlwYm9hcmQKY291bnRkb3duCUNvdW50ZG93bgpkYXRlLXBpY2tlcglEYXRlIFBpY2tlcgpkYXRlLXRpbWUtcGlja2VyCURhdGUgVGltZSBQaWNrZXIKZGlhbG9nCURpYWxvZwpkaXJlY3Rpb24JRGlyZWN0aW9uCmRyYXdlcglEcmF3ZXIKZHJvcGRvd24tbWVudQlEcm9wZG93biBNZW51CmRyb3B6b25lCURyb3B6b25lCmVtcHR5CUVtcHR5CmZpZWxkCUZpZWxkCmZpbGUtcHJldmlldwlGaWxlIFByZXZpZXcKZmlsZS11cGxvYWQJRmlsZSBVcGxvYWQKZm9ybS13aXphcmQJRm9ybSBXaXphcmQKZ2FsbGVyeQlHYWxsZXJ5CmhvdmVyLWNhcmQJSG92ZXIgQ2FyZAppY29uCUljb24KaW1hZ2UtY3JvcHBlcglJbWFnZSBDcm9wcGVyCmlucHV0CUlucHV0CmlucHV0LWdyb3VwCUlucHV0IEdyb3VwCmlucHV0LW90cAlJbnB1dCBPVFAKaXRlbQlJdGVtCmtiZAlLYmQKbGFiZWwJTGFiZWwKbGlnaHRib3gJTGlnaHRib3gKbWFya2VyCU1hcmtlcgptZW51YmFyCU1lbnViYXIKbWVzc2FnZQlNZXNzYWdlCm1lc3NhZ2Utc2Nyb2xsZXIJTWVzc2FnZSBTY3JvbGxlcgpuYXRpdmUtc2VsZWN0CU5hdGl2ZSBTZWxlY3QKbmF2aWdhdGlvbi1tZW51CU5hdmlnYXRpb24gTWVudQpwYWdpbmF0aW9uCVBhZ2luYXRpb24KcGFzc3dvcmQtc3RyZW5ndGgJUGFzc3dvcmQgU3RyZW5ndGgKcGhvbmUtaW5wdXQJUGhvbmUgSW5wdXQKcG9wb3ZlcglQb3BvdmVyCnByaWNlLWRpc3BsYXkJUHJpY2UgRGlzcGxheQpwcm9kdWN0LWJhZGdlCVByb2R1Y3QgQmFkZ2UKcHJvZHVjdC1jYXJkCVByb2R1Y3QgQ2FyZApwcm9kdWN0LWNvbXBhcmlzb24JUHJvZHVjdCBDb21wYXJpc29uCnByb2R1Y3QtdmFyaWFudHMJUHJvZHVjdCBWYXJpYW50cwpwcm9ncmVzcwlQcm9ncmVzcwpxdWFudGl0eS1zZWxlY3RvcglRdWFudGl0eSBTZWxlY3RvcgpxdWVzdGlvbm5haXJlCVF1ZXN0aW9ubmFpcmUKcmFkaW8tZ3JvdXAJUmFkaW8gR3JvdXAKcmF0aW5nLWlucHV0CVJhdGluZyBJbnB1dApyZXNpemFibGUJUmVzaXphYmxlCnJldmlldy1jYXJkCVJldmlldyBDYXJkCnJldmlldy1zdW1tYXJ5CVJldmlldyBTdW1tYXJ5CnNjcm9sbC1hcmVhCVNjcm9sbCBBcmVhCnNlbGVjdAlTZWxlY3QKc2VwYXJhdG9yCVNlcGFyYXRvcgpzaGVldAlTaGVldApzaWRlYmFyCVNpZGViYXIKc2lnbmF0dXJlLXBhZAlTaWduYXR1cmUgUGFkCnNrZWxldG9uCVNrZWxldG9uCnNsaWRlcglTbGlkZXIKc29ubmVyCVNvbm5lcgpzcGlubmVyCVNwaW5uZXIKc3Rhci1yYXRpbmcJU3RhciBSYXRpbmcKc3RhdHMtY291bnRlcglTdGF0cyBDb3VudGVyCnN0b2NrLWluZGljYXRvcglTdG9jayBJbmRpY2F0b3IKc3dpdGNoCVN3aXRjaAp0YWJsZQlUYWJsZQp0YWJzCVRhYnMKdGV4dGFyZWEJVGV4dGFyZWEKdGltZS1waWNrZXIJVGltZSBQaWNrZXIKdGltZWxpbmUJVGltZWxpbmUKdG9nZ2xlCVRvZ2dsZQp0b2dnbGUtZ3JvdXAJVG9nZ2xlIEdyb3VwCnRvb2x0aXAJVG9vbHRpcAp0cmFjZQlUcmFjZQp2aWRlby1wbGF5ZXIJVmlkZW8gUGxheWVy" | base64 -d > /tmp/pages.tsv
             created=0
-            while IFS=$'"'"'\t'"'"' read -r slug title; do
+            while IFS="$(printf "\t")" read -r slug title; do
               [ -z "$slug" ] && continue
               existing="$("$PHP_BIN" "$WP_PHAR" post list --post_type=page --post_parent="$PID" --name="$slug" --field=ID)"
               if [ -z "$existing" ]; then
@@ -46,104 +47,7 @@ jobs:
                 echo "Created: $slug ($title)"
                 created=$((created+1))
               fi
-            done <<'"'"'PAGES'"'"'
-accordion	Accordion
-alert	Alert
-alert-dialog	Alert Dialog
-aspect-ratio	Aspect Ratio
-attachment	Attachment
-avatar	Avatar
-badge	Badge
-before-after-slider	Before / After Slider
-breadcrumb	Breadcrumb
-bubble	Bubble
-button	Button
-button-group	Button Group
-calendar	Calendar
-card	Card
-carousel	Carousel
-chart	Chart
-checkbox	Checkbox
-code-block	Code Block
-collapsible	Collapsible
-color-swatches	Color Swatches
-combobox	Combobox
-command	Command
-context-menu	Context Menu
-cookie-consent	Cookie Consent
-copy-to-clipboard	Copy to Clipboard
-countdown	Countdown
-date-picker	Date Picker
-date-time-picker	Date Time Picker
-dialog	Dialog
-direction	Direction
-drawer	Drawer
-dropdown-menu	Dropdown Menu
-dropzone	Dropzone
-empty	Empty
-field	Field
-file-preview	File Preview
-file-upload	File Upload
-form-wizard	Form Wizard
-gallery	Gallery
-hover-card	Hover Card
-icon	Icon
-image-cropper	Image Cropper
-input	Input
-input-group	Input Group
-input-otp	Input OTP
-item	Item
-kbd	Kbd
-label	Label
-lightbox	Lightbox
-marker	Marker
-menubar	Menubar
-message	Message
-message-scroller	Message Scroller
-native-select	Native Select
-navigation-menu	Navigation Menu
-pagination	Pagination
-password-strength	Password Strength
-phone-input	Phone Input
-popover	Popover
-price-display	Price Display
-product-badge	Product Badge
-product-card	Product Card
-product-comparison	Product Comparison
-product-variants	Product Variants
-progress	Progress
-quantity-selector	Quantity Selector
-questionnaire	Questionnaire
-radio-group	Radio Group
-rating-input	Rating Input
-resizable	Resizable
-review-card	Review Card
-review-summary	Review Summary
-scroll-area	Scroll Area
-select	Select
-separator	Separator
-sheet	Sheet
-sidebar	Sidebar
-signature-pad	Signature Pad
-skeleton	Skeleton
-slider	Slider
-sonner	Sonner
-spinner	Spinner
-star-rating	Star Rating
-stats-counter	Stats Counter
-stock-indicator	Stock Indicator
-switch	Switch
-table	Table
-tabs	Tabs
-textarea	Textarea
-time-picker	Time Picker
-timeline	Timeline
-toggle	Toggle
-toggle-group	Toggle Group
-tooltip	Tooltip
-trace	Trace
-video-player	Video Player
-PAGES
+            done < /tmp/pages.tsv
             echo "Created $created missing component pages."
             echo "Total component pages: $("$PHP_BIN" "$WP_PHAR" post list --post_type=page --post_parent="$PID" --format=count)"
           '
