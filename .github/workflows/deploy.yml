@@ -24,6 +24,13 @@ jobs:
           ref: main
           path: weblegko-ui
 
+      - name: Checkout Weblegko UI Registry
+        uses: actions/checkout@v4
+        with:
+          repository: ecomsys/weblegko-registry
+          ref: main
+          path: weblegko-registry
+
       - name: Verify deployment branch
         run: |
           test "${GITHUB_REF}" = "refs/heads/main" || {
@@ -50,6 +57,8 @@ jobs:
 
       - name: Run PHP tests
         working-directory: weblegko-playground
+        env:
+          WEBLEGKO_UI_REGISTRY_URL: ${{ github.workspace }}/weblegko-registry
         run: |
           composer lint
           composer test
