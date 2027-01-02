@@ -1,0 +1,149 @@
+name: Create Missing Component Pages
+
+on:
+  workflow_dispatch:
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.BEGET_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.BEGET_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Backup DB and create missing pages
+        env:
+          SSH_HOST: ${{ secrets.BEGET_SSH_HOST }}
+          SSH_USER: ${{ secrets.BEGET_SSH_USER }}
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes "$SSH_USER@$SSH_HOST" '
+            set -euo pipefail
+            cd "$HOME/weblegko-playground"
+            PHP_BIN="/usr/local/bin/php8.4"
+            WP_PHAR="/usr/local/bin/wp-cli.phar"
+            STAMP="$(date +%Y%m%d-%H%M%S)"
+            mkdir -p "$HOME/backups"
+            "$PHP_BIN" "$WP_PHAR" db export "$HOME/backups/weblegko-playground-$STAMP.sql"
+            echo "DB backup: $HOME/backups/weblegko-playground-$STAMP.sql"
+            PID="$("$PHP_BIN" "$WP_PHAR" post list --post_type=page --name=components --field=ID)"
+            echo "Components parent ID: $PID"
+            created=0
+            while IFS=$'"'"'\t'"'"' read -r slug title; do
+              [ -z "$slug" ] && continue
+              existing="$("$PHP_BIN" "$WP_PHAR" post list --post_type=page --post_parent="$PID" --name="$slug" --field=ID)"
+              if [ -z "$existing" ]; then
+                "$PHP_BIN" "$WP_PHAR" post create --post_type=page --post_title="$title" --post_name="$slug" --post_parent="$PID" --post_status=publish >/dev/null
+                echo "Created: $slug ($title)"
+                created=$((created+1))
+              fi
+            done <<'"'"'PAGES'"'"'
+accordion	Accordion
+alert	Alert
+alert-dialog	Alert Dialog
+aspect-ratio	Aspect Ratio
+attachment	Attachment
+avatar	Avatar
+badge	Badge
+before-after-slider	Before / After Slider
+breadcrumb	Breadcrumb
+bubble	Bubble
+button	Button
+button-group	Button Group
+calendar	Calendar
+card	Card
+carousel	Carousel
+chart	Chart
+checkbox	Checkbox
+code-block	Code Block
+collapsible	Collapsible
+color-swatches	Color Swatches
+combobox	Combobox
+command	Command
+context-menu	Context Menu
+cookie-consent	Cookie Consent
+copy-to-clipboard	Copy to Clipboard
+countdown	Countdown
+date-picker	Date Picker
+date-time-picker	Date Time Picker
+dialog	Dialog
+direction	Direction
+drawer	Drawer
+dropdown-menu	Dropdown Menu
+dropzone	Dropzone
+empty	Empty
+field	Field
+file-preview	File Preview
+file-upload	File Upload
+form-wizard	Form Wizard
+gallery	Gallery
+hover-card	Hover Card
+icon	Icon
+image-cropper	Image Cropper
+input	Input
+input-group	Input Group
+input-otp	Input OTP
+item	Item
+kbd	Kbd
+label	Label
+lightbox	Lightbox
+marker	Marker
+menubar	Menubar
+message	Message
+message-scroller	Message Scroller
+native-select	Native Select
+navigation-menu	Navigation Menu
+pagination	Pagination
+password-strength	Password Strength
+phone-input	Phone Input
+popover	Popover
+price-display	Price Display
+product-badge	Product Badge
+product-card	Product Card
+product-comparison	Product Comparison
+product-variants	Product Variants
+progress	Progress
+quantity-selector	Quantity Selector
+questionnaire	Questionnaire
+radio-group	Radio Group
+rating-input	Rating Input
+resizable	Resizable
+review-card	Review Card
+review-summary	Review Summary
+scroll-area	Scroll Area
+select	Select
+separator	Separator
+sheet	Sheet
+sidebar	Sidebar
+signature-pad	Signature Pad
+skeleton	Skeleton
+slider	Slider
+sonner	Sonner
+spinner	Spinner
+star-rating	Star Rating
+stats-counter	Stats Counter
+stock-indicator	Stock Indicator
+switch	Switch
+table	Table
+tabs	Tabs
+textarea	Textarea
+time-picker	Time Picker
+timeline	Timeline
+toggle	Toggle
+toggle-group	Toggle Group
+tooltip	Tooltip
+trace	Trace
+video-player	Video Player
+PAGES
+            echo "Created $created missing component pages."
+            echo "Total component pages: $("$PHP_BIN" "$WP_PHAR" post list --post_type=page --post_parent="$PID" --format=count)"
+          '
