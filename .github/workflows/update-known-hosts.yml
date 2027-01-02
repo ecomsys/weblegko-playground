@@ -3,9 +3,6 @@ name: Update Known Hosts
 on:
   workflow_dispatch:
 
-permissions:
-  secrets: write
-
 jobs:
   update:
     runs-on: ubuntu-latest
