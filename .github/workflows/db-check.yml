@@ -29,6 +29,14 @@ jobs:
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes "$SSH_USER@$SSH_HOST" '
             set -euo pipefail
             cd "$HOME/weblegko-playground"
+            PHP_BIN="$(command -v php8.4 || command -v php8.3 || command -v php8.2 || true)"
+            if [ -z "$PHP_BIN" ]; then
+              for candidate in /opt/php/*/bin/php /usr/bin/php8.*; do
+                [ -x "$candidate" ] && PHP_BIN="$candidate" && break
+              done
+            fi
+            echo "PHP_BIN=$PHP_BIN"
+            export WP_CLI_PHP="$PHP_BIN"
             echo "Components parent:"
             wp post list --post_type=page --name=components --fields=ID,post_title,post_name
             PID="$(wp post list --post_type=page --name=components --field=ID)"
