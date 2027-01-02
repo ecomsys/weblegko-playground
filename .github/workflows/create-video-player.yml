@@ -1,0 +1,45 @@
+name: Create Video Player Page
+
+on:
+  workflow_dispatch:
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.BEGET_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.BEGET_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Create page
+        env:
+          SSH_HOST: ${{ secrets.BEGET_SSH_HOST }}
+          SSH_USER: ${{ secrets.BEGET_SSH_USER }}
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes "$SSH_USER@$SSH_HOST" '
+            set -euo pipefail
+            cd "$HOME/weblegko-playground"
+            PHP_BIN="/usr/local/bin/php8.4"
+            WP_PHAR="/usr/local/bin/wp-cli.phar"
+            STAMP="$(date +%Y%m%d-%H%M%S)"
+            mkdir -p "$HOME/backups"
+            "$PHP_BIN" "$WP_PHAR" db export "$HOME/backups/weblegko-playground-$STAMP.sql" >/dev/null
+            PID="$("$PHP_BIN" "$WP_PHAR" post list --post_type=page --name=components --field=ID)"
+            existing="$("$PHP_BIN" "$WP_PHAR" post list --post_type=page --post_parent="$PID" --name=video-player --field=ID)"
+            if [ -z "$existing" ]; then
+              "$PHP_BIN" "$WP_PHAR" post create --post_type=page --post_title="Video Player" --post_name=video-player --post_parent="$PID" --post_status=publish
+            else
+              echo "Already exists: $existing"
+            fi
+            echo "Total component pages: $("$PHP_BIN" "$WP_PHAR" post list --post_type=page --post_parent="$PID" --format=count)"
+          '
