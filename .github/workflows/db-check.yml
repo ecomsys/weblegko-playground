@@ -29,12 +29,10 @@ jobs:
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes "$SSH_USER@$SSH_HOST" '
             set -euo pipefail
             cd "$HOME/weblegko-playground"
-            PHP_BIN="$(command -v php8.4 || command -v php8.3 || command -v php8.2 || true)"
-            [ -z "$PHP_BIN" ] && PHP_BIN="/usr/local/bin/php8.4"
-            WP_BIN="$(command -v wp)"
-            echo "PHP_BIN=$PHP_BIN WP_BIN=$WP_BIN"
+            PHP_BIN="/usr/local/bin/php8.4"
+            WP_PHAR="/usr/local/bin/wp-cli.phar"
             echo "Components parent:"
-            "$PHP_BIN" "$WP_BIN" post list --post_type=page --name=components --fields=ID,post_title,post_name
-            PID="$("$PHP_BIN" "$WP_BIN" post list --post_type=page --name=components --field=ID)"
-            echo "Existing component pages: $("$PHP_BIN" "$WP_BIN" post list --post_type=page --post_parent="$PID" --format=count)"
+            "$PHP_BIN" "$WP_PHAR" post list --post_type=page --name=components --fields=ID,post_title,post_name
+            PID="$("$PHP_BIN" "$WP_PHAR" post list --post_type=page --name=components --field=ID)"
+            echo "Existing component pages: $("$PHP_BIN" "$WP_PHAR" post list --post_type=page --post_parent="$PID" --format=count)"
           '
