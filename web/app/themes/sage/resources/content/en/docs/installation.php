@@ -76,11 +76,12 @@ return [
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
       Your project must already have a working WordPress + Roots Sage 11 theme with Acorn 6. The theme
       composer.json must require <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">roots/acorn</code>,
-      and the theme must have Tailwind CSS 4, Alpine.js and Vite set up. Weblegko UI does not install these
-      theme dependencies.
+      and the theme must have Tailwind CSS 4, Alpine.js and Vite set up. Weblegko UI Core does not install these
+      theme dependencies. Components themselves are installed separately from the Registry into
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/</code>.
     </p>
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      The package requires the following Composer libraries, and Composer installs them automatically:
+      Core requires the following Composer libraries, and Composer installs them automatically:
     </p>
     <ul class="max-w-3xl list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
       <li><code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">illuminate/support ^12.0 || ^13.0</code> and <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">illuminate/view ^12.0 || ^13.0</code> — base classes, Blade components and views.</li>
@@ -93,19 +94,29 @@ return [
   <section class="space-y-3">
     <h2 class="text-base font-semibold tracking-tight text-foreground">Install the package</h2>
     <x-playground.note title="Current installation method">
-      Weblegko UI is not published on Packagist yet. The only working Composer source today is a local path
-      repository. There is no published version and no VCS repository tag yet, so a plain
+      Weblegko UI is not published on Packagist yet. The Composer package
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">weblegko/ui</code> contains only Core:
+      provider, runtime, CSS tokens, CLI and the Registry loader. Component sources are shipped by a separate
+      GitHub Registry. The Registry is published and Core uses
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">github:ecomsys/weblegko-registry@main</code>
+      by default; a local path is set with
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">WEBLEGKO_UI_REGISTRY_URL</code>
+      only for development and checks.
+      There is no published Core version or VCS tag yet, so a normal
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">composer require weblegko/ui</code>
-      does not work from Packagist.
+      from Packagist does not work.
     </x-playground.note>
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Add the package location to the repositories section of your theme composer.json. Use the absolute path
-      to the folder that contains the package composer.json (the <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">weblegko-ui</code> directory).
-      The symlink option keeps the package linked from its source directory during development.
+      Add the Core location to the repositories section of your theme composer.json and add a classmap for local
+      components at <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/</code>.
+      Use an absolute path to the folder that contains the package composer.json (the
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">weblegko-ui</code> directory).
+      The symlink option keeps Core linked from its source directory during development. Component sources are
+      not in the Composer package; the CLI installs them from the Registry.
     </p>
     <x-playground.doc-code :title="$codeTitles[\'installation.1\']" :code="$snippets[\'installation.1\']" />
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Run the Composer command inside the Sage theme directory:
+      Run Composer inside the Sage theme directory, then install the components you need from the Registry:
     </p>
     <x-playground.doc-code :title="$codeTitles[\'installation.2\']" :code="$snippets[\'installation.2\']" />
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
@@ -113,13 +124,19 @@ return [
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">"minimum-stability": "dev"</code>
       and <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">"prefer-stable": true</code>.
       The explicit <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">&#64;dev</code>
-      constraint allows the dev version of this package. If you later install the package from a VCS repository
-      with a version tag, replace the path repository and use the released version constraint.
+      constraint allows the dev version of Core. If you later install Core from a VCS repository with a version
+      tag, replace the path repository and use the released version constraint. The
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">weblegko:add dialog</code> command
+      installs its dependencies (<code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">button</code>,
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">icon</code>) into
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/</code>,
+      writes the lock and rebuilds generated files. Local component files can be edited; a Composer update of
+      Core does not overwrite them.
     </p>
     <x-playground.note title="DDEV and symlink">
       If the project runs in DDEV and the theme uses a symlinked path repository, mount the package folder into
       the web container at the same absolute path. Otherwise the symlink inside the container points to a path
-      that does not exist. The Playground uses
+      that does not exist. If you use a local Registry, mount that directory too. The Playground uses
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">.ddev/docker-compose.weblegko-ui.yaml</code>
       for this.
     </x-playground.note>
@@ -128,7 +145,9 @@ return [
   <section class="space-y-3">
     <h2 class="text-base font-semibold tracking-tight text-foreground">Verify the installation</h2>
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Check that Composer installed the package and that Acorn can see the application. Use
+      Check that Composer installed Core, local components are in
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/</code>,
+      and generated files match the lock file. Use
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">wp acorn</code> through WP-CLI;
       in DDEV prefix the command with <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">ddev</code>.
     </p>
@@ -139,8 +158,9 @@ return [
     </p>
     <x-playground.doc-code :title="$codeTitles[\'installation.4\']" :code="$snippets[\'installation.4\']" />
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Next, connect the CSS and JavaScript in your theme Vite build. The Setup guide shows the exact imports
-      and the service provider behavior.
+      Next, connect Core CSS, generated CSS and JavaScript in your theme Vite build. The Setup guide shows
+      the exact imports, the <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">@weblegko-ui</code>
+      alias and the service provider behavior.
     </p>
     <div class="flex flex-wrap gap-2">
       <x-ui::button as="a" href="{{ \\App\\Support\\PlaygroundUrls::docs(\'setup\') }}" variant="outline">

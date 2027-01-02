@@ -1,0 +1,11 @@
+{
+    "name": "navigation-menu",
+    "title": "Navigation Menu",
+    "version": "1.0.0",
+    "category": "Navigation",
+    "dependencies": [
+        "icon"
+    ],
+    "optional": [],
+    "aliases": []
+}

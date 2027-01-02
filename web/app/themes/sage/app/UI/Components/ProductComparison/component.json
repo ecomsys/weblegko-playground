@@ -1,0 +1,14 @@
+{
+    "name": "product-comparison",
+    "title": "Product Comparison",
+    "version": "1.0.0",
+    "category": "Weblegko Addons",
+    "dependencies": [
+        "icon",
+        "price-display",
+        "star-rating",
+        "stock-indicator"
+    ],
+    "optional": [],
+    "aliases": []
+}

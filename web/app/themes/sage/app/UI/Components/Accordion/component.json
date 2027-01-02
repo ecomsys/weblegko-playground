@@ -1,0 +1,11 @@
+{
+    "name": "accordion",
+    "title": "Accordion",
+    "version": "1.0.0",
+    "category": "Navigation",
+    "dependencies": [
+        "icon"
+    ],
+    "optional": [],
+    "aliases": []
+}

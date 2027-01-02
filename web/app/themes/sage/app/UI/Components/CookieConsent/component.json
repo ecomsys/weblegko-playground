@@ -1,0 +1,11 @@
+{
+    "name": "cookie-consent",
+    "title": "Cookie Consent",
+    "version": "1.0.0",
+    "category": "Weblegko Addons",
+    "dependencies": [
+        "button"
+    ],
+    "optional": [],
+    "aliases": []
+}

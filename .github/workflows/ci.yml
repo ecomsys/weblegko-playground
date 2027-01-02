@@ -27,6 +27,13 @@ jobs:
           ref: main
           path: weblegko-ui
 
+      - name: Checkout Weblegko UI Registry
+        uses: actions/checkout@v4
+        with:
+          repository: ecomsys/weblegko-registry
+          ref: main
+          path: weblegko-registry
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -108,4 +115,6 @@ jobs:
 
       - name: Run Pest
         working-directory: weblegko-playground
+        env:
+          WEBLEGKO_UI_REGISTRY_URL: ${{ github.workspace }}/weblegko-registry
         run: composer test

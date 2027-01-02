@@ -1,0 +1,12 @@
+{
+    "name": "time-picker",
+    "title": "Time Picker",
+    "version": "1.0.0",
+    "category": "Weblegko Addons",
+    "dependencies": [
+        "button",
+        "icon"
+    ],
+    "optional": [],
+    "aliases": []
+}

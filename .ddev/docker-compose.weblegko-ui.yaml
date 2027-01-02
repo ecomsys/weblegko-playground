@@ -1,4 +1,7 @@
 services:
   web:
     volumes:
-      - "/home/webpolka/weblegko-ui/weblegko-ui:/home/webpolka/weblegko-ui/weblegko-ui:cached"
+      # Core package из соседнего каталога workspace. Относительный путь не зависит от домашней директории.
+      - "../../weblegko-ui:/var/www/weblegko-ui:cached"
+      # Локальная копия Registry для разработки и тестов (production использует GitHub по умолчанию).
+      - "../../weblegko-registry:/var/www/weblegko-registry:cached"

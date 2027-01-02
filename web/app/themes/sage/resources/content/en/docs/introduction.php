@@ -13,14 +13,17 @@ return [
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">weblegko/ui</code>
       with the PHP namespace
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">Weblegko\\UI\\</code>.
-      It provides Blade UI components for WordPress projects built on Roots Sage 11 and Acorn 6.
-      The components follow the design, variants, markup conventions and behavior of
+      Core provides the infrastructure for Blade UI components in WordPress projects built on Roots Sage 11 and
+      Acorn 6, while component sources are installed into the theme from a separate Registry. The components
+      follow the design, variants, markup conventions and behavior of
       <a href="https://ui.shadcn.com" class="font-medium text-foreground underline underline-offset-4">shadcn/ui</a>.
     </p>
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      The library consists of PHP component classes, Blade templates, CSS design tokens and Alpine.js modules.
-      It does not use React. React appears only in the reference-shadcn folder of the repository, which is used
-      for comparison during development.
+      Core contains the provider, CSS design tokens, Alpine.js runtime, CLI and Registry loader. Installed
+      components (PHP classes, Blade templates, CSS and JS) live in
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/</code>
+      and belong to the project. The library does not use React. React appears only in the reference-shadcn
+      folder of the repository, which is used for comparison during development.
     </p>
     <x-playground.doc-code :title="$codeTitles[\'introduction.1\']" :code="$snippets[\'introduction.1\']" />
   </section>
@@ -89,9 +92,10 @@ return [
       </table>
     </div>
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      The service provider is registered through Acorn package discovery in the package composer.json.
-      It loads the Blade views from the package, registers the component namespace and merges the package
-      configuration. The theme imports the CSS and JavaScript entries from the package path.
+      The service provider is registered through Acorn package discovery in the Core composer.json.
+      It registers local components from app/UI/Components/, merges the Core configuration and exposes the
+      weblegko:* CLI commands. The theme imports Core CSS and runtime, generated files and local components
+      through Vite.
     </p>
   </section>
 
@@ -122,15 +126,20 @@ return [
   <section class="space-y-3">
     <h2 class="text-base font-semibold tracking-tight text-foreground">Current status</h2>
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Weblegko UI is in active development. The Playground in this project contains 70 component pages,
+      Weblegko UI is in active development. The Playground in this project contains 99 component pages,
       each with examples and an API Reference. Components marked as checked were verified in the real
       WordPress Playground with a browser, including rendering, interaction, keyboard control, light and
       dark themes and the browser console.
     </p>
     <x-playground.note title="Before publication">
-      The package is not published on Packagist yet and the repository has no VCS release tags. Installation
-      currently uses a local Composer path repository. See the Installation guide for the available steps
-      and the Production guide for the current deployment limitations.
+      Core is not published on Packagist yet and has no VCS release tags, so Core installation uses a local
+      Composer path repository. The component Registry is published by default at
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">github:ecomsys/weblegko-registry@main</code>;
+      a local path is set through
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">WEBLEGKO_UI_REGISTRY_URL</code>
+      only for development and checks.
+      See the Installation guide for the available steps and the Production guide for the current deployment
+      limitations.
     </x-playground.note>
   </section>
 
@@ -139,7 +148,7 @@ return [
     <div class="grid gap-3 sm:grid-cols-2">
       <a href="{{ \\App\\Support\\PlaygroundUrls::components() }}" class="rounded-xl border border-border bg-muted/30 p-4 transition-colors hover:bg-muted/50">
         <p class="text-sm font-medium text-foreground">Component catalog</p>
-        <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Browse all 70 components and open the API Reference of each one.</p>
+        <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Browse all 99 components and open the API Reference of each one.</p>
       </a>
       <a href="{{ \\App\\Support\\PlaygroundUrls::docs(\'installation\') }}" class="rounded-xl border border-border bg-muted/30 p-4 transition-colors hover:bg-muted/50">
         <p class="text-sm font-medium text-foreground">Installation</p>

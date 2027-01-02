@@ -1,0 +1,11 @@
+{
+    "name": "context-menu",
+    "title": "Context Menu",
+    "version": "1.0.0",
+    "category": "Menus",
+    "dependencies": [
+        "dropdown-menu"
+    ],
+    "optional": [],
+    "aliases": []
+}

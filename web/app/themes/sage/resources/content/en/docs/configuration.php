@@ -109,9 +109,11 @@ return [
     </p>
     <x-playground.doc-code :title="$codeTitles[\'configuration.2\']" :code="$snippets[\'configuration.2\']" />
     <x-playground.note title="CSS and JavaScript are not published">
-      The provider has no asset publishing tag for CSS or JS. The theme imports the library files from the
-      Composer package path through Vite. Copy and edit them in your theme only if you intentionally fork them;
-      otherwise use CSS variables and Tailwind classes.
+      The provider has no asset publishing tag for CSS or JS. The theme imports Core CSS and runtime from the
+      Composer package through Vite; do not edit files in vendor. Installed components live in
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/</code>,
+      and their Blade, CSS and JS files can be edited directly. Generated files are rebuilt with
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">wp acorn weblegko:sync</code>.
     </x-playground.note>
   </section>
 

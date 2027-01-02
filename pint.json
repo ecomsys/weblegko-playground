@@ -1,9 +1,10 @@
 {
-  "preset": "per",
-  "exclude": [
-    "web/wp",
-    "web/app/mu-plugins/bedrock-disallow-indexing",
-    "web/app/plugins",
-    "web/app/themes/ipsum"
-  ]
+    "preset": "per",
+    "exclude": [
+        "web/wp",
+        "web/app/mu-plugins/bedrock-disallow-indexing",
+        "web/app/plugins",
+        "web/app/themes/ipsum",
+        "web/app/cache"
+    ]
 }

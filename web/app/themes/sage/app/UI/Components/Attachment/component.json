@@ -1,0 +1,11 @@
+{
+    "name": "attachment",
+    "title": "Attachment",
+    "version": "1.0.0",
+    "category": "Chat",
+    "dependencies": [
+        "button"
+    ],
+    "optional": [],
+    "aliases": []
+}

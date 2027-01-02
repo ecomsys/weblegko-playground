@@ -1,0 +1,14 @@
+{
+    "name": "password-strength",
+    "title": "Password Strength",
+    "version": "1.0.0",
+    "category": "Weblegko Addons",
+    "dependencies": [
+        "field",
+        "icon",
+        "input",
+        "progress"
+    ],
+    "optional": [],
+    "aliases": []
+}

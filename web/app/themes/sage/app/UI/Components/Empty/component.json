@@ -1,0 +1,11 @@
+{
+    "name": "empty",
+    "title": "Empty",
+    "version": "1.0.0",
+    "category": "Layout",
+    "dependencies": [],
+    "optional": [],
+    "aliases": {
+        "empty": "EmptyState"
+    }
+}

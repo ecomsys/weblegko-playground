@@ -1,0 +1,14 @@
+/* Keep time list scrolling inside the picker. */
+[data-slot="date-time-picker-hours"],
+[data-slot="date-time-picker-minutes"] {
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-slot="date-time-picker-content"],
+    [data-slot="date-time-picker-content"] * {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
+}

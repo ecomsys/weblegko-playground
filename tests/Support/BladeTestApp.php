@@ -17,7 +17,7 @@ use Illuminate\View\FileViewFinder;
 use Weblegko\UI\WeblegkoServiceProvider;
 
 /**
- * Минимальная Blade-среда для рендера компонентов в тестах.
+ * Минимальная Blade-среда для рендера локальных компонентов Playground.
  */
 final class BladeTestApp
 {
@@ -37,6 +37,9 @@ final class BladeTestApp
             require_once dirname(__DIR__, 2) . '/web/app/themes/sage/vendor/roots/acorn/src/Illuminate/Foundation/helpers.php';
         }
 
+        $theme = dirname(__DIR__, 2) . '/web/app/themes/sage';
+        self::registerAutoloader($theme . '/app/UI/Components');
+
         $app = new class extends Container {
             public function runningInConsole(): bool
             {
@@ -55,8 +58,15 @@ final class BladeTestApp
         @mkdir($cache, 0777, true);
         @mkdir($views, 0777, true);
 
+        $config = require dirname(__DIR__, 3) . '/weblegko-ui/config/weblegko-ui.php';
+        $config['local']['path'] = $theme . '/app/UI/Components';
+        $config['local']['generated_js'] = $theme . '/resources/js/weblegko-ui.generated.js';
+        $config['local']['generated_css'] = $theme . '/resources/css/weblegko-ui.generated.css';
+        $config['local']['lock'] = $theme . '/app/UI/Components/.weblegko-ui/lock.json';
+        $config['local']['dump_autoload'] = false;
+
         $app->instance('config', new Repository([
-            'weblegko-ui' => require dirname(__DIR__, 3) . '/weblegko-ui/config/weblegko-ui.php',
+            'weblegko-ui' => $config,
             'view' => ['compiled' => $cache],
         ]));
 
@@ -104,5 +114,40 @@ final class BladeTestApp
         }
 
         return $factory->make($name)->render();
+    }
+
+    private static function registerAutoloader(string $local): void
+    {
+        static $registered = false;
+
+        if ($registered) {
+            return;
+        }
+
+        $registered = true;
+        $map = [];
+        $iterator = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($local, \FilesystemIterator::SKIP_DOTS),
+        );
+
+        foreach ($iterator as $file) {
+            if (! $file->isFile() || $file->getExtension() !== 'php' || str_ends_with($file->getFilename(), '.blade.php')) {
+                continue;
+            }
+
+            $code = (string) file_get_contents($file->getPathname());
+
+            if (preg_match('/namespace\s+([^;]+);/', $code, $namespace) && preg_match('/class\s+(\w+)/', $code, $class)) {
+                $map[strtolower($namespace[1] . '\\' . $class[1])] = $file->getPathname();
+            }
+        }
+
+        spl_autoload_register(function (string $class) use ($map): void {
+            $path = $map[strtolower($class)] ?? null;
+
+            if ($path !== null) {
+                require_once $path;
+            }
+        });
     }
 }

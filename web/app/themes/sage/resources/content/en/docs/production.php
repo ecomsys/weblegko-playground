@@ -14,9 +14,10 @@ return [
     'body' => '  <section class="space-y-3">
     <h2 class="text-base font-semibold tracking-tight text-foreground">Build the theme assets</h2>
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      The package ships raw CSS and JavaScript. The theme Vite build compiles them together with the
-      application assets. Run the build in the theme directory during deployment or before committing the
-      built assets, depending on your deployment policy.
+      Core ships CSS tokens and the runtime, while local components ship their own Blade, CSS and JS. The theme
+      Vite build compiles generated files and installed component files together with the application assets.
+      Run the build in the theme directory during deployment or before committing the built assets, depending
+      on your deployment policy.
     </p>
     <x-playground.doc-code :title="$codeTitles[\'production.1\']" :code="$snippets[\'production.1\']" />
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
@@ -29,8 +30,10 @@ return [
     <x-playground.doc-code :title="$codeTitles[\'production.2\']" :code="$snippets[\'production.2\']" />
     <x-playground.note title="Build order">
       Install Composer dependencies before running the Vite build on a clean server. The theme CSS and JS import
-      files from <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">vendor/weblegko/ui/</code>,
-      so Vite needs the package to be present.
+      Core from <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">vendor/weblegko/ui/</code>,
+      generated files and local components from
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/</code>,
+      so Vite needs both Core and local components to be present.
     </x-playground.note>
   </section>
 
@@ -45,8 +48,11 @@ return [
       registered on Packagist, install it through a Composer VCS repository instead of a local path repository.
       A path repository points to an absolute local directory and is suitable only for development. For
       production, remove the path repository from the theme composer.json, add the VCS repository, require
-      weblegko/ui, and run composer install --no-dev --optimize-autoloader. After the v0.1.0 tag and Packagist
-      registration, composer require weblegko/ui will be enough.
+      weblegko/ui, and run composer install --no-dev --optimize-autoloader. Local components
+      (<code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/</code>, the lock
+      and generated files) are committed to the theme repository and available on the server without the
+      Registry. The Registry is needed only to install, update and restore components through the CLI. After
+      the v0.1.0 tag and Packagist registration, composer require weblegko/ui will be enough.
     </x-playground.note>
   </section>
 
@@ -77,16 +83,26 @@ return [
   </section>
 
   <section class="space-y-3">
-    <h2 class="text-base font-semibold tracking-tight text-foreground">Updating the package</h2>
+    <h2 class="text-base font-semibold tracking-tight text-foreground">Updating Core and local components</h2>
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      After changing the package or switching to a published version, update Composer and rebuild the assets:
+      After changing Core or switching to a published version, update Composer, check local installation
+      integrity and rebuild the assets:
     </p>
     <x-playground.doc-code :title="$codeTitles[\'production.6\']" :code="$snippets[\'production.6\']" />
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      With the current symlink path repository, code changes appear without
+      Updating Core through Composer does not overwrite
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/</code>
+      or local component edits. Component versions are updated separately from the Registry:
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">wp acorn weblegko:update --all</code>.
+      The CLI does not overwrite locally modified files; if <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">.new</code>
+      files appear, compare them and merge the changes manually. Commit local changes before updating.
+    </p>
+    <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
+      With the current symlink path repository, Core changes appear without
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">composer update</code>
       when the symlink target is mounted. You still need a Vite rebuild for changed CSS or JavaScript and a
-      view cache clear for changed Blade templates.
+      view cache clear for changed Blade templates. Local component edits also need a Vite rebuild and a Blade
+      cache clear.
     </p>
     <x-playground.note title="Versioning">
       The package has an unreleased 0.1.0 entry in its own CHANGELOG file and has no release tags yet.
@@ -98,7 +114,8 @@ return [
   <section class="space-y-3">
     <h2 class="text-base font-semibold tracking-tight text-foreground">Production checklist</h2>
     <ul class="max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
-      <li>Composer dependencies installed in the theme; the package source is available at a stable version.</li>
+      <li>Composer dependencies installed in the theme; Core is available at a stable version.</li>
+      <li>Local components, the lock file and generated files are committed in the theme repository and match weblegko:status --check.</li>
       <li>Vite production build completed and the theme layout loads the built entries.</li>
       <li>Acorn optimization and caches warmed after the final config.</li>
       <li>Optional Blade Icons manifest generated with icons:cache.</li>

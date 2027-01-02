@@ -1,0 +1,13 @@
+{
+    "name": "date-time-picker",
+    "title": "Date Time Picker",
+    "version": "1.0.0",
+    "category": "Weblegko Addons",
+    "dependencies": [
+        "button",
+        "calendar",
+        "icon"
+    ],
+    "optional": [],
+    "aliases": []
+}

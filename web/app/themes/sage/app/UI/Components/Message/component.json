@@ -1,0 +1,9 @@
+{
+    "name": "message",
+    "title": "Message",
+    "version": "1.0.0",
+    "category": "Chat",
+    "dependencies": [],
+    "optional": [],
+    "aliases": []
+}

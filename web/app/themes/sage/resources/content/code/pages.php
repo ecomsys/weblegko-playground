@@ -1,38 +1,51 @@
 <?php
 
 return [
-    'home.1' => 'weblegko-ui/
+    'home.1' => 'weblegko-ui/ (Core)
 ├── composer.json            # package weblegko/ui, PSR-4, Acorn discovery
-├── config/weblegko-ui.php   # variants, icon prefix, tailwind-merge class groups
+├── config/weblegko-ui.php   # variants, icon prefix, registry, local paths
 ├── src/
 │   ├── WeblegkoServiceProvider.php
-│   ├── Components/          # PHP component classes
-│   └── Support/ClassNames.php
+│   ├── Components/Component.php
+│   ├── Registry/            # GitHub/local registry, bundles, catalog
+│   ├── Install/             # add/update/sync, lock, generated files
+│   └── Console/Commands/    # wp acorn weblegko:*
 └── resources/
-    ├── views/components/    # Blade templates (namespace ui)
-    ├── css/weblegko-ui.css  # tokens, variants and base styles
-    └── js/                  # Alpine modules, ui.js and floating.js',
-    'home.2' => '"repositories": [
+    ├── css/weblegko-ui.css  # core tokens and base styles
+    └── js/runtime.js        # Alpine installer runtime
+
+app/UI/Components/ (Copy into Project)
+└── Button/                  # installed by wp acorn weblegko:add button
+    ├── Button.php
+    ├── button.blade.php
+    └── component.json',
+    'home.2' => '"autoload": {
+  "classmap": ["app/UI/Components/"]
+},
+"repositories": [
   {
-    "type": "path",
-    "url": "/absolute/path/to/weblegko-ui",
-    "options": { "symlink": true }
+    "type": "vcs",
+    "url": "https://github.com/ecomsys/weblegko-ui"
   }
 ],
+"minimum-stability": "dev",
+"prefer-stable": true,
 "require": {
   "weblegko/ui": "@dev"
 }',
-    'home.3' => 'composer update weblegko/ui',
+    'home.3' => 'composer update weblegko/ui
+wp acorn weblegko:add button',
     'home.4' => '@import "tailwindcss/theme.css" layer(theme) theme(static);
 @import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css";
 @import "../../vendor/weblegko/ui/resources/css/weblegko-ui.css";
+@import "./weblegko-ui.generated.css";
 
-@source "../../vendor/weblegko/ui/resources/views/**/*.blade.php";
-@source "../../vendor/weblegko/ui/src/**/*.php";
-@source "../../vendor/weblegko/ui/resources/js/**/*.js";',
+@source "../../app/UI/Components/**/*.blade.php";
+@source "../../app/UI/Components/**/*.php";
+@source "../../app/UI/Components/**/*.js";',
     'home.5' => 'import Alpine from \'alpinejs\';
-import { install } from \'../../vendor/weblegko/ui/resources/js/ui.js\';
+import { install } from \'./weblegko-ui.generated.js\';
 
 window.Alpine = Alpine;
 install(Alpine);

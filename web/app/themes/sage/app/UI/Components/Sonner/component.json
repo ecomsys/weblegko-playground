@@ -1,0 +1,12 @@
+{
+    "name": "sonner",
+    "title": "Sonner",
+    "version": "1.0.0",
+    "category": "Feedback",
+    "dependencies": [
+        "icon",
+        "spinner"
+    ],
+    "optional": [],
+    "aliases": []
+}

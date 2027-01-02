@@ -8,7 +8,12 @@
 ## 1. Что публикуется
 
 - `weblegko-playground/` — production-сайт Playground.
-- `weblegko-ui/` — подключается как Composer-пакет `weblegko/ui` (в release попадает в `vendor/weblegko/ui`).
+- `weblegko-ui/` — подключается как Composer-пакет `weblegko/ui` (Core, в release попадает в
+  `vendor/weblegko/ui`).
+- Компоненты темы — локальные файлы `web/app/themes/sage/app/UI/Components/`, lock и generated-файлы
+  входят в release темы. Registry на production не требуется: он нужен только для CLI-установки и
+  обновления компонентов в разработке.
+- `weblegko-registry/` — не публикуется на Beget; это отдельный GitHub-репозиторий для CLI.
 - `reference-shadcn/` — не публикуется.
 
 Production-сайт: `https://ui.weblegko.ru`.
@@ -87,7 +92,8 @@ rm -f web/app/cache/acorn/framework/views/*.php
 8. Устанавливаются production-зависимости без dev-пакетов:
    `composer install --no-dev` в корне и в теме.
 9. Шаг `Verify production package` проверяет, что `vendor/weblegko/ui` — реальный
-   каталог без symlink и с PHP-файлами.
+   каталог без symlink и с PHP-файлами. Локальные компоненты темы и generated-файлы
+   проверяются тестом `LocalComponentsTest` и попадают в release вместе с темой `sage`.
 10. Шаг `Prepare release directory` собирает каталог `release/`:
     копирует `composer.json`, `composer.lock`, `config/`, `vendor/`, `web/index.php`,
     `web/wp-config.php`, `web/wp/`, `web/app/mu-plugins/bedrock-autoloader.php` и тему

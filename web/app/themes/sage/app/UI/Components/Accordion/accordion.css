@@ -1,0 +1,6 @@
+/* Accordion reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    [data-slot="accordion-trigger-icon"] {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "name": "message-scroller",
+    "title": "Message Scroller",
+    "version": "1.0.0",
+    "category": "Chat",
+    "dependencies": [
+        "icon"
+    ],
+    "optional": [],
+    "aliases": []
+}

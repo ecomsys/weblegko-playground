@@ -1,0 +1,9 @@
+{
+    "name": "button",
+    "title": "Button",
+    "version": "1.0.0",
+    "category": "Actions",
+    "dependencies": [],
+    "optional": [],
+    "aliases": []
+}

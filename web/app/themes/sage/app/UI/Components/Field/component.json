@@ -1,0 +1,11 @@
+{
+    "name": "field",
+    "title": "Field",
+    "version": "1.0.0",
+    "category": "Forms",
+    "dependencies": [
+        "separator"
+    ],
+    "optional": [],
+    "aliases": []
+}

@@ -1,0 +1,11 @@
+{
+    "name": "input-group",
+    "title": "Input Group",
+    "version": "1.0.0",
+    "category": "Forms",
+    "dependencies": [
+        "button"
+    ],
+    "optional": [],
+    "aliases": []
+}

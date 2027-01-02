@@ -11,7 +11,13 @@ Roots Sage 11 и Acorn 6. Production: `https://ui.weblegko.ru`.
 - Документация: `resources/views/playground/docs/*.blade.php`.
 - Компоненты: `resources/views/playground/demos/<slug>.blade.php`.
 - Список страниц и навигация: `resources/views/playground/manifest.php`.
-- Библиотека `weblegko/ui` подключена как Composer path-репозиторий.
+- Core `weblegko/ui` подключён как Composer path-репозиторий; его исходники в
+  `../weblegko-ui/` (Symlink и mount DDEV).
+- Локальные компоненты установлены из Registry в
+  `web/app/themes/sage/app/UI/Components/` (96 компонентов, lock в `.weblegko-ui/lock.json`).
+- Generated-ассеты: `resources/js/weblegko-ui.generated.js` и
+  `resources/css/weblegko-ui.generated.css`.
+- Registry исходников для локальной проверки: `../weblegko-registry/`.
 
 ## Локальный запуск
 
@@ -29,8 +35,19 @@ npm install
 npm run build
 ```
 
-Правки Blade/PHP в `../weblegko-ui/` видны сразу (symlink и монтирование в DDEV).
-После правок JS библиотеки нужна пересборка темы.
+Правки Blade/PHP в локальных компонентах `app/UI/Components/` и в Core
+(`../weblegko-ui/`) видны сразу (symlink и монтирование в DDEV).
+После правок JS Core или локальных компонентов нужна пересборка темы.
+
+Команды компонентов (локальный Registry):
+
+```bash
+ddev exec env WEBLEGKO_UI_REGISTRY_URL=/path/to/weblegko-registry wp acorn weblegko:status --check
+ddev exec env WEBLEGKO_UI_REGISTRY_URL=/path/to/weblegko-registry wp acorn weblegko:list
+ddev exec env WEBLEGKO_UI_REGISTRY_URL=/path/to/weblegko-registry wp acorn weblegko:add button
+```
+
+По умолчанию используется опубликованный Registry `github:ecomsys/weblegko-registry@main`; локальный путь нужен только для разработки и проверок.
 
 ## Проверки
 

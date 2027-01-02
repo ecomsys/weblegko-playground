@@ -61,13 +61,27 @@ return [
     </div>
 
     <div class="space-y-2">
+      <h2 class="text-base font-semibold tracking-tight text-foreground">Component is not installed</h2>
+      <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
+        Symptom: Blade reports that it cannot find <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">ui::button</code>,
+        or class <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">App\UI\Components\Button\Button</code> is not found.
+      </p>
+      <ul class="max-w-3xl list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
+        <li>Install the component from the Registry: <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">wp acorn weblegko:add button</code>. For a component with dependencies, install it directly, for example <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">wp acorn weblegko:add dialog</code>.</li>
+        <li>Check the files in <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/</code> and the status with <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">wp acorn weblegko:status --check</code>.</li>
+        <li>Make sure the theme composer.json has the <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/</code> classmap; after manual changes run <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">composer dump-autoload</code> and <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">wp acorn view:clear</code>.</li>
+        <li>If the Registry is unavailable, check <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">WEBLEGKO_UI_REGISTRY_URL</code> or the local Registry directory.</li>
+      </ul>
+    </div>
+
+    <div class="space-y-2">
       <h2 class="text-base font-semibold tracking-tight text-foreground">CSS does not apply</h2>
       <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
         Symptoms: components render unstyled, icons are huge or layout classes do nothing.
       </p>
       <ul class="max-w-3xl list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
-        <li>Check that <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">resources/css/app.css</code> imports <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">../../vendor/weblegko/ui/resources/css/weblegko-ui.css</code>. Adjust the relative path if the theme vendor directory is located elsewhere.</li>
-        <li>Check the <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">&#64;source</code> paths for the package views, PHP classes and JS. Without them Tailwind does not generate the classes the components use.</li>
+        <li>Check that <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">resources/css/app.css</code> imports Core CSS <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">../../vendor/weblegko/ui/resources/css/weblegko-ui.css</code> and the generated file <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">./weblegko-ui.generated.css</code>. Adjust the relative path if the theme vendor directory is located elsewhere.</li>
+        <li>Check the <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">&#64;source</code> paths for local components <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/**/*.{blade.php,php,js}</code>. If the generated file is stale, run <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">wp acorn weblegko:sync</code>.</li>
         <li>Confirm the layout includes <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">&#64;vite([\'resources/css/app.css\'])</code> or the matching Vite entries.</li>
         <li>Rebuild assets: <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">npm run build</code>. In development, make sure the Vite dev server is running.</li>
         <li>If the browser reports “Unable to locate file in Vite manifest”, the production manifest is missing or old. Rebuild the assets and reload the page.</li>
@@ -82,7 +96,8 @@ return [
         reports Alpine errors or an unknown Alpine data component such as <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">uiDialog</code>.
       </p>
       <ul class="max-w-3xl list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
-        <li>Check that <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">resources/js/app.js</code> imports the library entry and calls <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">install(Alpine)</code> before <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">Alpine.start()</code>.</li>
+        <li>Check that <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">resources/js/app.js</code> imports <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">./weblegko-ui.generated.js</code> and calls <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">install(Alpine)</code> before <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">Alpine.start()</code>.</li>
+        <li>Make sure Vite has the <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">&#64;weblegko-ui</code> alias pointing to <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">vendor/weblegko/ui/resources/js</code>, and that generated JS imports the component (run <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">wp acorn weblegko:sync</code> if needed).</li>
         <li>Make sure Alpine is installed: <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">npm install alpinejs</code>. The package does not bundle Alpine.</li>
         <li>Load Alpine only once. A second Alpine bundle on the same page causes duplicate initialization and data errors.</li>
         <li>Rebuild the theme JS after changing imports: <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">npm run build</code>.</li>

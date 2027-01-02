@@ -1,0 +1,13 @@
+{
+    "name": "command",
+    "title": "Command",
+    "version": "1.0.0",
+    "category": "Menus",
+    "dependencies": [
+        "dialog",
+        "icon",
+        "spinner"
+    ],
+    "optional": [],
+    "aliases": []
+}

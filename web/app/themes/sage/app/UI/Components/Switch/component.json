@@ -1,0 +1,11 @@
+{
+    "name": "switch",
+    "title": "Switch",
+    "version": "1.0.0",
+    "category": "Forms",
+    "dependencies": [],
+    "optional": [],
+    "aliases": {
+        "switch": "SwitchControl"
+    }
+}

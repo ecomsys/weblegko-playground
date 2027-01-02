@@ -1,0 +1,12 @@
+{
+    "name": "copy-to-clipboard",
+    "title": "Copy to Clipboard",
+    "version": "1.0.0",
+    "category": "Weblegko Addons",
+    "dependencies": [
+        "button",
+        "icon"
+    ],
+    "optional": [],
+    "aliases": []
+}

@@ -1,0 +1,11 @@
+{
+    "name": "alert",
+    "title": "Alert",
+    "version": "1.0.0",
+    "category": "Feedback",
+    "dependencies": [
+        "icon"
+    ],
+    "optional": [],
+    "aliases": []
+}

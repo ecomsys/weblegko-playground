@@ -36,7 +36,10 @@
   "autoload": {
     "psr-4": {
       "App\\": "app/"
-    }
+    },
+    "classmap": [
+      "app/UI/Components/"
+    ]
   },
   "require": {
     "php": ">=8.3",
@@ -59,12 +62,21 @@
   "scripts": {
     "post-autoload-dump": [
       "Roots\\Acorn\\ComposerScripts::postAutoloadDump"
+    ],
+    "post-install-cmd": [
+      "@php scripts/fix-path-repository-symlink.php"
+    ],
+    "post-update-cmd": [
+      "@php scripts/fix-path-repository-symlink.php"
     ]
   },
   "repositories": [
     {
       "type": "path",
-      "url": "../../../../../weblegko-ui"
+      "url": "../../../../../weblegko-ui",
+      "options": {
+        "symlink": true
+      }
     }
   ]
 }

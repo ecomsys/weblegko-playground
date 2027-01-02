@@ -1,0 +1,16 @@
+{
+    "name": "product-card",
+    "title": "Product Card",
+    "version": "1.0.0",
+    "category": "Weblegko Addons",
+    "dependencies": [
+        "gallery",
+        "icon",
+        "price-display",
+        "product-badge",
+        "star-rating",
+        "stock-indicator"
+    ],
+    "optional": [],
+    "aliases": []
+}

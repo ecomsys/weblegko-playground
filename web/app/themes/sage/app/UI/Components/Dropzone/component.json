@@ -1,0 +1,11 @@
+{
+    "name": "dropzone",
+    "title": "Dropzone",
+    "version": "1.0.0",
+    "category": "Weblegko Addons",
+    "dependencies": [
+        "icon"
+    ],
+    "optional": [],
+    "aliases": []
+}

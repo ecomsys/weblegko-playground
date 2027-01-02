@@ -13,14 +13,17 @@ return [
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">weblegko/ui</code>
       и PHP-пространством имён
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">Weblegko\\UI\\</code>.
-      Он предоставляет Blade UI-компоненты для проектов WordPress, построенных на Roots Sage 11 и Acorn 6.
-      Компоненты следуют дизайну, вариантам, соглашениям о разметке и поведению
+      Core предоставляет инфраструктуру для Blade UI-компонентов в проектах WordPress на Roots Sage 11 и Acorn 6,
+      а исходники компонентов устанавливаются из отдельного Registry в тему. Компоненты следуют дизайну,
+      вариантам, соглашениям о разметке и поведению
       <a href="https://ui.shadcn.com" class="font-medium text-foreground underline underline-offset-4">shadcn/ui</a>.
     </p>
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Библиотека состоит из PHP-классов компонентов, Blade-шаблонов, CSS-дизайн-токенов и модулей Alpine.js.
-      Она не использует React. React появляется только в папке reference-shadcn репозитория, которая
-      используется для сравнения во время разработки.
+      Core содержит провайдер, CSS-дизайн-токены, runtime Alpine.js, CLI и загрузчик Registry. Установленные
+      компоненты (PHP-классы, Blade-шаблоны, CSS и JS) находятся в
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">app/UI/Components/</code>
+      и принадлежат проекту. Библиотека не использует React. React появляется только в папке reference-shadcn
+      репозитория, которая используется для сравнения во время разработки.
     </p>
     <x-playground.doc-code :title="$codeTitles[\'introduction.1\']" :code="$snippets[\'introduction.1\']" />
   </section>
@@ -90,8 +93,8 @@ return [
     </div>
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
       Компоненты отрисовываются на сервере с помощью Blade. Alpine.js подключается только там, где нужно
-      состояние, а статические компоненты не имеют JS. Пакет не поставляет готовый бандл: тема импортирует
-      исходный CSS и JS из Composer-пакета через Vite.
+      состояние, а статические компоненты не имеют JS. Core не поставляет готовый бандл: тема импортирует
+      CSS и runtime Core, generated-файлы и локальные компоненты через Vite.
     </p>
   </section>
 
@@ -122,15 +125,19 @@ return [
   <section class="space-y-3">
     <h2 class="text-base font-semibold tracking-tight text-foreground">Текущий статус</h2>
     <p class="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Weblegko UI находится в активной разработке. Playground в этом проекте содержит 70 страниц
+      Weblegko UI находится в активной разработке. Playground в этом проекте содержит 99 страниц
       компонентов, каждая с примерами и API Reference. Компоненты, отмеченные как проверенные,
       были проверены в реальном WordPress Playground в браузере: рендер, взаимодействие, управление
       с клавиатуры, светлая и тёмная темы и консоль браузера.
     </p>
     <x-playground.note title="Перед публикацией">
-      Пакет пока не опубликован в Packagist, и в репозитории нет тегов релиза VCS. Установка сейчас
-      использует локальный Composer path-репозиторий. Смотрите руководство Installation для доступных
-      шагов и Production для текущих ограничений развёртывания.
+      Core пока не опубликован в Packagist и не имеет тегов релиза VCS, поэтому установка Core использует
+      локальный Composer path-репозиторий. Registry компонентов опубликован по умолчанию по адресу
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">github:ecomsys/weblegko-registry@main</code>;
+      локальный путь задаётся через
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">WEBLEGKO_UI_REGISTRY_URL</code>
+      только для разработки и проверок.
+      Смотрите руководство Installation для доступных шагов и Production для текущих ограничений развёртывания.
     </x-playground.note>
   </section>
 
@@ -139,7 +146,7 @@ return [
     <div class="grid gap-3 sm:grid-cols-2">
       <a href="{{ \\App\\Support\\PlaygroundUrls::components() }}" class="rounded-xl border border-border bg-muted/30 p-4 transition-colors hover:bg-muted/50">
         <p class="text-sm font-medium text-foreground">Каталог компонентов</p>
-        <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Просмотрите все 70 компонентов и откройте API Reference каждого.</p>
+        <p class="mt-1 text-sm leading-relaxed text-muted-foreground">Просмотрите все 99 компонентов и откройте API Reference каждого.</p>
       </a>
       <a href="{{ \\App\\Support\\PlaygroundUrls::docs(\'installation\') }}" class="rounded-xl border border-border bg-muted/30 p-4 transition-colors hover:bg-muted/50">
         <p class="text-sm font-medium text-foreground">Установка</p>

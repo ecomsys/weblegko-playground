@@ -99,24 +99,33 @@ wp acorn config:cache',
     'icons.3' => 'wp acorn icons:cache
 wp acorn icons:clear',
     'installation.1' => '{
+  "autoload": {
+    "classmap": ["app/UI/Components/"]
+  },
   "require": {
     "weblegko/ui": "@dev"
   },
   "repositories": [
     {
-      "type": "path",
-      "url": "/absolute/path/to/weblegko-ui",
-      "options": {
-        "symlink": true
-      }
+      "type": "vcs",
+      "url": "https://github.com/ecomsys/weblegko-ui"
     }
-  ]
+  ],
+  "minimum-stability": "dev",
+  "prefer-stable": true
 }',
     'installation.2' => 'cd web/app/themes/your-theme
-composer update weblegko/ui',
+composer update weblegko/ui
+
+# Registry по умолчанию: github:ecomsys/weblegko-registry@main
+# Локальный Registry: WEBLEGKO_UI_REGISTRY_URL=/path/to/weblegko-registry
+wp acorn weblegko:add button
+wp acorn weblegko:add dialog',
     'installation.3' => 'composer show weblegko/ui
-ls vendor/weblegko/ui
-wp acorn about',
+ls app/UI/Components
+ls app/UI/Components/.weblegko-ui
+wp acorn weblegko:list
+wp acorn weblegko:status --check',
     'installation.4' => 'wp acorn package:discover
 wp acorn view:clear',
     'introduction.1' => '<x-ui::button>Save changes</x-ui::button>
@@ -136,6 +145,7 @@ wp acorn config:clear
 wp acorn icons:clear',
     'production.6' => 'cd web/app/themes/your-theme
 composer update weblegko/ui
+wp acorn weblegko:status --check
 npm run build
 wp acorn optimize:clear
 wp acorn package:discover
@@ -152,15 +162,16 @@ wp acorn view:clear',
 @import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css";
 @import "../../vendor/weblegko/ui/resources/css/weblegko-ui.css";
+@import "./weblegko-ui.generated.css";
 
 @source "../../app/**/*.php";
 @source "../**/*.blade.php";
 @source "../**/*.js";
-@source "../../vendor/weblegko/ui/resources/views/**/*.blade.php";
-@source "../../vendor/weblegko/ui/src/**/*.php";
-@source "../../vendor/weblegko/ui/resources/js/**/*.js";',
+@source "../../app/UI/Components/**/*.blade.php";
+@source "../../app/UI/Components/**/*.php";
+@source "../../app/UI/Components/**/*.js";',
     'setup.4' => 'import Alpine from \'alpinejs\';
-import { install } from \'../../vendor/weblegko/ui/resources/js/ui.js\';
+import { install } from \'./weblegko-ui.generated.js\';
 
 window.Alpine = Alpine;
 install(Alpine);
@@ -174,10 +185,11 @@ npm run build',
 @import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css";
 @import "../../vendor/weblegko/ui/resources/css/weblegko-ui.css";
+@import "./weblegko-ui.generated.css";
 
-@source "../../vendor/weblegko/ui/resources/views/**/*.blade.php";
-@source "../../vendor/weblegko/ui/src/**/*.php";
-@source "../../vendor/weblegko/ui/resources/js/**/*.js";',
+@source "../../app/UI/Components/**/*.blade.php";
+@source "../../app/UI/Components/**/*.php";
+@source "../../app/UI/Components/**/*.js";',
     'styling.2' => ':root {
   --primary: oklch(0.54 0.21 262);
   --primary-foreground: oklch(0.985 0 0);
@@ -251,6 +263,8 @@ toggle?.addEventListener(\'click\', () => {
 ],',
     'troubleshooting.1' => 'composer show weblegko/ui
 ls vendor/weblegko/ui
+ls app/UI/Components
+wp acorn weblegko:status --check
 wp acorn about
 wp acorn package:discover
 wp acorn view:clear',
@@ -258,4 +272,13 @@ wp acorn view:clear',
 rm -f web/app/cache/acorn/framework/cache/packages.php
 rm -f web/app/cache/acorn/framework/cache/services.php
 rm -f web/app/cache/acorn/framework/views/*.php',
+    'setup.8' => 'import { fileURLToPath, URL } from \'node:url\';
+
+export default defineConfig({
+  resolve: {
+    alias: {
+      \'@weblegko-ui\': fileURLToPath(new URL(\'./vendor/weblegko/ui/resources/js\', import.meta.url)),
+    },
+  },
+});',
 ];
