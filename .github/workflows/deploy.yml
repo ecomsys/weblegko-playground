@@ -178,6 +178,26 @@ jobs:
             "$SSH_USER@$SSH_HOST" \
             'test -d "$HOME/weblegko-playground" && test -w "$HOME/weblegko-playground" && echo "Beget connection OK"'
 
+      - name: Backup current production
+        env:
+          SSH_HOST: ${{ secrets.BEGET_SSH_HOST }}
+          SSH_USER: ${{ secrets.BEGET_SSH_USER }}
+        run: |
+          set -euo pipefail
+
+          ssh \
+            -i ~/.ssh/deploy_key \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            "$SSH_USER@$SSH_HOST" \
+            'set -euo pipefail
+            mkdir -p "$HOME/backups"
+            STAMP="$(date +%Y%m%d-%H%M%S)"
+            ARCHIVE="$HOME/backups/weblegko-playground-$STAMP.tar.gz"
+            tar -czf "$ARCHIVE" -C "$HOME" --exclude="weblegko-playground/web/app/cache" weblegko-playground
+            ls -lh "$ARCHIVE"
+            echo "Backup created: $ARCHIVE"'
+
       - name: Preview file transfer (dry run)
         env:
           SSH_HOST: ${{ secrets.BEGET_SSH_HOST }}
