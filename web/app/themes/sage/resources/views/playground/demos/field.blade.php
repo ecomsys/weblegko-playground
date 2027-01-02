@@ -39,6 +39,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('field')
         <x-ui::field invalid>
           <x-ui::field-label for="demo-field-user">Username</x-ui::field-label>
           <x-ui::input id="demo-field-user" aria-invalid="true" value="shadcn" />
+          <x-ui::field-description>Taken usernames are not available.</x-ui::field-description>
           <x-ui::field-error :errors="['Username is already taken.']" />
         </x-ui::field>
 
@@ -60,6 +61,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('field')
 <x-ui::field invalid>
   <x-ui::field-label for="demo-field-user">Username</x-ui::field-label>
   <x-ui::input id="demo-field-user" aria-invalid="true" value="shadcn" />
+  <x-ui::field-description>Taken usernames are not available.</x-ui::field-description>
   <x-ui::field-error :errors="['Username is already taken.']" />
 </x-ui::field>
 
@@ -74,6 +76,138 @@ $c = app(\App\Content\ContentRepository::class)->demo('field')
   <x-ui::input id="demo-field-error-slot" aria-invalid="true" />
   <x-ui::field-error>Custom error message in the slot.</x-ui::field-error>
 </x-ui::field>
+@endverbatim
+    </x-slot:code>
+  </x-playground.example>
+
+  <x-playground.example
+  id="interactive-validation"
+  :title="$c['examples']['interactive-validation']['title']"
+  :description="$c['examples']['interactive-validation']['description'] ?? null"
+  :note="$c['examples']['interactive-validation']['note'] ?? null"
+>
+    <x-slot:preview>
+      <div x-data="{
+        name: '',
+        email: '',
+        password: '',
+        errors: { name: [], email: [], password: [] },
+        submitted: false,
+        validate() {
+          const e = { name: [], email: [], password: [] };
+          if (!this.name.trim()) e.name.push('Name is required.');
+          if (!this.email.trim()) e.email.push('Email is required.');
+          else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email)) e.email.push('Enter a valid email address.');
+          if (!this.password) e.password.push('Password is required.');
+          else if (this.password.length < 8) e.password.push('Password must be at least 8 characters.');
+          this.errors = e;
+          return !e.name.length && !e.email.length && !e.password.length;
+        },
+        submit() { if (this.validate()) this.submitted = true; },
+        reset() { this.name = ''; this.email = ''; this.password = ''; this.errors = { name: [], email: [], password: [] }; this.submitted = false; }
+      }" class="max-w-sm space-y-4">
+        <form @submit.prevent="submit()" class="space-y-4" novalidate>
+          <x-ui::field-group>
+            <x-ui::field x-bind:data-invalid="errors.name.length ? 'true' : 'false'">
+              <x-ui::field-label for="demo-form-name">Name</x-ui::field-label>
+              <x-ui::input id="demo-form-name" x-model="name" @input="validate()" x-bind:aria-invalid="errors.name.length ? 'true' : 'false'" x-bind:aria-describedby="['demo-form-name-description', errors.name.length ? 'demo-form-name-error' : ''].filter(Boolean).join(' ')" />
+              <x-ui::field-description id="demo-form-name-description">Shown on your profile.</x-ui::field-description>
+              <x-ui::field-error id="demo-form-name-error" x-show="errors.name.length" x-cloak>
+                <span x-text="errors.name[0]"></span>
+              </x-ui::field-error>
+            </x-ui::field>
+
+            <x-ui::field x-bind:data-invalid="errors.email.length ? 'true' : 'false'">
+              <x-ui::field-label for="demo-form-email">Email</x-ui::field-label>
+              <x-ui::input id="demo-form-email" type="email" x-model="email" @input="validate()" x-bind:aria-invalid="errors.email.length ? 'true' : 'false'" x-bind:aria-describedby="['demo-form-email-description', errors.email.length ? 'demo-form-email-error' : ''].filter(Boolean).join(' ')" />
+              <x-ui::field-description id="demo-form-email-description">We never share your email.</x-ui::field-description>
+              <x-ui::field-error id="demo-form-email-error" x-show="errors.email.length" x-cloak>
+                <span x-text="errors.email[0]"></span>
+              </x-ui::field-error>
+            </x-ui::field>
+
+            <x-ui::field x-bind:data-invalid="errors.password.length ? 'true' : 'false'">
+              <x-ui::field-label for="demo-form-password">Password</x-ui::field-label>
+              <x-ui::input id="demo-form-password" type="password" x-model="password" @input="validate()" x-bind:aria-invalid="errors.password.length ? 'true' : 'false'" x-bind:aria-describedby="errors.password.length ? 'demo-form-password-error' : null" />
+              <x-ui::field-error id="demo-form-password-error" x-show="errors.password.length" x-cloak>
+                <span x-text="errors.password[0]"></span>
+              </x-ui::field-error>
+            </x-ui::field>
+          </x-ui::field-group>
+
+          <div class="flex items-center gap-3">
+            <x-ui::button type="submit">Create account</x-ui::button>
+            <x-ui::button type="button" variant="outline" @click="reset()">Reset</x-ui::button>
+          </div>
+        </form>
+
+        <div x-show="submitted" x-cloak class="rounded-lg border border-border bg-muted/40 p-4 text-sm">
+          Account created. Welcome!
+          <x-ui::button type="button" variant="ghost" size="sm" class="ms-2" @click="reset()">Start over</x-ui::button>
+        </div>
+      </div>
+    </x-slot:preview>
+    <x-slot:code>
+@verbatim
+<div x-data="{
+  name: '',
+  email: '',
+  password: '',
+  errors: { name: [], email: [], password: [] },
+  submitted: false,
+  validate() {
+    const e = { name: [], email: [], password: [] };
+    if (!this.name.trim()) e.name.push('Name is required.');
+    if (!this.email.trim()) e.email.push('Email is required.');
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email)) e.email.push('Enter a valid email address.');
+    if (!this.password) e.password.push('Password is required.');
+    else if (this.password.length < 8) e.password.push('Password must be at least 8 characters.');
+    this.errors = e;
+    return !e.name.length && !e.email.length && !e.password.length;
+  },
+  submit() { if (this.validate()) this.submitted = true; },
+  reset() { this.name = ''; this.email = ''; this.password = ''; this.errors = { name: [], email: [], password: [] }; this.submitted = false; }
+}" class="max-w-sm space-y-4">
+  <form @submit.prevent="submit()" class="space-y-4" novalidate>
+    <x-ui::field-group>
+      <x-ui::field x-bind:data-invalid="errors.name.length ? 'true' : 'false'">
+        <x-ui::field-label for="demo-form-name">Name</x-ui::field-label>
+        <x-ui::input id="demo-form-name" x-model="name" @input="validate()" x-bind:aria-invalid="errors.name.length ? 'true' : 'false'" x-bind:aria-describedby="['demo-form-name-description', errors.name.length ? 'demo-form-name-error' : ''].filter(Boolean).join(' ')" />
+        <x-ui::field-description id="demo-form-name-description">Shown on your profile.</x-ui::field-description>
+        <x-ui::field-error id="demo-form-name-error" x-show="errors.name.length" x-cloak>
+          <span x-text="errors.name[0]"></span>
+        </x-ui::field-error>
+      </x-ui::field>
+
+      <x-ui::field x-bind:data-invalid="errors.email.length ? 'true' : 'false'">
+        <x-ui::field-label for="demo-form-email">Email</x-ui::field-label>
+        <x-ui::input id="demo-form-email" type="email" x-model="email" @input="validate()" x-bind:aria-invalid="errors.email.length ? 'true' : 'false'" x-bind:aria-describedby="['demo-form-email-description', errors.email.length ? 'demo-form-email-error' : ''].filter(Boolean).join(' ')" />
+        <x-ui::field-description id="demo-form-email-description">We never share your email.</x-ui::field-description>
+        <x-ui::field-error id="demo-form-email-error" x-show="errors.email.length" x-cloak>
+          <span x-text="errors.email[0]"></span>
+        </x-ui::field-error>
+      </x-ui::field>
+
+      <x-ui::field x-bind:data-invalid="errors.password.length ? 'true' : 'false'">
+        <x-ui::field-label for="demo-form-password">Password</x-ui::field-label>
+        <x-ui::input id="demo-form-password" type="password" x-model="password" @input="validate()" x-bind:aria-invalid="errors.password.length ? 'true' : 'false'" x-bind:aria-describedby="errors.password.length ? 'demo-form-password-error' : null" />
+        <x-ui::field-error id="demo-form-password-error" x-show="errors.password.length" x-cloak>
+          <span x-text="errors.password[0]"></span>
+        </x-ui::field-error>
+      </x-ui::field>
+    </x-ui::field-group>
+
+    <div class="flex items-center gap-3">
+      <x-ui::button type="submit">Create account</x-ui::button>
+      <x-ui::button type="button" variant="outline" @click="reset()">Reset</x-ui::button>
+    </div>
+  </form>
+
+  <div x-show="submitted" x-cloak class="rounded-lg border border-border bg-muted/40 p-4 text-sm">
+    Account created. Welcome!
+    <x-ui::button type="button" variant="ghost" size="sm" class="ms-2" @click="reset()">Start over</x-ui::button>
+  </div>
+</div>
 @endverbatim
     </x-slot:code>
   </x-playground.example>
@@ -169,12 +303,16 @@ $c = app(\App\Content\ContentRepository::class)->demo('field')
     <x-slot:preview>
       <x-ui::field-group class="max-w-2xl">
         <x-ui::field orientation="responsive">
-          <x-ui::field-label for="demo-field-resp-name" class="w-40">Display name</x-ui::field-label>
+          <x-ui::field-content>
+            <x-ui::field-label for="demo-field-resp-name">Display name</x-ui::field-label>
+            <x-ui::field-description>Shown on your public profile.</x-ui::field-description>
+          </x-ui::field-content>
           <x-ui::input id="demo-field-resp-name" placeholder="Ada Lovelace" />
-          <x-ui::field-description>Shown on your public profile.</x-ui::field-description>
         </x-ui::field>
         <x-ui::field orientation="responsive">
-          <x-ui::field-label for="demo-field-resp-lang" class="w-40">Language</x-ui::field-label>
+          <x-ui::field-content>
+            <x-ui::field-label for="demo-field-resp-lang">Language</x-ui::field-label>
+          </x-ui::field-content>
           <x-ui::input id="demo-field-resp-lang" value="English" />
         </x-ui::field>
       </x-ui::field-group>
@@ -183,12 +321,16 @@ $c = app(\App\Content\ContentRepository::class)->demo('field')
 @verbatim
 <x-ui::field-group class="max-w-2xl">
   <x-ui::field orientation="responsive">
-    <x-ui::field-label for="demo-field-resp-name" class="w-40">Display name</x-ui::field-label>
+    <x-ui::field-content>
+      <x-ui::field-label for="demo-field-resp-name">Display name</x-ui::field-label>
+      <x-ui::field-description>Shown on your public profile.</x-ui::field-description>
+    </x-ui::field-content>
     <x-ui::input id="demo-field-resp-name" placeholder="Ada Lovelace" />
-    <x-ui::field-description>Shown on your public profile.</x-ui::field-description>
   </x-ui::field>
   <x-ui::field orientation="responsive">
-    <x-ui::field-label for="demo-field-resp-lang" class="w-40">Language</x-ui::field-label>
+    <x-ui::field-content>
+      <x-ui::field-label for="demo-field-resp-lang">Language</x-ui::field-label>
+    </x-ui::field-content>
     <x-ui::input id="demo-field-resp-lang" value="English" />
   </x-ui::field>
 </x-ui::field-group>
@@ -204,13 +346,12 @@ $c = app(\App\Content\ContentRepository::class)->demo('field')
 >
     <x-slot:preview>
       <x-ui::field-set class="max-w-md">
-        <x-ui::field-legend>Profile</x-ui::field-legend>
-        <x-ui::field-group>
+        <x-ui::field-legend>Account</x-ui::field-legend>
+        <x-ui::field-group class="mt-4">
           <x-ui::field orientation="horizontal">
             <x-ui::field-label for="demo-field-set-name" class="w-24">Name</x-ui::field-label>
             <x-ui::input id="demo-field-set-name" placeholder="Pedro Duarte" />
           </x-ui::field>
-          <x-ui::field-separator>Or</x-ui::field-separator>
           <x-ui::field>
             <x-ui::field-label for="demo-field-set-bio">Bio</x-ui::field-label>
             <x-ui::textarea id="demo-field-set-bio" placeholder="Tell us about yourself."></x-ui::textarea>
@@ -218,7 +359,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('field')
           </x-ui::field>
         </x-ui::field-group>
 
-        <x-ui::field-separator />
+        <x-ui::field-separator>Or continue with</x-ui::field-separator>
 
         <x-ui::field-group>
           <x-ui::field-legend variant="label">Security</x-ui::field-legend>
@@ -232,13 +373,12 @@ $c = app(\App\Content\ContentRepository::class)->demo('field')
     <x-slot:code>
 @verbatim
 <x-ui::field-set class="max-w-md">
-  <x-ui::field-legend>Profile</x-ui::field-legend>
-  <x-ui::field-group>
+  <x-ui::field-legend>Account</x-ui::field-legend>
+  <x-ui::field-group class="mt-4">
     <x-ui::field orientation="horizontal">
       <x-ui::field-label for="demo-field-set-name" class="w-24">Name</x-ui::field-label>
       <x-ui::input id="demo-field-set-name" placeholder="Pedro Duarte" />
     </x-ui::field>
-    <x-ui::field-separator>Or</x-ui::field-separator>
     <x-ui::field>
       <x-ui::field-label for="demo-field-set-bio">Bio</x-ui::field-label>
       <x-ui::textarea id="demo-field-set-bio" placeholder="Tell us about yourself."></x-ui::textarea>
@@ -246,7 +386,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('field')
     </x-ui::field>
   </x-ui::field-group>
 
-  <x-ui::field-separator />
+  <x-ui::field-separator>Or continue with</x-ui::field-separator>
 
   <x-ui::field-group>
     <x-ui::field-legend variant="label">Security</x-ui::field-legend>

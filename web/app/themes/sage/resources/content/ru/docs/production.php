@@ -23,7 +23,7 @@ return [
       Vite записывает вывод в путь, настроенный темой (Playground использует
       <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">public/build/</code>).
       Blade-layout должен загружать точки входа с помощью директивы
-      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">@vite</code>:
+      <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">&#64;vite</code>:
     </p>
     <x-playground.doc-code :title="$codeTitles[\'production.2\']" :code="$snippets[\'production.2\']" />
     <x-playground.note title="Порядок сборки">

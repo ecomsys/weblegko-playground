@@ -9,8 +9,6 @@ return [
         'p4' => '<strong class="text-foreground">File selection:</strong> <code>x-ui::attachment-trigger</code> is an overlay for opening a preview. It is not a file picker. Use a normal button and a hidden <code>input type="file"</code>, then update your own state.',
         'p5' => '<strong class="text-foreground">Removal:</strong> the cross button is a real button, but removal is application logic. Update the parent state on <code>@click</code>, or submit a form. The component never removes itself.',
         'p6' => '<strong class="text-foreground">State:</strong> <code>idle</code>, <code>uploading</code>, <code>processing</code>, <code>error</code> and <code>done</code> only affect presentation. Progress values, retry logic and server responses are application concerns.',
-        'h31' => 'Minimal composition',
-        'h32' => 'Interactive list pattern',
     ],
     'examples' => [
         'basic-attachment' => [
@@ -25,8 +23,8 @@ return [
         ],
         'interactive-upload' => [
             'title' => 'Interactive upload',
-            'description' => 'A complete client-side cycle: choose files, render them, and remove them. The component only renders rows; the Alpine state owns the file list.',
-            'note' => 'The hidden input is reset after every selection, so the same file can be chosen again. Empty selections are ignored.',
+            'description' => 'A client-side demo of choosing files, rendering them, tracking upload and processing states, retrying after an error, and removing files. The component only renders rows; the Alpine state owns the file list.',
+            'note' => 'The hidden input is reset after every selection, so the same file can be chosen again. Empty selections are ignored. States are simulated locally; there is no server.',
         ],
         'file-types' => [
             'title' => 'File types',
@@ -40,13 +38,13 @@ return [
         ],
         'attachment-group-long-list' => [
             'title' => 'Attachment group — long list',
-            'description' => 'A long horizontal strip of attachments. Drag with the mouse to scroll freely; release to let it glide by inertia. Trackpad and Shift + wheel also scroll.',
+            'description' => 'A long horizontal strip of attachments. Drag with the mouse to scroll freely; release to let it glide by inertia. Trackpad and Shift + wheel also scroll. Each row can be removed; the empty state can restore the demo list.',
             'note' => 'Drag starts only after a small movement, so clicks on attachments and their buttons still work. On touch devices the browser handles scrolling natively.',
         ],
         'actions-and-trigger' => [
             'title' => 'Actions and trigger',
-            'description' => 'Actions are application-controlled buttons or links. The trigger is an absolutely positioned overlay, usually for opening a preview.',
-            'note' => 'AttachmentAction extends Button. Open, download, remove and retry behaviour must be supplied by the application.',
+            'description' => 'Actions are application-controlled buttons or links. The trigger is an absolutely positioned overlay, usually for opening a preview. The preview below uses the existing Dialog component.',
+            'note' => 'AttachmentAction extends Button. Open, download, remove and retry behaviour are supplied by the application. The example keeps them as local demo actions only.',
         ],
     ],
     'api' => [

@@ -171,16 +171,42 @@ $c = app(\App\Content\ContentRepository::class)->demo('attachment')
     const selected = Array.from(event.target.files || []);
     if (!selected.length) return;
     for (const file of selected) {
-      this.files.push({
+      const item = {
         id: this.nextId++,
         name: file.name,
         size: this.formatSize(file.size),
         kind: this.kindFor(file),
         type: this.typeFor(file),
-        state: 'done'
-      });
+        state: 'uploading',
+        progress: 0,
+        error: ''
+      };
+      this.files.push(item);
+      this.runLifecycle(item);
     }
     event.target.value = '';
+  },
+  runLifecycle(file) {
+    const step = () => {
+      if (file.state !== 'uploading') return;
+      file.progress = Math.min(100, file.progress + 25);
+      if (file.progress >= 100) {
+        file.state = 'processing';
+        setTimeout(() => {
+          file.state = Math.random() < 0.2 ? 'error' : 'done';
+          if (file.state === 'error') file.error = 'Upload failed. Try again.';
+        }, 700);
+      } else {
+        setTimeout(step, 220);
+      }
+    };
+    setTimeout(step, 220);
+  },
+  retry(file) {
+    file.state = 'uploading';
+    file.progress = 0;
+    file.error = '';
+    this.runLifecycle(file);
   },
   remove(id) {
     this.files = this.files.filter(file => file.id !== id);
@@ -203,7 +229,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('attachment')
     if (['csv', 'xls', 'xlsx'].includes(extension)) return 'spreadsheet';
     if (['js', 'ts', 'tsx', 'jsx', 'php', 'json', 'html', 'css'].includes(extension)) return 'code';
     return 'document';
-  }
+  },
 }" class="space-y-4">
   <div class="flex flex-wrap items-center gap-3">
     <input type="file" multiple x-bind:accept="accept" x-ref="fileInput" @change="addFiles($event)" class="sr-only">
@@ -216,19 +242,40 @@ $c = app(\App\Content\ContentRepository::class)->demo('attachment')
 
   <x-ui::attachment-group>
     <template x-for="file in files" :key="file.id">
-      <x-ui::attachment>
+      <x-ui::attachment state="done" x-bind:data-state="file.state">
         <x-ui::attachment-media>
-          <x-ui::icon name="image" x-show="file.kind === 'image'" x-cloak />
-          <x-ui::icon name="archive" x-show="file.kind === 'archive'" x-cloak />
-          <x-ui::icon name="file-spreadsheet" x-show="file.kind === 'spreadsheet'" x-cloak />
-          <x-ui::icon name="file-code" x-show="file.kind === 'code'" x-cloak />
-          <x-ui::icon name="file-text" x-show="file.kind === 'document'" x-cloak />
+          <template x-if="file.state === 'uploading' || file.state === 'processing'">
+            <x-ui::spinner />
+          </template>
+          <template x-if="!(file.state === 'uploading' || file.state === 'processing') && file.kind === 'image'">
+            <x-ui::icon name="image" />
+          </template>
+          <template x-if="!(file.state === 'uploading' || file.state === 'processing') && file.kind === 'archive'">
+            <x-ui::icon name="archive" />
+          </template>
+          <template x-if="!(file.state === 'uploading' || file.state === 'processing') && file.kind === 'spreadsheet'">
+            <x-ui::icon name="file-spreadsheet" />
+          </template>
+          <template x-if="!(file.state === 'uploading' || file.state === 'processing') && file.kind === 'code'">
+            <x-ui::icon name="file-code" />
+          </template>
+          <template x-if="!(file.state === 'uploading' || file.state === 'processing') && !['image','archive','spreadsheet','code'].includes(file.kind)">
+            <x-ui::icon name="file-text" />
+          </template>
         </x-ui::attachment-media>
         <x-ui::attachment-content>
           <x-ui::attachment-title x-text="file.name"></x-ui::attachment-title>
           <x-ui::attachment-description x-text="file.type"></x-ui::attachment-description>
+          <div x-show="file.state === 'uploading'" x-cloak class="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-muted">
+            <div class="h-full bg-primary transition-all duration-200" :style="'width: ' + file.progress + '%'"></div>
+          </div>
+          <p x-show="file.state === 'error'" x-cloak class="mt-1 text-xs text-destructive" x-text="file.error"></p>
+          <p x-show="file.state === 'processing'" x-cloak class="mt-1 text-xs text-muted-foreground">Processing…</p>
         </x-ui::attachment-content>
         <x-ui::attachment-actions>
+          <x-ui::attachment-action type="button" x-show="file.state === 'error'" x-cloak x-bind:aria-label="'Retry ' + file.name" @click="retry(file)">
+            <x-ui::icon name="upload" />
+          </x-ui::attachment-action>
           <x-ui::attachment-action type="button" x-bind:aria-label="'Remove ' + file.name" @click="remove(file.id)">
             <x-ui::icon name="x" />
           </x-ui::attachment-action>
@@ -252,16 +299,42 @@ $c = app(\App\Content\ContentRepository::class)->demo('attachment')
     const selected = Array.from(event.target.files || []);
     if (!selected.length) return;
     for (const file of selected) {
-      this.files.push({
+      const item = {
         id: this.nextId++,
         name: file.name,
         size: this.formatSize(file.size),
         kind: this.kindFor(file),
         type: this.typeFor(file),
-        state: 'done'
-      });
+        state: 'uploading',
+        progress: 0,
+        error: ''
+      };
+      this.files.push(item);
+      this.runLifecycle(item);
     }
     event.target.value = '';
+  },
+  runLifecycle(file) {
+    const step = () => {
+      if (file.state !== 'uploading') return;
+      file.progress = Math.min(100, file.progress + 25);
+      if (file.progress >= 100) {
+        file.state = 'processing';
+        setTimeout(() => {
+          file.state = Math.random() < 0.2 ? 'error' : 'done';
+          if (file.state === 'error') file.error = 'Upload failed. Try again.';
+        }, 700);
+      } else {
+        setTimeout(step, 220);
+      }
+    };
+    setTimeout(step, 220);
+  },
+  retry(file) {
+    file.state = 'uploading';
+    file.progress = 0;
+    file.error = '';
+    this.runLifecycle(file);
   },
   remove(id) {
     this.files = this.files.filter(file => file.id !== id);
@@ -284,7 +357,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('attachment')
     if (['csv', 'xls', 'xlsx'].includes(extension)) return 'spreadsheet';
     if (['js', 'ts', 'tsx', 'jsx', 'php', 'json', 'html', 'css'].includes(extension)) return 'code';
     return 'document';
-  }
+  },
 }" class="space-y-4">
   <div class="flex flex-wrap items-center gap-3">
     <input type="file" multiple x-bind:accept="accept" x-ref="fileInput" @change="addFiles($event)" class="sr-only">
@@ -297,19 +370,40 @@ $c = app(\App\Content\ContentRepository::class)->demo('attachment')
 
   <x-ui::attachment-group>
     <template x-for="file in files" :key="file.id">
-      <x-ui::attachment>
+      <x-ui::attachment state="done" x-bind:data-state="file.state">
         <x-ui::attachment-media>
-          <x-ui::icon name="image" x-show="file.kind === 'image'" x-cloak />
-          <x-ui::icon name="archive" x-show="file.kind === 'archive'" x-cloak />
-          <x-ui::icon name="file-spreadsheet" x-show="file.kind === 'spreadsheet'" x-cloak />
-          <x-ui::icon name="file-code" x-show="file.kind === 'code'" x-cloak />
-          <x-ui::icon name="file-text" x-show="file.kind === 'document'" x-cloak />
+          <template x-if="file.state === 'uploading' || file.state === 'processing'">
+            <x-ui::spinner />
+          </template>
+          <template x-if="!(file.state === 'uploading' || file.state === 'processing') && file.kind === 'image'">
+            <x-ui::icon name="image" />
+          </template>
+          <template x-if="!(file.state === 'uploading' || file.state === 'processing') && file.kind === 'archive'">
+            <x-ui::icon name="archive" />
+          </template>
+          <template x-if="!(file.state === 'uploading' || file.state === 'processing') && file.kind === 'spreadsheet'">
+            <x-ui::icon name="file-spreadsheet" />
+          </template>
+          <template x-if="!(file.state === 'uploading' || file.state === 'processing') && file.kind === 'code'">
+            <x-ui::icon name="file-code" />
+          </template>
+          <template x-if="!(file.state === 'uploading' || file.state === 'processing') && !['image','archive','spreadsheet','code'].includes(file.kind)">
+            <x-ui::icon name="file-text" />
+          </template>
         </x-ui::attachment-media>
         <x-ui::attachment-content>
           <x-ui::attachment-title x-text="file.name"></x-ui::attachment-title>
           <x-ui::attachment-description x-text="file.type"></x-ui::attachment-description>
+          <div x-show="file.state === 'uploading'" x-cloak class="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-muted">
+            <div class="h-full bg-primary transition-all duration-200" :style="'width: ' + file.progress + '%'"></div>
+          </div>
+          <p x-show="file.state === 'error'" x-cloak class="mt-1 text-xs text-destructive" x-text="file.error"></p>
+          <p x-show="file.state === 'processing'" x-cloak class="mt-1 text-xs text-muted-foreground">Processing…</p>
         </x-ui::attachment-content>
         <x-ui::attachment-actions>
+          <x-ui::attachment-action type="button" x-show="file.state === 'error'" x-cloak x-bind:aria-label="'Retry ' + file.name" @click="retry(file)">
+            <x-ui::icon name="upload" />
+          </x-ui::attachment-action>
           <x-ui::attachment-action type="button" x-bind:aria-label="'Remove ' + file.name" @click="remove(file.id)">
             <x-ui::icon name="x" />
           </x-ui::attachment-action>
@@ -365,11 +459,6 @@ $c = app(\App\Content\ContentRepository::class)->demo('attachment')
       <x-ui::attachment-title>workspace.png</x-ui::attachment-title>
       <x-ui::attachment-description>PNG · 820 KB</x-ui::attachment-description>
     </x-ui::attachment-content>
-    <x-ui::attachment-actions>
-      <x-ui::attachment-action aria-label="Remove workspace.png">
-        <x-ui::icon name="x" />
-      </x-ui::attachment-action>
-    </x-ui::attachment-actions>
   </x-ui::attachment>
 </div>
     </x-slot:preview>
@@ -407,11 +496,6 @@ $c = app(\App\Content\ContentRepository::class)->demo('attachment')
       <x-ui::attachment-title>workspace.png</x-ui::attachment-title>
       <x-ui::attachment-description>PNG · 820 KB</x-ui::attachment-description>
     </x-ui::attachment-content>
-    <x-ui::attachment-actions>
-      <x-ui::attachment-action aria-label="Remove workspace.png">
-        <x-ui::icon name="x" />
-      </x-ui::attachment-action>
-    </x-ui::attachment-actions>
   </x-ui::attachment>
 </div>
 @endverbatim
@@ -469,42 +553,68 @@ $c = app(\App\Content\ContentRepository::class)->demo('attachment')
   :note="$c['examples']['attachment-group-long-list']['note'] ?? null"
 >
     <x-slot:preview>
-<div class="max-w-2xl">
-  <p class="mb-2 text-xs text-muted-foreground">Drag the strip left or right.</p>
+<div x-data="{
+  files: Array.from({ length: 14 }, (_, i) => ({ id: i + 1, name: 'document-' + (i + 1) + '.pdf', size: (i + 1) + '.2 MB' })),
+  nextId: 15,
+  remove(id) { this.files = this.files.filter(file => file.id !== id); },
+  restore() { this.files = Array.from({ length: 14 }, (_, i) => ({ id: i + 1, name: 'document-' + (i + 1) + '.pdf', size: (i + 1) + '.2 MB' })); this.nextId = 15; }
+}" class="max-w-2xl space-y-3">
+  <p class="text-xs text-muted-foreground">Drag the strip left or right.</p>
   <x-ui::attachment-group>
-    @foreach (range(1, 14) as $i)
+    <template x-for="file in files" :key="file.id">
       <x-ui::attachment>
         <x-ui::attachment-media>
           <x-ui::icon name="file-text" />
         </x-ui::attachment-media>
         <x-ui::attachment-content>
-          <x-ui::attachment-title>document-{{ $i }}.pdf</x-ui::attachment-title>
-          <x-ui::attachment-description>PDF · {{ $i }}.2 MB</x-ui::attachment-description>
+          <x-ui::attachment-title x-text="file.name"></x-ui::attachment-title>
+          <x-ui::attachment-description x-text="'PDF · ' + file.size"></x-ui::attachment-description>
         </x-ui::attachment-content>
         <x-ui::attachment-actions>
-          <x-ui::attachment-action type="button" aria-label="Remove document-{{ $i }}.pdf">
+          <x-ui::attachment-action type="button" x-bind:aria-label="'Remove ' + file.name" @click="remove(file.id)">
             <x-ui::icon name="x" />
           </x-ui::attachment-action>
         </x-ui::attachment-actions>
       </x-ui::attachment>
-    @endforeach
+    </template>
   </x-ui::attachment-group>
+  <div x-show="!files.length" x-cloak class="rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">
+    All attachments removed.
+    <x-ui::button type="button" variant="outline" size="sm" class="ms-2" @click="restore()">Restore list</x-ui::button>
+  </div>
 </div>
     </x-slot:preview>
     <x-slot:code>
 @verbatim
-<div class="max-w-2xl">
+<div x-data="{
+  files: Array.from({ length: 14 }, (_, i) => ({ id: i + 1, name: 'document-' + (i + 1) + '.pdf', size: (i + 1) + '.2 MB' })),
+  nextId: 15,
+  remove(id) { this.files = this.files.filter(file => file.id !== id); },
+  restore() { this.files = Array.from({ length: 14 }, (_, i) => ({ id: i + 1, name: 'document-' + (i + 1) + '.pdf', size: (i + 1) + '.2 MB' })); this.nextId = 15; }
+}" class="max-w-2xl space-y-3">
+  <p class="text-xs text-muted-foreground">Drag the strip left or right.</p>
   <x-ui::attachment-group>
-    @foreach (range(1, 14) as $i)
+    <template x-for="file in files" :key="file.id">
       <x-ui::attachment>
-        <x-ui::attachment-media><x-ui::icon name="file-text" /></x-ui::attachment-media>
+        <x-ui::attachment-media>
+          <x-ui::icon name="file-text" />
+        </x-ui::attachment-media>
         <x-ui::attachment-content>
-          <x-ui::attachment-title>document-{{ $i }}.pdf</x-ui::attachment-title>
-          <x-ui::attachment-description>PDF · {{ $i }}.2 MB</x-ui::attachment-description>
+          <x-ui::attachment-title x-text="file.name"></x-ui::attachment-title>
+          <x-ui::attachment-description x-text="'PDF · ' + file.size"></x-ui::attachment-description>
         </x-ui::attachment-content>
+        <x-ui::attachment-actions>
+          <x-ui::attachment-action type="button" x-bind:aria-label="'Remove ' + file.name" @click="remove(file.id)">
+            <x-ui::icon name="x" />
+          </x-ui::attachment-action>
+        </x-ui::attachment-actions>
       </x-ui::attachment>
-    @endforeach
+    </template>
   </x-ui::attachment-group>
+  <div x-show="!files.length" x-cloak class="rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">
+    All attachments removed.
+    <x-ui::button type="button" variant="outline" size="sm" class="ms-2" @click="restore()">Restore list</x-ui::button>
+  </div>
 </div>
 @endverbatim
     </x-slot:code>
@@ -518,7 +628,7 @@ $c = app(\App\Content\ContentRepository::class)->demo('attachment')
 >
     <x-slot:preview>
 <div class="flex max-w-2xl flex-col gap-6">
-  <div x-data="{ removed: false }" class="space-y-3">
+  <div x-data="{ downloaded: false, removed: false }" class="space-y-3">
     <div x-show="!removed">
       <x-ui::attachment>
         <x-ui::attachment-media>
@@ -529,47 +639,73 @@ $c = app(\App\Content\ContentRepository::class)->demo('attachment')
           <x-ui::attachment-description>Open preview</x-ui::attachment-description>
         </x-ui::attachment-content>
         <x-ui::attachment-actions>
-          <x-ui::attachment-action href="#preview" aria-label="Open preview">
+          <x-ui::attachment-action type="button" aria-label="Preview research-summary.pdf" @click="$refs.previewDialog && Alpine.$data($refs.previewDialog).show()">
             <x-ui::icon name="eye" />
           </x-ui::attachment-action>
-          <x-ui::attachment-action href="#download" aria-label="Download file">
+          <x-ui::attachment-action type="button" aria-label="Download research-summary.pdf" @click="downloaded = true; setTimeout(() => downloaded = false, 2000)">
             <x-ui::icon name="download" />
           </x-ui::attachment-action>
           <x-ui::attachment-action type="button" aria-label="Remove research-summary.pdf" @click="removed = true">
             <x-ui::icon name="x" />
           </x-ui::attachment-action>
         </x-ui::attachment-actions>
-        <x-ui::attachment-trigger href="#preview" aria-label="Preview research-summary.pdf">Preview research-summary.pdf</x-ui::attachment-trigger>
+        <x-ui::attachment-trigger type="button" aria-label="Preview research-summary.pdf" @click="$refs.previewDialog && Alpine.$data($refs.previewDialog).show()">Preview research-summary.pdf</x-ui::attachment-trigger>
       </x-ui::attachment>
     </div>
-    <p class="text-sm text-muted-foreground" x-show="removed" x-cloak>
+    <p x-show="removed" x-cloak class="text-sm text-muted-foreground">
+      The parent component removed the attachment from its own state.
+    </p>
+    <p x-show="downloaded" x-cloak class="text-sm text-muted-foreground">
+      Download started (demo).
+    </p>
+
+    <x-ui::dialog x-ref="previewDialog">
+      <x-ui::dialog-content class="sm:max-w-md">
+        <x-ui::dialog-header>
+          <x-ui::dialog-title>research-summary.pdf</x-ui::dialog-title>
+          <x-ui::dialog-description>Attachment preview (demo)</x-ui::dialog-description>
+        </x-ui::dialog-header>
+        <div class="flex items-center justify-center rounded-xl border border-border bg-muted/40 p-8">
+          <x-ui::icon name="file-text" class="size-10 text-muted-foreground" />
+        </div>
+        <p class="text-sm text-muted-foreground">This is a local preview example. Real preview content is provided by the application.</p>
+      </x-ui::dialog-content>
+    </x-ui::dialog>
+  </div>
+
+  <div x-data="{ retried: false, removed: false }" class="space-y-3">
+    <div x-show="!removed">
+      <x-ui::attachment state="error">
+        <x-ui::attachment-media>
+          <x-ui::icon name="circle-alert" />
+        </x-ui::attachment-media>
+        <x-ui::attachment-content>
+          <x-ui::attachment-title>failed-upload.zip</x-ui::attachment-title>
+          <x-ui::attachment-description>Upload failed. Retry or remove it.</x-ui::attachment-description>
+        </x-ui::attachment-content>
+        <x-ui::attachment-actions>
+          <x-ui::attachment-action type="button" aria-label="Retry failed-upload.zip" @click="retried = true; setTimeout(() => retried = false, 2000)">
+            <x-ui::icon name="upload" />
+          </x-ui::attachment-action>
+          <x-ui::attachment-action type="button" aria-label="Remove failed-upload.zip" @click="removed = true">
+            <x-ui::icon name="trash-2" />
+          </x-ui::attachment-action>
+        </x-ui::attachment-actions>
+      </x-ui::attachment>
+    </div>
+    <p x-show="retried" x-cloak class="text-sm text-muted-foreground">
+      Retry requested (demo).
+    </p>
+    <p x-show="removed" x-cloak class="text-sm text-muted-foreground">
       The parent component removed the attachment from its own state.
     </p>
   </div>
-
-  <x-ui::attachment>
-    <x-ui::attachment-media>
-      <x-ui::icon name="circle-alert" />
-    </x-ui::attachment-media>
-    <x-ui::attachment-content>
-      <x-ui::attachment-title>failed-upload.zip</x-ui::attachment-title>
-      <x-ui::attachment-description>Upload failed. Retry or remove it.</x-ui::attachment-description>
-    </x-ui::attachment-content>
-    <x-ui::attachment-actions>
-      <x-ui::attachment-action type="button" aria-label="Retry failed-upload.zip">
-        <x-ui::icon name="upload" />
-      </x-ui::attachment-action>
-      <x-ui::attachment-action type="button" aria-label="Remove failed-upload.zip">
-        <x-ui::icon name="trash-2" />
-      </x-ui::attachment-action>
-    </x-ui::attachment-actions>
-  </x-ui::attachment>
 </div>
     </x-slot:preview>
     <x-slot:code>
 @verbatim
 <div class="flex max-w-2xl flex-col gap-6">
-  <div x-data="{ removed: false }" class="space-y-3">
+  <div x-data="{ downloaded: false, removed: false }" class="space-y-3">
     <div x-show="!removed">
       <x-ui::attachment>
         <x-ui::attachment-media>
@@ -580,41 +716,67 @@ $c = app(\App\Content\ContentRepository::class)->demo('attachment')
           <x-ui::attachment-description>Open preview</x-ui::attachment-description>
         </x-ui::attachment-content>
         <x-ui::attachment-actions>
-          <x-ui::attachment-action href="#preview" aria-label="Open preview">
+          <x-ui::attachment-action type="button" aria-label="Preview research-summary.pdf" @click="$refs.previewDialog && Alpine.$data($refs.previewDialog).show()">
             <x-ui::icon name="eye" />
           </x-ui::attachment-action>
-          <x-ui::attachment-action href="#download" aria-label="Download file">
+          <x-ui::attachment-action type="button" aria-label="Download research-summary.pdf" @click="downloaded = true; setTimeout(() => downloaded = false, 2000)">
             <x-ui::icon name="download" />
           </x-ui::attachment-action>
           <x-ui::attachment-action type="button" aria-label="Remove research-summary.pdf" @click="removed = true">
             <x-ui::icon name="x" />
           </x-ui::attachment-action>
         </x-ui::attachment-actions>
-        <x-ui::attachment-trigger href="#preview" aria-label="Preview research-summary.pdf">Preview research-summary.pdf</x-ui::attachment-trigger>
+        <x-ui::attachment-trigger type="button" aria-label="Preview research-summary.pdf" @click="$refs.previewDialog && Alpine.$data($refs.previewDialog).show()">Preview research-summary.pdf</x-ui::attachment-trigger>
       </x-ui::attachment>
     </div>
-    <p class="text-sm text-muted-foreground" x-show="removed" x-cloak>
+    <p x-show="removed" x-cloak class="text-sm text-muted-foreground">
+      The parent component removed the attachment from its own state.
+    </p>
+    <p x-show="downloaded" x-cloak class="text-sm text-muted-foreground">
+      Download started (demo).
+    </p>
+
+    <x-ui::dialog x-ref="previewDialog">
+      <x-ui::dialog-content class="sm:max-w-md">
+        <x-ui::dialog-header>
+          <x-ui::dialog-title>research-summary.pdf</x-ui::dialog-title>
+          <x-ui::dialog-description>Attachment preview (demo)</x-ui::dialog-description>
+        </x-ui::dialog-header>
+        <div class="flex items-center justify-center rounded-xl border border-border bg-muted/40 p-8">
+          <x-ui::icon name="file-text" class="size-10 text-muted-foreground" />
+        </div>
+        <p class="text-sm text-muted-foreground">This is a local preview example. Real preview content is provided by the application.</p>
+      </x-ui::dialog-content>
+    </x-ui::dialog>
+  </div>
+
+  <div x-data="{ retried: false, removed: false }" class="space-y-3">
+    <div x-show="!removed">
+      <x-ui::attachment state="error">
+        <x-ui::attachment-media>
+          <x-ui::icon name="circle-alert" />
+        </x-ui::attachment-media>
+        <x-ui::attachment-content>
+          <x-ui::attachment-title>failed-upload.zip</x-ui::attachment-title>
+          <x-ui::attachment-description>Upload failed. Retry or remove it.</x-ui::attachment-description>
+        </x-ui::attachment-content>
+        <x-ui::attachment-actions>
+          <x-ui::attachment-action type="button" aria-label="Retry failed-upload.zip" @click="retried = true; setTimeout(() => retried = false, 2000)">
+            <x-ui::icon name="upload" />
+          </x-ui::attachment-action>
+          <x-ui::attachment-action type="button" aria-label="Remove failed-upload.zip" @click="removed = true">
+            <x-ui::icon name="trash-2" />
+          </x-ui::attachment-action>
+        </x-ui::attachment-actions>
+      </x-ui::attachment>
+    </div>
+    <p x-show="retried" x-cloak class="text-sm text-muted-foreground">
+      Retry requested (demo).
+    </p>
+    <p x-show="removed" x-cloak class="text-sm text-muted-foreground">
       The parent component removed the attachment from its own state.
     </p>
   </div>
-
-  <x-ui::attachment>
-    <x-ui::attachment-media>
-      <x-ui::icon name="circle-alert" />
-    </x-ui::attachment-media>
-    <x-ui::attachment-content>
-      <x-ui::attachment-title>failed-upload.zip</x-ui::attachment-title>
-      <x-ui::attachment-description>Upload failed. Retry or remove it.</x-ui::attachment-description>
-    </x-ui::attachment-content>
-    <x-ui::attachment-actions>
-      <x-ui::attachment-action type="button" aria-label="Retry failed-upload.zip">
-        <x-ui::icon name="upload" />
-      </x-ui::attachment-action>
-      <x-ui::attachment-action type="button" aria-label="Remove failed-upload.zip">
-        <x-ui::icon name="trash-2" />
-      </x-ui::attachment-action>
-    </x-ui::attachment-actions>
-  </x-ui::attachment>
 </div>
 @endverbatim
     </x-slot:code>
@@ -628,47 +790,6 @@ $c = app(\App\Content\ContentRepository::class)->demo('attachment')
       <p>{!! $c['prose']['p4'] !!}</p>
       <p>{!! $c['prose']['p5'] !!}</p>
       <p>{!! $c['prose']['p6'] !!}</p>
-    </div>
-
-    <div class="space-y-3">
-      <h3 class="text-sm font-medium text-foreground">{!! $c['prose']['h31'] !!}</h3>
-      <pre class="overflow-auto rounded-xl border border-border bg-muted/40 p-4 text-xs leading-relaxed"><code>@verbatim
-<x-ui::attachment>
-  <x-ui::attachment-media>
-    <x-ui::icon name="file-text" />
-  </x-ui::attachment-media>
-  <x-ui::attachment-content>
-    <x-ui::attachment-title>report.pdf</x-ui::attachment-title>
-    <x-ui::attachment-description>PDF · 1.2 MB</x-ui::attachment-description>
-  </x-ui::attachment-content>
-</x-ui::attachment>
-@endverbatim</code></pre>
-    </div>
-
-    <div class="space-y-3">
-      <h3 class="text-sm font-medium text-foreground">{!! $c['prose']['h32'] !!}</h3>
-      <pre class="overflow-auto rounded-xl border border-border bg-muted/40 p-4 text-xs leading-relaxed"><code>@verbatim
-<div x-data="{ files: [], nextId: 1 }">
-  <input type="file" multiple x-ref="input" @change="files.push(...Array.from($event.target.files).map(file => ({ id: nextId++, name: file.name }))); $event.target.value = ''" class="sr-only">
-  <x-ui::button type="button" @click="$refs.input.click()">Add files</x-ui::button>
-
-  <x-ui::attachment-group>
-    <template x-for="file in files" :key="file.id">
-      <x-ui::attachment>
-        <x-ui::attachment-media><x-ui::icon name="file-text" /></x-ui::attachment-media>
-        <x-ui::attachment-content>
-          <x-ui::attachment-title x-text="file.name"></x-ui::attachment-title>
-        </x-ui::attachment-content>
-        <x-ui::attachment-actions>
-          <x-ui::attachment-action type="button" @click="files = files.filter(item => item.id !== file.id)">
-            <x-ui::icon name="x" />
-          </x-ui::attachment-action>
-        </x-ui::attachment-actions>
-      </x-ui::attachment>
-    </template>
-  </x-ui::attachment-group>
-</div>
-@endverbatim</code></pre>
     </div>
   </section>
 
