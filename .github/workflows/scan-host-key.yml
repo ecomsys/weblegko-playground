@@ -1,0 +1,15 @@
+name: Scan Host Key
+
+on:
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scan Beget host key
+        env:
+          SSH_HOST: ${{ secrets.BEGET_SSH_HOST }}
+        run: |
+          set -euo pipefail
+          ssh-keyscan -H "$SSH_HOST"
